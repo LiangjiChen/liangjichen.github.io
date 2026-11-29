@@ -17,7 +17,7 @@ onMounted(async () => {
 <template>
   <div class="page">
     <p v-if="error" class="state state-error">
-      个人介绍加载失败：{{ error }}。请确认后端服务已启动。
+      个人介绍加载失败：{{ error }}，请稍后重试。
     </p>
     <p v-else-if="!profile" class="state">加载中…</p>
 

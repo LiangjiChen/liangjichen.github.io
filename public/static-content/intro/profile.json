@@ -7,7 +7,7 @@
   "avatar": "/images/avatar.jpg",
   "bio": [
     "你好，我是陈良骥（Liangji Chen），一名软件工程师，长期关注软件工程与设计、CI/CD 以及编程教育。",
-    "这个网站是我的数字花园：用 Vue 与 Java 搭建，分成了个人介绍、工具箱和博客三个部分。我会在这里记录 Java、Go、CI/CD 与 Web 开发中的实践和思考。"
+    "这个网站是我的数字花园：用 Vue 3 搭建的纯前端站点，分为个人介绍、工具箱、博客与生活几个部分。我会在这里记录 Java、Go、CI/CD 与 Web 开发中的实践和思考。"
   ],
   "socials": [
     { "label": "GitHub", "url": "https://github.com/LiangjiChen" },
@@ -26,7 +26,7 @@
     },
     {
       "group": "领域",
-      "items": ["Web 开发", "系统设计", "CI/CD", "编程教育"]
+      "items": ["Vibe Coding", "系统设计", "CI/CD", "编程教育"]
     }
   ],
   "focus": [
