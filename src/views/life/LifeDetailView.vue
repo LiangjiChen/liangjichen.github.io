@@ -1,12 +1,15 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { marked } from 'marked'
 import { fetchLife } from '../../api/life'
 
 const route = useRoute()
 const section = ref(null)
 const item = ref(null)
 const error = ref('')
+
+const html = computed(() => (item.value?.content ? marked.parse(item.value.content) : ''))
 
 watch(
   () => [route.params.sectionId, route.params.slug],
@@ -18,7 +21,11 @@ watch(
       const matched = sections.find((s) => s.id === route.params.sectionId) || null
       section.value = matched
       item.value = matched?.items.find((i) => i.slug === route.params.slug) || null
-      if (!item.value) error.value = '没有找到这条记录'
+      if (!item.value) {
+        error.value = '没有找到这条记录'
+      } else {
+        document.title = `${item.value.title} · 陈良骥`
+      }
     } catch (err) {
       error.value = err.message
     }
@@ -39,8 +46,11 @@ watch(
     <p v-if="error" class="state state-error">{{ error }}</p>
     <p v-else-if="!item" class="state">加载中…</p>
 
-    <section v-else class="section">
-      <p class="state">详情内容待添加</p>
-    </section>
+    <template v-else>
+      <div v-if="html" class="prose" v-html="html"></div>
+      <section v-else class="section">
+        <p class="state">详情内容待添加</p>
+      </section>
+    </template>
   </div>
 </template>
