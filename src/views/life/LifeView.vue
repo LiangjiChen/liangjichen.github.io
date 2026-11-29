@@ -19,7 +19,7 @@ onMounted(async () => {
     <div class="page-head">
       <p class="page-kicker">Life</p>
       <h1 class="page-title">生活</h1>
-      <p class="page-desc">工作之外的阅读、游戏、观影与旅行记录。</p>
+      <p class="page-desc">工作之外的阅读、旅行、影视、动漫与游戏记录。</p>
     </div>
 
     <p v-if="error" class="state state-error">生活记录加载失败：{{ error }}</p>

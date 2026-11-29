@@ -1,10 +1,10 @@
 [
   {
     "id": "books",
-    "title": "书籍",
+    "title": "阅读",
     "kicker": "Books",
     "note": "读完后留下的一点记录",
-    "emptyText": "书籍清单整理中，稍后补充。",
+    "emptyText": "阅读清单整理中，稍后补充。",
     "items": [
       {
         "slug": "three-body",
@@ -23,11 +23,11 @@
     ]
   },
   {
-    "id": "games",
-    "title": "游戏",
-    "kicker": "Games",
-    "note": "玩过并记住的作品",
-    "emptyText": "游戏清单整理中，稍后补充。",
+    "id": "places",
+    "title": "旅行",
+    "kicker": "Places",
+    "note": "走过并记住的风景",
+    "emptyText": "旅行记录整理中，稍后补充。",
     "items": []
   },
   {
@@ -99,11 +99,19 @@
     ]
   },
   {
-    "id": "places",
-    "title": "旅行",
-    "kicker": "Places",
-    "note": "走过并记住的风景",
-    "emptyText": "旅行记录整理中，稍后补充。",
+    "id": "anime",
+    "title": "动漫",
+    "kicker": "Anime",
+    "note": "追过的动画与番剧",
+    "emptyText": "动漫清单整理中，稍后补充。",
+    "items": []
+  },
+  {
+    "id": "games",
+    "title": "游戏",
+    "kicker": "Games",
+    "note": "玩过并记住的作品",
+    "emptyText": "游戏清单整理中，稍后补充。",
     "items": []
   }
 ]
