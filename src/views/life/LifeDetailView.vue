@@ -51,6 +51,20 @@ watch(
       <section v-else class="section">
         <p class="state">详情内容待添加</p>
       </section>
+
+      <section v-if="item.embed" class="embed">
+        <div class="embed-head">
+          <span class="embed-title">在线内容</span>
+          <a class="embed-link" :href="item.embed" target="_blank" rel="noopener">新窗口打开 ↗</a>
+        </div>
+        <iframe
+          class="embed-frame"
+          :src="item.embed"
+          :title="item.title"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+        ></iframe>
+      </section>
     </template>
   </div>
 </template>
