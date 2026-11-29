@@ -29,14 +29,15 @@ onMounted(async () => {
 <template>
   <div class="page">
     <div class="page-head">
-      <p class="page-kicker">Toolbox</p>
-      <h1 class="page-title">工具箱</h1>
+      <RouterLink to="/toolbox" class="back-link">← 返回工具箱</RouterLink>
+      <p class="page-kicker">Resources</p>
+      <h1 class="page-title">网络资源</h1>
       <p class="page-desc">
-        日常开发中高频使用的工具与文档，按用途分类整理，随时取用。
+        日常开发中高频使用的文档、检索与效率站点，按用途分类整理，随时取用。
       </p>
     </div>
 
-    <p v-if="error" class="state state-error">工具箱加载失败：{{ error }}</p>
+    <p v-if="error" class="state state-error">网络资源加载失败：{{ error }}</p>
     <p v-else-if="!tools.length" class="state">加载中…</p>
 
     <template v-else>
