@@ -8,7 +8,8 @@ const navItems = [
   { to: '/', label: '个人介绍' },
   { to: '/about', label: '关于我' },
   { to: '/toolbox', label: '工具箱' },
-  { to: '/blog', label: '博客' }
+  { to: '/blog', label: '博客' },
+  { to: '/life', label: '生活' }
 ]
 
 const isActive = (item) =>

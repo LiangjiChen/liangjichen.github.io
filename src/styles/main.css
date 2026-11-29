@@ -505,6 +505,13 @@ a.section-note:hover {
   padding: 2px 8px;
 }
 
+/* Life */
+.life-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 /* Blog */
 .post-list {
   margin-top: 8px;

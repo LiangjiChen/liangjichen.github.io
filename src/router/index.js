@@ -5,6 +5,7 @@ import ToolboxHomeView from '../views/toolbox/ToolboxHomeView.vue'
 import ResourcesView from '../views/toolbox/ResourcesView.vue'
 import BlogListView from '../views/blog/BlogListView.vue'
 import BlogPostView from '../views/blog/BlogPostView.vue'
+import LifeView from '../views/life/LifeView.vue'
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -15,6 +16,7 @@ const router = createRouter({
     { path: '/toolbox/resources', name: 'resources', component: ResourcesView, meta: { title: '网络资源' } },
     { path: '/blog', name: 'blog', component: BlogListView, meta: { title: '博客' } },
     { path: '/blog/:slug', name: 'blog-post', component: BlogPostView, meta: { title: '博客' } },
+    { path: '/life', name: 'life', component: LifeView, meta: { title: '生活' } },
     { path: '/:pathMatch(.*)*', redirect: '/' }
   ],
   scrollBehavior(to, from, savedPosition) {

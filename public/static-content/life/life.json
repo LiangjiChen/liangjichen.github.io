@@ -1,0 +1,34 @@
+[
+  {
+    "id": "books",
+    "title": "读过的书籍",
+    "kicker": "Books",
+    "note": "读完后留下的一点记录",
+    "emptyText": "书籍清单整理中，稍后补充。",
+    "items": []
+  },
+  {
+    "id": "movies",
+    "title": "看过的电影",
+    "kicker": "Movies",
+    "note": "值得回味的银幕时刻",
+    "emptyText": "电影清单整理中，稍后补充。",
+    "items": []
+  },
+  {
+    "id": "series",
+    "title": "欣赏电视剧",
+    "kicker": "Series",
+    "note": "一集一集追过的故事",
+    "emptyText": "电视剧清单整理中，稍后补充。",
+    "items": []
+  },
+  {
+    "id": "places",
+    "title": "旅行风景地",
+    "kicker": "Places",
+    "note": "走过并记住的风景",
+    "emptyText": "旅行记录整理中，稍后补充。",
+    "items": []
+  }
+]
