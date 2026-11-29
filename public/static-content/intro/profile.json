@@ -3,7 +3,7 @@
   "englishName": "Liangji Chen",
   "title": "软件工程师",
   "tagline": "关注软件与设计、CI/CD 与编程教育。在这里记录技术实践，也收藏日常好用的工具。",
-  "email": "rolandcljo@gmail.com",
+  "email": "rolandclj@gmail.com",
   "avatar": "/images/avatar.jpg",
   "bio": [
     "你好，我是陈良骥（Liangji Chen），一名软件工程师，长期关注软件工程与设计、CI/CD 以及编程教育。",
@@ -13,7 +13,7 @@
     { "label": "GitHub", "url": "https://github.com/LiangjiChen" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/liangji-chen-83b03925" },
     { "label": "Twitter", "url": "https://twitter.com/rolandclj" },
-    { "label": "Email", "url": "mailto:rolandcljo@gmail.com" }
+    { "label": "Email", "url": "mailto:rolandclj@gmail.com" }
   ],
   "skills": [
     {

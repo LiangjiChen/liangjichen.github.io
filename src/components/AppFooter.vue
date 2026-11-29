@@ -8,7 +8,7 @@ const year = new Date().getFullYear()
       <span>© {{ year }} 陈良骥 · Liangji Chen</span>
       <div class="footer-links">
         <a href="https://github.com/LiangjiChen" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:rolandcljo@gmail.com">Email</a>
+        <a href="mailto:rolandclj@gmail.com">Email</a>
       </div>
     </div>
   </footer>
