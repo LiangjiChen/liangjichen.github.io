@@ -1,7 +1,7 @@
 [
   {
     "id": "books",
-    "title": "读过的书籍",
+    "title": "书籍",
     "kicker": "Books",
     "note": "读完后留下的一点记录",
     "emptyText": "书籍清单整理中，稍后补充。",
@@ -23,19 +23,19 @@
     ]
   },
   {
-    "id": "movies",
-    "title": "看过的电影",
-    "kicker": "Movies",
-    "note": "值得回味的银幕时刻",
-    "emptyText": "电影清单整理中，稍后补充。",
+    "id": "games",
+    "title": "游戏",
+    "kicker": "Games",
+    "note": "玩过并记住的作品",
+    "emptyText": "游戏清单整理中，稍后补充。",
     "items": []
   },
   {
     "id": "series",
-    "title": "欣赏电视剧",
+    "title": "影视",
     "kicker": "Series",
-    "note": "一集一集追过的故事",
-    "emptyText": "电视剧清单整理中，稍后补充。",
+    "note": "看过的剧集与电影",
+    "emptyText": "影视清单整理中，稍后补充。",
     "items": [
       {
         "slug": "great-long-march",
@@ -100,7 +100,7 @@
   },
   {
     "id": "places",
-    "title": "旅行风景地",
+    "title": "旅行",
     "kicker": "Places",
     "note": "走过并记住的风景",
     "emptyText": "旅行记录整理中，稍后补充。",
