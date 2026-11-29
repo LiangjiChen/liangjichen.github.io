@@ -33,17 +33,23 @@ onMounted(async () => {
         </div>
 
         <div v-if="section.items.length" class="tool-grid">
-          <article v-for="item in section.items" :key="item.title" class="tool-card">
+          <RouterLink
+            v-for="item in section.items"
+            :key="item.slug"
+            class="tool-card"
+            :to="`/life/${section.id}/${item.slug}`"
+          >
             <div class="tool-topline">
               <span class="tool-category">{{ section.kicker }}</span>
-              <span class="life-meta">{{ item.meta }}</span>
+              <span v-if="item.meta" class="life-meta">{{ item.meta }}</span>
+              <span v-else class="tool-arrow" aria-hidden="true">→</span>
             </div>
             <h3 class="tool-name">{{ item.title }}</h3>
-            <p class="tool-desc">{{ item.description }}</p>
+            <p v-if="item.description" class="tool-desc">{{ item.description }}</p>
             <div v-if="item.tags && item.tags.length" class="tool-tags">
               <span v-for="tag in item.tags" :key="tag" class="tool-tag">{{ tag }}</span>
             </div>
-          </article>
+          </RouterLink>
         </div>
 
         <p v-else class="state">{{ section.emptyText }}</p>

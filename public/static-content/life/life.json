@@ -5,7 +5,22 @@
     "kicker": "Books",
     "note": "读完后留下的一点记录",
     "emptyText": "书籍清单整理中，稍后补充。",
-    "items": []
+    "items": [
+      {
+        "slug": "three-body",
+        "title": "三体",
+        "meta": "刘慈欣",
+        "description": "",
+        "tags": []
+      },
+      {
+        "slug": "game-of-thrones",
+        "title": "权力的游戏",
+        "meta": "乔治·R·R·马丁",
+        "description": "",
+        "tags": []
+      }
+    ]
   },
   {
     "id": "movies",
@@ -21,7 +36,57 @@
     "kicker": "Series",
     "note": "一集一集追过的故事",
     "emptyText": "电视剧清单整理中，稍后补充。",
-    "items": []
+    "items": [
+      {
+        "slug": "great-long-march",
+        "title": "伟大的长征",
+        "meta": "",
+        "description": "",
+        "tags": []
+      },
+      {
+        "slug": "ever-night",
+        "title": "将夜",
+        "meta": "",
+        "description": "",
+        "tags": []
+      },
+      {
+        "slug": "game-of-thrones",
+        "title": "权力的游戏",
+        "meta": "",
+        "description": "",
+        "tags": []
+      },
+      {
+        "slug": "house-of-the-dragon",
+        "title": "龙之家族",
+        "meta": "",
+        "description": "",
+        "tags": []
+      },
+      {
+        "slug": "a-knight-of-the-seven-kingdoms",
+        "title": "七王国的骑士",
+        "meta": "",
+        "description": "",
+        "tags": []
+      },
+      {
+        "slug": "vikings",
+        "title": "维京传奇",
+        "meta": "",
+        "description": "",
+        "tags": []
+      },
+      {
+        "slug": "westworld",
+        "title": "西部世界",
+        "meta": "",
+        "description": "",
+        "tags": []
+      }
+    ]
   },
   {
     "id": "places",
