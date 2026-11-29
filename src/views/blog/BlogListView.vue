@@ -1,9 +1,13 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { fetchPosts } from '../../api/blog'
 
 const posts = ref([])
 const error = ref('')
+
+const sortedPosts = computed(() =>
+  [...posts.value].sort((a, b) => b.date.localeCompare(a.date))
+)
 
 const formatDate = (value) =>
   new Intl.DateTimeFormat('zh-CN', {
@@ -34,7 +38,7 @@ onMounted(async () => {
 
     <div v-else class="post-list">
       <RouterLink
-        v-for="post in posts"
+        v-for="post in sortedPosts"
         :key="post.slug"
         :to="`/blog/${post.slug}`"
         class="post-item"
