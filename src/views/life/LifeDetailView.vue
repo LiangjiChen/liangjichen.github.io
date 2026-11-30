@@ -1,0 +1,70 @@
+<script setup>
+import { computed, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { marked } from 'marked'
+import { fetchLife } from '../../api/life'
+
+const route = useRoute()
+const section = ref(null)
+const item = ref(null)
+const error = ref('')
+
+const html = computed(() => (item.value?.content ? marked.parse(item.value.content) : ''))
+
+watch(
+  () => [route.params.sectionId, route.params.slug],
+  async () => {
+    error.value = ''
+    item.value = null
+    try {
+      const sections = await fetchLife()
+      const matched = sections.find((s) => s.id === route.params.sectionId) || null
+      section.value = matched
+      item.value = matched?.items.find((i) => i.slug === route.params.slug) || null
+      if (!item.value) {
+        error.value = '没有找到这条记录'
+      } else {
+        document.title = `${item.value.title} · 陈良骥`
+      }
+    } catch (err) {
+      error.value = err.message
+    }
+  },
+  { immediate: true }
+)
+</script>
+
+<template>
+  <div class="page">
+    <div class="page-head">
+      <RouterLink to="/life" class="back-link">← 返回生活</RouterLink>
+      <p v-if="section" class="page-kicker">{{ section.kicker }}</p>
+      <h1 class="page-title">{{ item ? item.title : '生活' }}</h1>
+      <p v-if="item && item.meta" class="page-desc">{{ item.meta }}</p>
+    </div>
+
+    <p v-if="error" class="state state-error">{{ error }}</p>
+    <p v-else-if="!item" class="state">加载中…</p>
+
+    <template v-else>
+      <div v-if="html" class="prose" v-html="html"></div>
+      <section v-else class="section">
+        <p class="state">详情内容待添加</p>
+      </section>
+
+      <section v-if="item.embed" class="embed">
+        <div class="embed-head">
+          <span class="embed-title">在线内容</span>
+          <a class="embed-link" :href="item.embed" target="_blank" rel="noopener">新窗口打开 ↗</a>
+        </div>
+        <iframe
+          class="embed-frame"
+          :src="item.embed"
+          :title="item.title"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+        ></iframe>
+      </section>
+    </template>
+  </div>
+</template>
