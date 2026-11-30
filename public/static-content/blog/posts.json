@@ -14,5 +14,13 @@
     "date": "2026-11-17",
     "tags": ["Vue", "前端", "静态站点"],
     "file": "rebuild-site-with-vue-and-spring-boot.md"
+  },
+  {
+    "slug": "cultural-on-map-share",
+    "title": "诗词山河：从一句需求到 600 首唐宋诗词的可探索地图",
+    "summary": "从一句需求到 600 首唐宋诗词的可探索地图，分享「诗词山河」的创作过程。",
+    "date": "2026-11-30",
+    "tags": ["创作分享", "AI", "Vibe Coding"],
+    "file": "cultural-on-map-share.md"
   }
 ]
