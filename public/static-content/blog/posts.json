@@ -22,5 +22,21 @@
     "date": "2026-11-30",
     "tags": ["创作分享", "AI", "Vibe Coding"],
     "file": "cultural-on-map-share.md"
+  },
+  {
+    "slug": "agile-pig-and-chicken-story",
+    "title": "敏捷开发里猪和鸡的故事：参与和投入的区别",
+    "summary": "用「火腿鸡蛋」的寓言理解 Scrum 中 involved 与 committed 的区别，以及这个比喻在今天的适用边界。",
+    "date": "2026-12-11",
+    "tags": ["敏捷", "Scrum"],
+    "file": "agile-pig-and-chicken-story.md"
+  },
+  {
+    "slug": "vibe-coding-with-ai",
+    "title": "Vibe Coding：用 AI 把想法更快变成软件",
+    "summary": "关于 AI 协作开发的一点实践：说清需求、小步验证、坚持审查，并保留工程化习惯。",
+    "date": "2026-12-11",
+    "tags": ["AI", "Vibe Coding", "工程实践"],
+    "file": "vibe-coding-with-ai.md"
   }
 ]

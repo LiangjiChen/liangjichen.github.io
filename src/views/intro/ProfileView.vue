@@ -1,36 +1,15 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { fetchProfile } from '../../api/intro'
-import { fetchPosts } from '../../api/blog'
 
 const profile = ref(null)
 const error = ref('')
-const posts = ref([])
-
-const latestPosts = computed(() =>
-  [...posts.value].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 2)
-)
-
-const formatDate = (value) =>
-  new Intl.DateTimeFormat('zh-CN', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  }).format(new Date(value))
 
 onMounted(async () => {
   try {
     profile.value = await fetchProfile()
   } catch (err) {
     error.value = err.message
-  }
-})
-
-onMounted(async () => {
-  try {
-    posts.value = await fetchPosts()
-  } catch {
-    posts.value = []
   }
 })
 </script>
@@ -91,30 +70,6 @@ onMounted(async () => {
             <h3>{{ item.title }}</h3>
             <p>{{ item.description }}</p>
           </article>
-        </div>
-      </section>
-
-      <section v-if="latestPosts.length" class="section">
-        <div class="section-head">
-          <h2 class="section-title">最新博客</h2>
-          <RouterLink to="/blog" class="section-note">全部博客 →</RouterLink>
-        </div>
-        <div class="post-list">
-          <RouterLink
-            v-for="post in latestPosts"
-            :key="post.slug"
-            :to="`/blog/${post.slug}`"
-            class="post-item"
-          >
-            <time class="post-date" :datetime="post.date">{{ formatDate(post.date) }}</time>
-            <div>
-              <h3 class="post-title">{{ post.title }}</h3>
-              <p class="post-summary">{{ post.summary }}</p>
-              <div class="post-meta">
-                <span v-for="tag in post.tags" :key="tag" class="tag">{{ tag }}</span>
-              </div>
-            </div>
-          </RouterLink>
         </div>
       </section>
 
