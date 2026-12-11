@@ -25,11 +25,19 @@
   },
   {
     "slug": "agile-pig-and-chicken-story",
-    "title": "敏捷开发里猪和鸡的故事：参与和投入的区别",
-    "summary": "用「火腿鸡蛋」的寓言理解 Scrum 中 involved 与 committed 的区别，以及这个比喻在今天的适用边界。",
+    "title": "敏捷开发里的“猪和鸡”：谁可以提建议，谁应该做决定？",
+    "summary": "从火腿鸡蛋的寓言，理解投入、参与和决策边界。",
     "date": "2026-12-11",
-    "tags": ["敏捷", "Scrum"],
+    "tags": ["敏捷开发", "Scrum", "团队协作"],
     "file": "agile-pig-and-chicken-story.md"
+  },
+  {
+    "slug": "ai-software-good-products",
+    "title": "AI 让写软件更容易，为什么好产品依然稀缺？",
+    "summary": "尝试通过AI创作：AI 降低了软件开发门槛，但好产品仍取决于用户理解、产品取舍与长期信任。",
+    "date": "2026-12-11",
+    "tags": ["AI", "软件", "互联网"],
+    "file": "ai-software-good-products.md"
   },
   {
     "slug": "vibe-coding-with-ai",

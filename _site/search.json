@@ -1,0 +1,35 @@
+[
+  
+    {
+      "title"    : "敏捷开发里的“猪和鸡”：谁可以提建议，谁应该做决定？",
+      "subtitle" : "从火腿鸡蛋的寓言，理解投入、参与和决策边界",
+      "tags"     : "敏捷开发, Scrum, 团队协作",
+      "url"      : "/2026/12/11/scrum-pigs-and-chickens/",
+      "date"     : "2026-12-11 00:00:00 +0000"
+    } ,
+  
+    {
+      "title"    : "AI 让写软件更容易，为什么好产品依然稀缺？",
+      "subtitle" : "尝试通过AI创作",
+      "tags"     : "AI, 软件, 互联网",
+      "url"      : "/2026/12/11/ai-software-good-products/",
+      "date"     : "2026-12-11 00:00:00 +0000"
+    } ,
+  
+    {
+      "title"    : "Hello 2020",
+      "subtitle" : "Hello World, I&#39;m Liangji Chen",
+      "tags"     : "Web, CSS",
+      "url"      : "/2020/09/16/hello-2020/",
+      "date"     : "2020-09-16 00:00:00 +0000"
+    } ,
+  
+    {
+      "title"    : "Welcome to Jekyll!",
+      "subtitle" : "",
+      "tags"     : "",
+      "url"      : "/jekyll/update/2020/09/15/welcome-to-jekyll/",
+      "date"     : "2020-09-15 11:23:00 +0000"
+    } 
+  
+]
