@@ -1003,18 +1003,16 @@
 <circle cx="600" cy="400" r="26" fill="url(#core)"/>
 <circle cx="600" cy="400" r="3" fill="#fff4d6"/>
 <line x1="693.1" y1="245.2" x2="502.0" y2="277.0" stroke="#d8b06a" stroke-width="2.6" stroke-dasharray="10 7" opacity=".9" marker-start="url(#ar)" marker-end="url(#ar)"/>
-<polygon points="635.7459867706068,239.73679559029068 650.7459867706068,254.73679559029068 635.7459867706068,269.7367955902907 620.7459867706068,254.73679559029068" fill="#3b2f17" stroke="#e3c07a" stroke-width="2"/>
-<circle cx="635.7459867706068" cy="254.73679559029068" r="3.4" fill="#f3dda8"/>
-<rect x="549.7459867706068" y="176.73679559029068" width="172" height="50" rx="8" fill="#0a1120" fill-opacity=".82" stroke="#e3c07a" stroke-opacity=".38"/>
-<text x="635.7459867706068" y="198.73679559029068" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="600" fill="#f3dda8" text-anchor="middle" opacity="1" letter-spacing="0">费沙自治领</text>
-<text x="635.7459867706068" y="216.73679559029068" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="400" fill="#cdb78a" text-anchor="middle" opacity="1" letter-spacing="0">经济中立 · 走廊枢纽</text>
+<path d="M 694.7 399.2 Q 520 560 370.6 400.1" fill="none" stroke="#d8b06a" stroke-width="2.6" stroke-dasharray="10 7" opacity=".85" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<polygon points="526.3158566017784,464.82640101612844 541.3158566017784,479.82640101612844 526.3158566017784,494.82640101612844 511.31585660177836,479.82640101612844" fill="#3b2f17" stroke="#e3c07a" stroke-width="2"/>
+<circle cx="526.3" cy="479.8" r="3.4" fill="#f3dda8"/>
+<rect x="438.31585660177836" y="507.82640101612844" width="176" height="52" rx="8" fill="#0a1120" fill-opacity=".82" stroke="#e3c07a" stroke-opacity=".38"/>
+<text x="526.3158566017784" y="529.8264010161284" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#f3dda8" text-anchor="middle" opacity="1" letter-spacing="0">费沙走廊</text>
+<text x="526.3158566017784" y="547.8264010161284" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="10.8" font-weight="400" fill="#cdb78a" text-anchor="middle" opacity="1" letter-spacing="0">费沙自治领 · 经济中立枢纽</text>
 <polygon points="524.9092789977425,260.1577056000092 537.9092789977425,271.1577056000092 533.9092789977425,285.1577056000092 515.9092789977425,285.1577056000092 511.9092789977425,271.1577056000092" fill="#152741" stroke="#9ccbf0" stroke-width="2"/>
-<rect x="326.9092789977425" y="229.1577056000092" width="176" height="46" rx="8" fill="#0a1120" fill-opacity=".82" stroke="#6fa8dc" stroke-opacity=".38"/>
-<text x="414.9092789977425" y="250.1577056000092" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="600" fill="#d6e9fa" text-anchor="middle" opacity="1" letter-spacing="0">伊谢尔伦要塞</text>
-<text x="414.9092789977425" y="265.1577056000092" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="400" fill="#9dbcd8" text-anchor="middle" opacity="1" letter-spacing="0">同盟侧门户 · 多次易手</text>
-<rect x="505.52643236617087" y="285.0888335246764" width="184" height="46" rx="8" fill="#0a1120" fill-opacity=".82" stroke="#6f86c9" stroke-opacity=".38"/>
-<text x="597.5264323661709" y="306.0888335246764" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="600" fill="#e8d7ae" text-anchor="middle" opacity="1" letter-spacing="0">伊谢尔伦走廊</text>
-<text x="597.5264323661709" y="322.0888335246764" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="400" fill="#b9c4d8" text-anchor="middle" opacity="1" letter-spacing="0">两条旋臂间唯一可通航走廊</text>
+<rect x="527.5264323661709" y="285.0888335246764" width="184" height="46" rx="8" fill="#0a1120" fill-opacity=".82" stroke="#6f86c9" stroke-opacity=".38"/>
+<text x="619.5264323661709" y="306.0888335246764" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="600" fill="#e8d7ae" text-anchor="middle" opacity="1" letter-spacing="0">伊谢尔伦走廊</text>
+<text x="619.5264323661709" y="322.0888335246764" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="400" fill="#b9c4d8" text-anchor="middle" opacity="1" letter-spacing="0">伊谢尔伦要塞 · 同盟侧门户</text>
 <rect x="760" y="286" width="242" height="84" rx="8" fill="#0a1120" fill-opacity=".82" stroke="#d98b6a" stroke-opacity=".38"/>
 <text x="776" y="313" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="25" font-weight="700" fill="#ffe0c8" text-anchor="start" opacity="1" letter-spacing="0">银河帝国</text>
 <text x="776" y="336" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="400" fill="#efb69b" text-anchor="start" opacity="1" letter-spacing="0">猎户臂 · 首都奥丁</text>
@@ -1043,10 +1041,10 @@
 <circle cx="378" cy="570" r="2.2" fill="#9fb3d9" opacity=".7"/>
 <text x="365.6297652949909" y="592.4171671151743" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="500" fill="#a8bade" text-anchor="start" opacity="1" letter-spacing="0">人马臂</text>
 <text x="365.6297652949909" y="608.4171671151743" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" font-weight="400" fill="#7d8fb3" text-anchor="start" opacity="1" letter-spacing="1">SAGITTARIUS ARM</text>
-<text x="600" y="434" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="600" fill="#f0d9a6" text-anchor="middle" opacity="1" letter-spacing="0">银心</text>
-<text x="600" y="450" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="9" font-weight="400" fill="#b9a06a" text-anchor="middle" opacity="1" letter-spacing="1">GALACTIC CENTER</text>
+<text x="600" y="424" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="600" fill="#f0d9a6" text-anchor="middle" opacity="1" letter-spacing="0">银心</text>
+<text x="600" y="440" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="9" font-weight="400" fill="#b9a06a" text-anchor="middle" opacity="1" letter-spacing="1">GALACTIC CENTER</text>
 <text x="56" y="60" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="600" fill="#e8eefb" text-anchor="start" opacity="1" letter-spacing="0">银河疆域分布示意图</text>
-<text x="56" y="82" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" fill="#8fa3c8" text-anchor="start" opacity="1" letter-spacing="1">猎户臂与人马臂 · 伊谢尔伦走廊</text>
+<text x="56" y="82" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" fill="#8fa3c8" text-anchor="start" opacity="1" letter-spacing="1">猎户臂与人马臂 · 伊谢尔伦走廊与费沙走廊</text>
 <circle cx="60" cy="706" r="6" fill="#6e2323" stroke="#d98b6a" stroke-width="1.4"/>
 <text x="74" y="710" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="400" fill="#c9d5ea" text-anchor="start" opacity="1" letter-spacing="0">银河帝国（猎户臂）</text>
 <circle cx="252" cy="706" r="6" fill="#16456c" stroke="#8fc2ee" stroke-width="1.4"/>
