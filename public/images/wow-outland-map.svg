@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660" role="img" aria-label="外域地图">
+  <defs>
+    <radialGradient id="void" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0" stop-color="#2a1a44"/>
+      <stop offset="0.55" stop-color="#170f2a"/>
+      <stop offset="1" stop-color="#0b0718"/>
+    </radialGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b79f7d"/>
+      <stop offset="1" stop-color="#7d6650"/>
+    </linearGradient>
+    <linearGradient id="rock2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8906f"/>
+      <stop offset="1" stop-color="#6c5844"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="660" fill="url(#void)"/>
+  <g opacity="0.5">
+    <circle cx="140" cy="120" r="90" fill="#5b3f86" opacity="0.25"/>
+    <circle cx="960" cy="180" r="120" fill="#3d2a63" opacity="0.3"/>
+    <circle cx="880" cy="560" r="100" fill="#5a2f5e" opacity="0.2"/>
+  </g>
+  <g fill="#cbb8ff" opacity="0.5">
+    <circle cx="90" cy="300" r="1.4"/><circle cx="180" cy="240" r="1"/><circle cx="260" cy="120" r="1.2"/>
+    <circle cx="420" cy="90" r="1"/><circle cx="760" cy="70" r="1.3"/><circle cx="1010" cy="300" r="1"/>
+    <circle cx="1040" cy="430" r="1.4"/><circle cx="120" cy="560" r="1.1"/><circle cx="700" cy="610" r="1"/>
+  </g>
+
+  <text x="52" y="64" font-family="'Songti SC','Noto Serif SC',serif" font-size="32" font-weight="700" fill="#e9dcff" letter-spacing="4">外域</text>
+  <text x="54" y="88" font-family="'Songti SC','Noto Serif SC',serif" font-size="12" fill="#a893c9" letter-spacing="2">OUTLAND · 德拉诺的残骸</text>
+  <line x1="52" y1="100" x2="300" y2="100" stroke="#8d6fc0" stroke-width="1.2" opacity="0.8"/>
+
+  <!-- floating rocks -->
+  <g filter="url(#sh)">
+    <path d="M190 214 C240 190 300 196 330 224 C360 252 348 292 312 308 C276 324 228 316 202 292 C176 268 168 234 190 214 Z" fill="url(#rock2)" stroke="#4a3826" stroke-width="2"/>
+    <path d="M250 318 C282 304 316 312 326 332 C336 352 316 368 288 366 C260 364 240 350 242 334 C243 326 245 322 250 318 Z" fill="url(#rock2)" stroke="#4a3826" stroke-width="1.6"/>
+
+    <path d="M432 128 C486 104 548 116 576 150 C604 184 590 228 548 242 C506 256 456 244 430 214 C404 184 402 148 432 128 Z" fill="url(#rock)" stroke="#4a3826" stroke-width="2"/>
+
+    <path d="M720 132 C772 110 838 120 872 152 C906 184 894 226 852 242 C810 258 758 246 730 218 C702 190 694 148 720 132 Z" fill="url(#rock2)" stroke="#4a3826" stroke-width="2"/>
+
+    <path d="M500 300 C548 280 610 288 642 316 C674 344 664 386 626 404 C588 422 536 414 508 388 C480 362 472 318 500 300 Z" fill="url(#rock)" stroke="#4a3826" stroke-width="2"/>
+
+    <path d="M812 320 C862 300 926 310 958 340 C990 370 978 414 938 430 C898 446 846 436 818 410 C790 384 784 338 812 320 Z" fill="url(#rock2)" stroke="#4a3826" stroke-width="2"/>
+
+    <path d="M820 470 C866 452 924 462 952 490 C980 518 968 558 930 572 C892 586 844 576 818 552 C792 528 792 486 820 470 Z" fill="url(#rock2)" stroke="#4a3826" stroke-width="2"/>
+
+    <path d="M300 420 C352 398 414 408 444 438 C474 468 462 512 422 530 C382 548 330 538 304 510 C278 482 272 438 300 420 Z" fill="url(#rock)" stroke="#4a3826" stroke-width="2"/>
+  </g>
+
+  <!-- dark portal glow -->
+  <g filter="url(#glow)">
+    <ellipse cx="900" cy="520" rx="42" ry="52" fill="#1a5c3a" opacity="0.55"/>
+    <path d="M884 486 h32 v58 a16 16 0 0 1 -32 0 Z" fill="#0e2b1e" stroke="#5fe0a4" stroke-width="2"/>
+    <text x="900" y="596" text-anchor="middle" font-size="10.5" fill="#9fe8c6" font-family="'Songti SC',serif">黑暗之门</text>
+  </g>
+
+  <!-- labels -->
+  <g font-family="'Songti SC','Noto Serif SC',serif">
+    <text x="258" y="252" text-anchor="middle" font-size="17" font-weight="700" fill="#f0e2c4">赞加沼泽</text>
+    <text x="258" y="270" text-anchor="middle" font-size="9" fill="#cdb894">Zangarmarsh</text>
+
+    <text x="500" y="166" text-anchor="middle" font-size="17" font-weight="700" fill="#f0e2c4">刀锋山</text>
+    <text x="500" y="184" text-anchor="middle" font-size="9" fill="#cdb894">Blade's Edge Mountains</text>
+
+    <text x="796" y="172" text-anchor="middle" font-size="17" font-weight="700" fill="#e5d2ff">虚空风暴</text>
+    <text x="796" y="190" text-anchor="middle" font-size="9" fill="#b9a3d9">Netherstorm</text>
+
+    <text x="570" y="344" text-anchor="middle" font-size="17" font-weight="700" fill="#f0e2c4">泰罗卡森林</text>
+    <text x="570" y="362" text-anchor="middle" font-size="9" fill="#cdb894">Terokkar Forest</text>
+
+    <text x="884" y="370" text-anchor="middle" font-size="17" font-weight="700" fill="#f0e2c4">地狱火半岛</text>
+    <text x="884" y="388" text-anchor="middle" font-size="9" fill="#cdb894">Hellfire Peninsula</text>
+
+    <text x="886" y="522" text-anchor="middle" font-size="16" font-weight="700" fill="#f0e2c4">影月谷</text>
+    <text x="886" y="540" text-anchor="middle" font-size="9" fill="#cdb894">Shadowmoon Valley</text>
+
+    <text x="372" y="474" text-anchor="middle" font-size="17" font-weight="700" fill="#f0e2c4">纳格兰</text>
+    <text x="372" y="492" text-anchor="middle" font-size="9" fill="#cdb894">Nagrand</text>
+  </g>
+
+  <!-- Shattrath -->
+  <g transform="translate(576,388)">
+    <circle r="9" fill="#f2d79a" stroke="#7a5c2e" stroke-width="1.5"/>
+    <circle r="17" fill="none" stroke="#f2d79a" stroke-width="1" opacity="0.5"/>
+    <text x="26" y="4" font-size="11" fill="#f5e6c4" font-family="'Songti SC',serif">沙塔斯城</text>
+  </g>
+
+  <!-- caption -->
+  <g transform="translate(52,556)">
+    <rect width="360" height="76" rx="8" fill="#0d0819" fill-opacity="0.7" stroke="#8d6fc0" stroke-opacity="0.4"/>
+    <text x="16" y="26" font-size="11" fill="#dcd0f0" font-family="'Songti SC',serif">德拉诺在爆炸后碎裂为漂浮的陆块，</text>
+    <text x="16" y="46" font-size="11" fill="#dcd0f0" font-family="'Songti SC',serif">残存区域被统称为“外域”。</text>
+    <text x="16" y="66" font-size="9.5" fill="#a893c9" font-family="sans-serif">Schematic map · not to scale</text>
+  </g>
+</svg>

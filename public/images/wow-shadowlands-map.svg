@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660" role="img" aria-label="暗影界地图">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0" stop-color="#20203c"/>
+      <stop offset="0.6" stop-color="#121226"/>
+      <stop offset="1" stop-color="#080810"/>
+    </radialGradient>
+    <radialGradient id="bastion" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#eef4ff"/>
+      <stop offset="0.6" stop-color="#b9cdf0"/>
+      <stop offset="1" stop-color="#7f97c4"/>
+    </radialGradient>
+    <radialGradient id="mald" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#9fce7a"/>
+      <stop offset="0.6" stop-color="#5d8f4a"/>
+      <stop offset="1" stop-color="#395c2e"/>
+    </radialGradient>
+    <radialGradient id="arden" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#7fe0d4"/>
+      <stop offset="0.6" stop-color="#3f8f9c"/>
+      <stop offset="1" stop-color="#265a6b"/>
+    </radialGradient>
+    <radialGradient id="rev" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#e08a7a"/>
+      <stop offset="0.6" stop-color="#9c3f3f"/>
+      <stop offset="1" stop-color="#5e2226"/>
+    </radialGradient>
+    <radialGradient id="maw" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="0.55" stop-color="#1a0f22"/>
+      <stop offset="1" stop-color="#2a1836" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="660" fill="url(#bg)"/>
+  <g fill="#cfd6ff" opacity="0.45">
+    <circle cx="120" cy="90" r="1.2"/><circle cx="220" cy="60" r="1"/><circle cx="380" cy="100" r="1.3"/>
+    <circle cx="700" cy="80" r="1"/><circle cx="980" cy="120" r="1.2"/><circle cx="1040" cy="260" r="1"/>
+    <circle cx="80" cy="360" r="1.1"/><circle cx="1000" cy="420" r="1.3"/><circle cx="160" cy="600" r="1"/>
+  </g>
+
+  <text x="52" y="64" font-family="'Songti SC','Noto Serif SC',serif" font-size="32" font-weight="700" fill="#e6e2ff" letter-spacing="4">暗影界</text>
+  <text x="54" y="88" font-family="'Songti SC','Noto Serif SC',serif" font-size="12" fill="#9c97c9" letter-spacing="2">SHADOWLANDS · 死亡原力的领域</text>
+  <line x1="52" y1="100" x2="330" y2="100" stroke="#8d6fc0" stroke-width="1.2" opacity="0.8"/>
+
+  <!-- links from Oribos -->
+  <g stroke="#c8b27a" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.55">
+    <line x1="550" y1="330" x2="300" y2="205"/>
+    <line x1="550" y1="330" x2="800" y2="205"/>
+    <line x1="550" y1="330" x2="300" y2="470"/>
+    <line x1="550" y1="330" x2="800" y2="470"/>
+    <line x1="550" y1="330" x2="550" y2="500"/>
+  </g>
+
+  <!-- realms -->
+  <g filter="url(#sh)">
+    <path d="M300 118 C372 96 452 128 470 190 C488 252 444 306 372 312 C300 318 238 282 230 222 C224 176 250 132 300 118 Z" fill="url(#bastion)" opacity="0.92"/>
+    <path d="M800 118 C872 96 952 128 970 190 C988 252 944 306 872 312 C800 318 738 282 730 222 C724 176 750 132 800 118 Z" fill="url(#mald)" opacity="0.92"/>
+    <path d="M300 372 C372 350 452 382 470 444 C488 506 444 560 372 566 C300 572 238 536 230 476 C224 430 250 386 300 372 Z" fill="url(#arden)" opacity="0.92"/>
+    <path d="M800 372 C872 350 952 382 970 444 C988 506 944 560 872 566 C800 572 738 536 730 476 C724 430 750 386 800 372 Z" fill="url(#rev)" opacity="0.92"/>
+  </g>
+
+  <!-- Oribos -->
+  <g filter="url(#soft)">
+    <circle cx="550" cy="330" r="58" fill="#0b0b18" stroke="#e2cd96" stroke-width="2"/>
+    <circle cx="550" cy="330" r="44" fill="none" stroke="#e2cd96" stroke-width="1.2" opacity="0.75"/>
+    <circle cx="550" cy="330" r="30" fill="none" stroke="#a9c6e8" stroke-width="1" opacity="0.6"/>
+    <circle cx="550" cy="330" r="12" fill="#f3e3b6"/>
+    <path d="M550 272 v-14 M550 388 v14 M492 330 h-14 M608 330 h14" stroke="#e2cd96" stroke-width="1.6"/>
+  </g>
+  <text x="550" y="404" text-anchor="middle" font-size="13" fill="#f0e2b8" font-family="'Songti SC',serif">奥利波斯</text>
+  <text x="550" y="419" text-anchor="middle" font-size="8.5" fill="#b3a98f" font-family="sans-serif" letter-spacing="1">ORIBOS</text>
+
+  <!-- Maw -->
+  <g filter="url(#soft)">
+    <ellipse cx="550" cy="540" rx="120" ry="66" fill="url(#maw)"/>
+    <path d="M550 494 C590 494 616 516 616 544 C616 576 588 596 550 596 C512 596 484 576 484 544 C484 516 510 494 550 494 Z" fill="#05040a" stroke="#6b4f86" stroke-width="1.4"/>
+    <path d="M550 512 a30 30 0 1 1 -30 30 a22 22 0 1 0 22 22" fill="none" stroke="#8b6aa8" stroke-width="1" opacity="0.6"/>
+  </g>
+  <text x="550" y="624" text-anchor="middle" font-size="12.5" fill="#c9b2de" font-family="'Songti SC',serif">噬渊</text>
+  <text x="550" y="638" text-anchor="middle" font-size="8.5" fill="#8f7aa6" font-family="sans-serif" letter-spacing="1">THE MAW</text>
+
+  <!-- Korthia -->
+  <g filter="url(#sh)">
+    <path d="M640 566 C660 556 682 562 686 578 C690 594 674 606 656 602 C638 598 628 584 632 574 Z" fill="#4a3f56" stroke="#9a86b0" stroke-width="1.2"/>
+  </g>
+  <text x="700" y="590" font-size="9.5" fill="#bda9cf" font-family="'Songti SC',serif">刻希亚</text>
+
+  <!-- Zereth Mortis inset -->
+  <g>
+    <rect x="906" y="486" width="156" height="126" rx="10" fill="#0a0a14" stroke="#c8b27a" stroke-dasharray="5 4" opacity="0.95"/>
+    <path d="M944 556 C956 534 998 528 1020 544 C1042 560 1040 590 1014 600 C986 610 952 596 942 576 Z" fill="#6a6046" stroke="#e2cd96" stroke-width="1"/>
+    <circle cx="982" cy="564" r="6" fill="#e2cd96"/>
+    <text x="984" y="514" text-anchor="middle" font-size="11" fill="#e8d9b4" font-family="'Songti SC',serif">扎雷殁提斯</text>
+    <text x="984" y="530" text-anchor="middle" font-size="8" fill="#a99a78" font-family="sans-serif" letter-spacing="0.6">ZERETH MORTIS</text>
+  </g>
+
+  <!-- realm labels -->
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="350" y="212" font-size="19" font-weight="700" fill="#26324a">晋升堡垒</text>
+    <text x="350" y="232" font-size="9.5" fill="#3c4b66">BASTION</text>
+    <text x="350" y="250" font-size="9.5" fill="#3c4b66">格里恩 · 灵魂的晋升</text>
+
+    <text x="850" y="212" font-size="19" font-weight="700" fill="#f1f7df">玛卓克萨斯</text>
+    <text x="850" y="232" font-size="9.5" fill="#d3e6c3">MALDRAXXUS</text>
+    <text x="850" y="250" font-size="9.5" fill="#d3e6c3">通灵领主 · 战争与瘟疫</text>
+
+    <text x="350" y="466" font-size="19" font-weight="700" fill="#eaf7f4">炽蓝仙野</text>
+    <text x="350" y="486" font-size="9.5" fill="#c8e6e2">ARDENWEALD</text>
+    <text x="350" y="504" font-size="9.5" fill="#c8e6e2">法夜 · 自然与梦境</text>
+
+    <text x="850" y="466" font-size="19" font-weight="700" fill="#ffe9e4">雷文德斯</text>
+    <text x="850" y="486" font-size="9.5" fill="#efc6bd">REVENDRETH</text>
+    <text x="850" y="504" font-size="9.5" fill="#efc6bd">温西尔 · 罪孽与救赎</text>
+  </g>
+
+  <g transform="translate(52,556)">
+    <rect width="380" height="76" rx="8" fill="#0a0a14" fill-opacity="0.75" stroke="#8d6fc0" stroke-opacity="0.4"/>
+    <text x="16" y="26" font-size="11" fill="#d6d0ea" font-family="'Songti SC',serif">灵魂进入暗影界后，由仲裁官分配至四大盟约，</text>
+    <text x="16" y="46" font-size="11" fill="#d6d0ea" font-family="'Songti SC',serif">无法被审判者则被投入噬渊。</text>
+    <text x="16" y="66" font-size="9" fill="#9c97c9" font-family="sans-serif">Schematic map · not to scale</text>
+  </g>
+</svg>
