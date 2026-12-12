@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="mapTitle mapDesc">
+  <title id="mapTitle">银河英雄传说星域示意图</title>
+  <desc id="mapDesc">示意图：银河帝国位于银河系中心方向，自由行星同盟位于旋臂外缘，两者之间由伊谢尔伦走廊连接，费沙自治领位于走廊中段，地球位于下方。</desc>
+
+  <defs>
+    <radialGradient id="space" cx="50%" cy="45%" r="78%">
+      <stop offset="0%" stop-color="#121a33"/>
+      <stop offset="60%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#060912"/>
+    </radialGradient>
+
+    <radialGradient id="band" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c9a86a" stop-opacity=".30"/>
+      <stop offset="55%" stop-color="#7d8fc4" stop-opacity=".14"/>
+      <stop offset="100%" stop-color="#7d8fc4" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="empireFill" cx="45%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#6d2323"/>
+      <stop offset="70%" stop-color="#3a1218"/>
+      <stop offset="100%" stop-color="#220b10"/>
+    </radialGradient>
+
+    <radialGradient id="allianceFill" cx="55%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#17466e"/>
+      <stop offset="70%" stop-color="#0e2740"/>
+      <stop offset="100%" stop-color="#09182a"/>
+    </radialGradient>
+
+    <pattern id="stars" width="96" height="96" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="14" r="1.1" fill="#dbe7ff" opacity=".55"/>
+      <circle cx="34" cy="6" r=".8" fill="#dbe7ff" opacity=".35"/>
+      <circle cx="58" cy="26" r="1.3" fill="#fff3d6" opacity=".6"/>
+      <circle cx="80" cy="10" r=".9" fill="#dbe7ff" opacity=".4"/>
+      <circle cx="18" cy="52" r=".9" fill="#dbe7ff" opacity=".45"/>
+      <circle cx="44" cy="66" r="1.1" fill="#fff3d6" opacity=".5"/>
+      <circle cx="70" cy="50" r=".8" fill="#dbe7ff" opacity=".35"/>
+      <circle cx="90" cy="74" r="1.2" fill="#dbe7ff" opacity=".5"/>
+      <circle cx="12" cy="84" r=".8" fill="#dbe7ff" opacity=".3"/>
+      <circle cx="60" cy="90" r="1" fill="#fff3d6" opacity=".45"/>
+    </pattern>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <marker id="warArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d8b06a"/>
+    </marker>
+  </defs>
+
+  <!-- 深空背景 -->
+  <rect width="1200" height="640" fill="url(#space)"/>
+  <rect width="1200" height="640" fill="url(#stars)"/>
+
+  <!-- 银河盘面示意 -->
+  <g opacity=".9">
+    <ellipse cx="600" cy="330" rx="575" ry="148" fill="url(#band)" transform="rotate(-7 600 330)"/>
+    <path d="M 70 360 C 260 250, 470 240, 620 300 C 780 364, 960 350, 1130 268" fill="none" stroke="#c9a86a" stroke-opacity=".22" stroke-width="2"/>
+    <path d="M 90 300 C 300 370, 520 390, 700 330 C 860 276, 1010 282, 1120 330" fill="none" stroke="#8fa6de" stroke-opacity=".18" stroke-width="2"/>
+  </g>
+
+  <!-- 银河帝国 -->
+  <path d="M 118 330 C 118 218, 202 158, 302 164 C 402 170, 468 240, 462 332 C 456 424, 380 486, 284 480 C 188 474, 118 430, 118 330 Z"
+        fill="url(#empireFill)" stroke="#d98b6a" stroke-opacity=".75" stroke-width="2.5"/>
+  <path d="M 118 330 C 118 218, 202 158, 302 164 C 402 170, 468 240, 462 332 C 456 424, 380 486, 284 480 C 188 474, 118 430, 118 330 Z"
+        fill="none" stroke="#f2c19e" stroke-opacity=".18" stroke-width="8" filter="url(#softGlow)"/>
+
+  <text x="286" y="306" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="34" font-weight="700" fill="#ffe6cf">银河帝国</text>
+  <text x="286" y="338" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="17" fill="#f0b9a0">专制君主制 · 首都奥丁</text>
+  <text x="286" y="364" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#d99f86" opacity=".9">占据银河系中心方向</text>
+
+  <!-- 自由行星同盟 -->
+  <path d="M 742 330 C 742 224, 818 160, 918 166 C 1018 172, 1082 238, 1076 332 C 1070 426, 996 486, 900 480 C 804 474, 742 428, 742 330 Z"
+        fill="url(#allianceFill)" stroke="#6fa8dc" stroke-opacity=".8" stroke-width="2.5"/>
+  <path d="M 742 330 C 742 224, 818 160, 918 166 C 1018 172, 1082 238, 1076 332 C 1070 426, 996 486, 900 480 C 804 474, 742 428, 742 330 Z"
+        fill="none" stroke="#9ccbf0" stroke-opacity=".18" stroke-width="8" filter="url(#softGlow)"/>
+
+  <text x="906" y="306" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="34" font-weight="700" fill="#e2f1ff">自由行星同盟</text>
+  <text x="906" y="338" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="17" fill="#a9cdec">民主共和制 · 首都海尼森</text>
+  <text x="906" y="364" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#8fb4d6" opacity=".95">位于银河系旋臂外缘</text>
+
+  <!-- 伊谢尔伦走廊 -->
+  <rect x="452" y="316" width="312" height="48" rx="24" fill="#c19a52" fill-opacity=".14" stroke="#d8b06a" stroke-opacity=".85" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="548" y="346" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#f0d9a6">伊谢尔伦走廊（唯一通道）</text>
+
+  <!-- 战争方向 -->
+  <line x1="470" y1="296" x2="742" y2="296" stroke="#d8b06a" stroke-opacity=".45" stroke-width="1.5" marker-start="url(#warArrow)" marker-end="url(#warArrow)"/>
+
+  <!-- 费沙自治领 -->
+  <g>
+    <rect x="575" y="222" width="176" height="52" rx="8" fill="#0c1220" fill-opacity=".78" stroke="#e3c07a" stroke-opacity=".35"/>
+    <polygon points="667,286 687,306 667,326 647,306" fill="#3a2f18" stroke="#e3c07a" stroke-width="2"/>
+    <circle cx="667" cy="306" r="4" fill="#e3c07a"/>
+    <text x="667" y="245" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#f3dda8">费沙自治领</text>
+    <text x="667" y="265" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#cdb78a">经济中立 · 贸易与情报枢纽</text>
+  </g>
+
+  <!-- 伊谢尔伦要塞 -->
+  <g>
+    <polygon points="742,326 758,335 758,353 742,362 726,353 726,335" fill="#1a2840" stroke="#9ccbf0" stroke-width="2"/>
+    <circle cx="742" cy="344" r="3.4" fill="#9ccbf0"/>
+    <rect x="668" y="384" width="172" height="48" rx="8" fill="#0c1220" fill-opacity=".8" stroke="#6fa8dc" stroke-opacity=".3"/>
+    <text x="754" y="406" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#d6e9fa">伊谢尔伦要塞</text>
+    <text x="754" y="423" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#9dbcd8">同盟侧门户 · 多次易手</text>
+  </g>
+
+  <!-- 地球 -->
+  <g>
+    <circle cx="592" cy="536" r="11" fill="#1d3a2c" stroke="#8fd6a8" stroke-width="2"/>
+    <ellipse cx="592" cy="536" rx="11" ry="4.2" fill="none" stroke="#8fd6a8" stroke-opacity=".55"/>
+    <text x="612" y="532" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#c8ebd6">地球 · 太阳系</text>
+    <text x="612" y="551" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#93b8a3">地球教圣地，被视为人类起源</text>
+  </g>
+
+  <!-- 图例 -->
+  <g font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#b9c4d8">
+    <circle cx="56" cy="600" r="6" fill="#6d2323" stroke="#d98b6a"/>
+    <text x="70" y="604">银河帝国</text>
+    <circle cx="156" cy="600" r="6" fill="#17466e" stroke="#6fa8dc"/>
+    <text x="170" y="604">自由行星同盟</text>
+    <polygon points="266,593 274,600 266,607 258,600" fill="#3a2f18" stroke="#e3c07a"/>
+    <text x="282" y="604">费沙自治领</text>
+    <circle cx="382" cy="600" r="6" fill="#1d3a2c" stroke="#8fd6a8"/>
+    <text x="396" y="604">地球</text>
+  </g>
+
+  <text x="1144" y="604" text-anchor="end" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#7d8798">示意图：方位与比例经简化，仅用于理解势力关系</text>
+</svg>
