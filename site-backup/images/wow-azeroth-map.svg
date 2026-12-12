@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="艾泽拉斯世界地图">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b4a5e"/>
+      <stop offset="0.55" stop-color="#1d3444"/>
+      <stop offset="1" stop-color="#152634"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9c49a"/>
+      <stop offset="1" stop-color="#bfa475"/>
+    </linearGradient>
+    <linearGradient id="land2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cdb98f"/>
+      <stop offset="1" stop-color="#b2966a"/>
+    </linearGradient>
+    <radialGradient id="mael" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#0a1c2a"/>
+      <stop offset="0.55" stop-color="#123249"/>
+      <stop offset="1" stop-color="#1d4a63" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.6" fill="#ffffff" opacity="0.03"/>
+      <circle cx="4" cy="4" r="0.6" fill="#000000" opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#sea)"/>
+  <rect width="1200" height="720" fill="url(#grain)"/>
+
+  <!-- latitude-ish grid -->
+  <g stroke="#7fa6bd" stroke-width="0.6" opacity="0.14">
+    <path d="M0 120 H1200 M0 240 H1200 M0 360 H1200 M0 480 H1200 M0 600 H1200"/>
+    <path d="M150 0 V720 M350 0 V720 M550 0 V720 M750 0 V720 M950 0 V720 M1150 0 V720"/>
+  </g>
+
+  <!-- title -->
+  <text x="56" y="66" font-family="'Songti SC','Noto Serif SC',serif" font-size="34" font-weight="700" fill="#f2e3c2" letter-spacing="4">艾泽拉斯</text>
+  <text x="58" y="90" font-family="'Songti SC','Noto Serif SC',serif" font-size="12" fill="#a9c2d4" letter-spacing="2.5">AZEROTH · 世界地图</text>
+  <line x1="56" y1="102" x2="330" y2="102" stroke="#c8a86a" stroke-width="1.2" opacity="0.8"/>
+
+  <!-- compass -->
+  <g transform="translate(1100,110)" opacity="0.85">
+    <circle r="40" fill="none" stroke="#c8a86a" stroke-width="1.2"/>
+    <circle r="30" fill="none" stroke="#c8a86a" stroke-width="0.6" opacity="0.6"/>
+    <path d="M0 -38 L7 0 L0 38 L-7 0 Z" fill="#e6d3ab" opacity="0.9"/>
+    <path d="M-38 0 L0 -7 L38 0 L0 7 Z" fill="#9fb6c6" opacity="0.8"/>
+    <text x="0" y="-48" text-anchor="middle" font-size="12" fill="#e6d3ab" font-family="serif">N</text>
+  </g>
+
+  <!-- Maelstrom -->
+  <circle cx="600" cy="405" r="86" fill="url(#mael)"/>
+  <g fill="none" stroke="#8fc6d8" opacity="0.5">
+    <path d="M600 355 a50 50 0 1 1 -50 50 a38 38 0 1 0 38 38" stroke-width="2"/>
+    <path d="M600 372 a33 33 0 1 1 -33 33 a24 24 0 1 0 24 24" stroke-width="1.4"/>
+    <path d="M600 386 a19 19 0 1 1 -19 19" stroke-width="1"/>
+  </g>
+  <text x="600" y="470" text-anchor="middle" font-size="13" fill="#cfe4ef" font-family="'Songti SC',serif" letter-spacing="1">大漩涡</text>
+
+  <!-- Eastern Kingdoms -->
+  <g filter="url(#sh)">
+    <path d="M238 168 C288 152 334 182 326 224 C320 256 296 270 300 298 C303 320 284 338 258 334 C232 330 212 310 214 284 C216 256 200 236 204 208 C208 184 216 176 238 168 Z" fill="url(#land)" stroke="#6b5433" stroke-width="2"/>
+    <path d="M264 352 C298 342 322 366 318 400 C314 430 296 448 300 478 C304 512 282 550 258 568 C238 583 212 566 216 538 C220 508 236 486 232 458 C228 430 244 410 242 386 C240 366 248 356 264 352 Z" fill="url(#land2)" stroke="#6b5433" stroke-width="2"/>
+    <rect x="252" y="330" width="18" height="24" fill="#a98d61" stroke="#6b5433" stroke-width="1.2"/>
+  </g>
+
+  <!-- Kalimdor -->
+  <g filter="url(#sh)">
+    <path d="M762 158 C812 136 862 162 864 204 C866 240 840 258 848 292 C856 326 886 340 880 378 C874 414 842 428 840 462 C838 498 860 520 848 552 C836 586 798 594 776 572 C754 550 764 518 750 492 C736 466 708 458 706 426 C704 394 728 376 724 346 C720 316 696 300 702 268 C708 236 734 228 740 202 C744 182 746 166 762 158 Z" fill="url(#land)" stroke="#6b5433" stroke-width="2"/>
+  </g>
+
+  <!-- Northrend -->
+  <g filter="url(#sh)">
+    <path d="M498 96 C548 78 610 86 652 108 C694 130 706 160 680 182 C654 204 612 194 582 200 C552 206 520 198 496 184 C470 170 462 142 476 118 C482 106 488 102 498 96 Z" fill="#cbd7d8" stroke="#5f7076" stroke-width="2"/>
+    <path d="M520 112 C560 100 600 108 628 122 C600 132 560 128 532 138 Z" fill="#e8f0ef" opacity="0.7"/>
+  </g>
+
+  <!-- Pandaria -->
+  <g filter="url(#sh)">
+    <path d="M548 500 C588 486 634 494 664 518 C694 542 688 580 658 600 C628 620 582 616 554 596 C526 576 520 542 530 522 C534 512 540 504 548 500 Z" fill="url(#land2)" stroke="#6b5433" stroke-width="2"/>
+  </g>
+
+  <!-- Broken Isles -->
+  <g filter="url(#sh)">
+    <path d="M505 300 C522 290 540 300 538 316 C536 332 518 340 504 332 C492 325 492 308 505 300 Z" fill="url(#land2)" stroke="#6b5433" stroke-width="1.6"/>
+    <path d="M552 322 C566 314 582 322 580 336 C578 350 560 356 548 348 C538 341 540 328 552 322 Z" fill="url(#land2)" stroke="#6b5433" stroke-width="1.6"/>
+    <path d="M512 352 C524 346 538 353 536 365 C534 377 518 382 508 375 C500 369 501 357 512 352 Z" fill="url(#land2)" stroke="#6b5433" stroke-width="1.6"/>
+  </g>
+
+  <!-- Kul Tiras -->
+  <g filter="url(#sh)">
+    <path d="M348 408 C370 396 396 404 400 424 C404 444 386 458 364 456 C342 454 328 438 334 422 C337 414 342 411 348 408 Z" fill="url(#land2)" stroke="#6b5433" stroke-width="1.6"/>
+  </g>
+
+  <!-- Zandalar -->
+  <g filter="url(#sh)">
+    <path d="M836 600 C862 588 900 592 920 612 C940 632 930 660 902 670 C874 680 842 668 830 646 C822 630 826 610 836 600 Z" fill="url(#land2)" stroke="#6b5433" stroke-width="1.8"/>
+  </g>
+
+  <!-- Dragon Isles -->
+  <g filter="url(#sh)">
+    <path d="M958 224 C992 206 1046 214 1074 242 C1102 270 1092 306 1058 318 C1024 330 980 318 958 292 C938 268 936 240 958 224 Z" fill="url(#land2)" stroke="#6b5433" stroke-width="1.8"/>
+  </g>
+
+  <!-- Khaz Algar inset -->
+  <g>
+    <rect x="946" y="516" width="212" height="158" rx="10" fill="#0f2230" fill-opacity="0.72" stroke="#c8a86a" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <path d="M980 596 C1004 574 1046 572 1076 588 C1102 602 1112 630 1092 648 C1068 668 1024 666 998 648 C974 632 964 612 980 596 Z" fill="#6d6250" stroke="#c8a86a" stroke-width="1.4" opacity="0.9"/>
+    <circle cx="1040" cy="612" r="7" fill="#e3c07a"/>
+    <text x="1052" y="540" text-anchor="middle" font-size="14" fill="#f0dcae" font-family="'Songti SC',serif" font-weight="600">卡兹阿加</text>
+    <text x="1052" y="558" text-anchor="middle" font-size="9.5" fill="#a9bccb" font-family="sans-serif" letter-spacing="1">KHAZ ALGAR · 地下</text>
+    <text x="1052" y="682" text-anchor="middle" font-size="9.5" fill="#9fb3c2" font-family="'Songti SC',serif">多恩岛 / 喧鸣深窟 / 陨圣峪</text>
+  </g>
+
+  <!-- labels -->
+  <g font-family="'Songti SC','Noto Serif SC',serif" fill="#f2e6cd">
+    <text x="268" y="252" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="2">东部王国</text>
+    <text x="268" y="272" text-anchor="middle" font-size="10.5" fill="#d8c8a6">暴风城 · 铁炉堡 · 幽暗城</text>
+
+    <text x="792" y="300" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="2">卡利姆多</text>
+    <text x="792" y="320" text-anchor="middle" font-size="10.5" fill="#d8c8a6">奥格瑞玛 · 雷霆崖 · 达纳苏斯</text>
+
+    <text x="586" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#eaf2f0">诺森德</text>
+    <text x="586" y="168" text-anchor="middle" font-size="9.5" fill="#c6d6d8">冰冠堡垒</text>
+
+    <text x="606" y="556" text-anchor="middle" font-size="17" font-weight="700">潘达利亚</text>
+    <text x="606" y="574" text-anchor="middle" font-size="9.5" fill="#d8c8a6">锦绣谷 · 昆莱山</text>
+
+    <text x="524" y="414" text-anchor="middle" font-size="11" fill="#e8dcc0">破碎群岛</text>
+    <text x="524" y="428" text-anchor="middle" font-size="9" fill="#c9b892">达拉然</text>
+
+    <text x="366" y="480" text-anchor="middle" font-size="10.5" fill="#e8dcc0">库尔提拉斯</text>
+    <text x="366" y="493" text-anchor="middle" font-size="9" fill="#c9b892">伯拉勒斯</text>
+
+    <text x="884" y="690" text-anchor="middle" font-size="12" fill="#e8dcc0">赞达拉</text>
+    <text x="884" y="703" text-anchor="middle" font-size="9" fill="#c9b892">祖达萨</text>
+
+    <text x="1018" y="350" text-anchor="middle" font-size="14" fill="#e8dcc0">巨龙群岛</text>
+    <text x="1018" y="366" text-anchor="middle" font-size="9" fill="#c9b892">瓦德拉肯</text>
+  </g>
+
+  <!-- legend -->
+  <g transform="translate(48,596)">
+    <rect x="0" y="0" width="330" height="86" rx="8" fill="#0f2230" fill-opacity="0.65" stroke="#c8a86a" stroke-opacity="0.45"/>
+    <circle cx="18" cy="22" r="5" fill="#e3c07a"/>
+    <text x="32" y="26" font-size="11" fill="#d9e4ec" font-family="'Songti SC',serif">主城 / 主要据点</text>
+    <circle cx="18" cy="46" r="5" fill="none" stroke="#8fc6d8" stroke-width="1.5"/>
+    <text x="32" y="50" font-size="11" fill="#d9e4ec" font-family="'Songti SC',serif">大漩涡 · 永恒之井遗迹</text>
+    <path d="M12 68 h14" stroke="#c8a86a" stroke-dasharray="4 3"/>
+    <text x="32" y="72" font-size="11" fill="#d9e4ec" font-family="'Songti SC',serif">地下区域（示意位置）</text>
+  </g>
+
+  <text x="1152" y="706" text-anchor="end" font-size="9" fill="#8aa3b5" font-family="sans-serif">Schematic map · not to scale</text>
+</svg>
