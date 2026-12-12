@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f3f1eb">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('scrum-lang');
+                var lang = (saved === 'zh' || saved === 'en') ? saved : null;
+                if (!lang) {
+                    var nav = (navigator.language || navigator.userLanguage || 'zh').toLowerCase();
+                    lang = nav.indexOf('zh') === 0 ? 'zh' : 'en';
+                }
+                document.documentElement.setAttribute('data-lang', lang);
+                document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+                window.__LANG = lang;
+            } catch (e) {
+                document.documentElement.setAttribute('data-lang', 'zh');
+                document.documentElement.lang = 'zh-CN';
+                window.__LANG = 'zh';
+            }
+        })();
+    </script>
+    <meta name="description" content="用一场可交互的实时 3D 演讲，重新讲述 Scrum 中猪和鸡的故事：参与、投入，以及权责边界。">
+    <meta property="og:title" content="敏捷开发里的猪和鸡 · An Interactive Fable">
+    <meta property="og:description" content="谁可以提建议，谁应该做决定？">
+    <meta property="og:image" content="scrum-pigs-chickens-cover.png">
+    <title>敏捷开发里的猪和鸡 · An Interactive Fable</title>
+    <style>
+        :root {
+            --paper: #f3f1eb;
+            --ink: #14161c;
+            --muted: #666c78;
+            --line: rgba(20, 22, 28, .14);
+            --blue: #2b5cff;
+            --amber: #eaa52e;
+            --coral: #ed776d;
+            --mint: #4fae86;
+            --panel: rgba(16, 18, 24, .92);
+            --text: #f2f4f8;
+            --dim: #a4abb8;
+            --ease: cubic-bezier(.22, 1, .36, 1);
+        }
+
+        * { box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Geist, Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        button, a { font: inherit; }
+        button { color: inherit; }
+        a { color: inherit; }
+        button:focus-visible, a:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 4px;
+        }
+        ::selection { background: var(--blue); color: white; }
+
+        #stage, #ui { position: fixed; inset: 0; width: 100%; height: 100%; }
+        #stage { cursor: pointer; }
+        #stage canvas { display: block; width: 100%; height: 100%; }
+        #ui { pointer-events: none; }
+        #ui a, #ui button, #ui .slide.active .interactive { pointer-events: auto; }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            opacity: .045;
+            pointer-events: none;
+            z-index: 2;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+        }
+
+        .progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            z-index: 50;
+            background: rgba(20, 22, 28, .06);
+        }
+        #progress {
+            width: 8.333333%;
+            height: 100%;
+            background: var(--blue);
+            transform-origin: left;
+            transition: width .7s var(--ease);
+        }
+
+        .topbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 24px;
+            padding: 28px 36px;
+            font-size: 11px;
+            font-weight: 650;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            z-index: 12;
+        }
+        .brand { display: inline-flex; align-items: center; gap: 11px; }
+        .brand-mark {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 27px;
+            height: 27px;
+            overflow: hidden;
+            border: 1px solid var(--ink);
+            border-radius: 50%;
+        }
+        .brand-mark i:first-child { background: var(--coral); }
+        .brand-mark i:last-child { background: var(--amber); }
+        .topbar-center { color: var(--muted); text-align: center; }
+        .text-link {
+            justify-self: end;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 4px;
+            transition: border-color .2s, color .2s;
+        }
+        .text-link:hover { color: var(--blue); border-color: var(--blue); }
+
+        #slides { position: absolute; inset: 0; z-index: 8; }
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            padding: 100px 7vw 126px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(18px);
+            transition: opacity .55s ease, transform .75s var(--ease), visibility .55s;
+            pointer-events: none;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .slide-inner { width: min(590px, 43vw); }
+        .slide.center { justify-content: center; text-align: center; }
+        .slide.center .slide-inner { width: min(850px, 80vw); }
+        .slide.center .eyebrow { justify-content: center; }
+        .slide.center .lede { margin-left: auto; margin-right: auto; }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.3;
+            font-weight: 650;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+        .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--blue); }
+        h1, h2, p { margin-top: 0; }
+        h1, h2 {
+            margin-bottom: 25px;
+            font-weight: 720;
+            letter-spacing: -.055em;
+            line-height: 1.06;
+        }
+        h1 { font-size: clamp(48px, 5.4vw, 86px); }
+        h2 { font-size: clamp(38px, 4.15vw, 66px); }
+        h1 em, h2 em { color: var(--blue); font-style: normal; }
+        h1 .coral { color: var(--coral); }
+        .lede {
+            max-width: 510px;
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: clamp(15px, 1.3vw, 19px);
+            line-height: 1.85;
+        }
+        .lede strong { color: var(--ink); font-weight: 650; }
+        .kicker {
+            margin-top: 28px;
+            padding-left: 16px;
+            border-left: 3px solid var(--amber);
+            font-size: 14px;
+            line-height: 1.75;
+            color: var(--ink);
+        }
+        .quote {
+            margin: 28px 0 0;
+            padding: 20px 22px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .5);
+            backdrop-filter: blur(10px);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .quote b { color: var(--blue); }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+        .chip {
+            padding: 8px 12px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(255,255,255,.45);
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: .04em;
+        }
+        .chip b { color: var(--ink); }
+
+        .principle-tabs { display: grid; gap: 8px; margin-top: 24px; }
+        .principle-tab {
+            display: grid;
+            grid-template-columns: 34px 1fr 20px;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            background: rgba(255,255,255,.45);
+            text-align: left;
+            font-size: 14px;
+            cursor: pointer;
+            transform: translateZ(0);
+            transition: background .25s, color .25s, border-color .25s, transform .25s;
+        }
+        .principle-tab span { position: relative; z-index: 1; }
+        .principle-tab:hover { transform: translateX(4px) translateZ(0); border-color: rgba(43,92,255,.45); }
+        .principle-tab.active { background: var(--blue); border-color: var(--blue); color: white; }
+        .principle-tab .num { font-size: 11px; opacity: .65; font-variant-numeric: tabular-nums; }
+        .principle-tab .arrow { justify-self: end; }
+        #principle-detail { min-height: 52px; margin: 16px 0 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+
+        .experiment-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+        .action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 44px;
+            padding: 11px 18px;
+            border: 1px solid var(--ink);
+            border-radius: 999px;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 620;
+            cursor: pointer;
+            transition: transform .2s, background .2s, color .2s, border-color .2s;
+        }
+        .action:hover { transform: translateY(-2px); }
+        .action.primary { background: var(--ink); color: white; }
+        .action.primary:hover { background: var(--blue); border-color: var(--blue); }
+        .action.selected { background: var(--blue); border-color: var(--blue); color: white; }
+        .action.danger.selected { background: var(--coral); border-color: var(--coral); }
+        .experiment-status {
+            min-height: 54px;
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.75;
+        }
+        .experiment-status.bad { color: #b84238; }
+        .experiment-status.good { color: #277c5a; }
+
+        .bottom-ui {
+            position: absolute;
+            left: 36px;
+            right: 36px;
+            bottom: max(25px, env(safe-area-inset-bottom));
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: end;
+            gap: 20px;
+            z-index: 20;
+        }
+        .help { color: var(--muted); font-size: 11px; line-height: 1.7; letter-spacing: .04em; }
+        .help kbd {
+            display: inline-block;
+            min-width: 20px;
+            padding: 0 4px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: rgba(255,255,255,.45);
+            color: var(--ink);
+            text-align: center;
+            font-family: inherit;
+            font-size: 10px;
+        }
+        .dock {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 999px;
+            background: var(--panel);
+            color: var(--text);
+            box-shadow: 0 14px 50px rgba(20,22,28,.18);
+            backdrop-filter: blur(14px);
+            pointer-events: auto;
+        }
+        .dock button {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+            transition: background .2s, color .2s;
+        }
+        .dock button:hover:not(:disabled) { background: rgba(255,255,255,.1); color: white; }
+        .dock button:disabled { opacity: .25; cursor: default; }
+        .dock .next { background: var(--blue); }
+        .dock .next:hover:not(:disabled) { background: #4770ff; }
+        #counter {
+            min-width: 72px;
+            text-align: center;
+            font-size: 11px;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: .12em;
+        }
+        #counter span { color: var(--dim); }
+        .utilities { justify-self: end; display: flex; gap: 8px; pointer-events: auto; }
+        .utility {
+            min-width: 38px;
+            height: 38px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(255,255,255,.45);
+            color: var(--muted);
+            font-size: 11px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+        .utility:hover, .utility.active { color: var(--ink); border-color: var(--ink); }
+
+        .chapter-rail {
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            display: grid;
+            gap: 10px;
+            transform: translateY(-50%);
+            z-index: 20;
+            pointer-events: auto;
+        }
+        .chapter-dot {
+            position: relative;
+            width: 22px;
+            height: 12px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+        .chapter-dot::after {
+            content: "";
+            position: absolute;
+            top: 5px;
+            right: 0;
+            width: 6px;
+            height: 2px;
+            background: rgba(20,22,28,.25);
+            transition: width .3s, background .3s;
+        }
+        .chapter-dot:hover::after { width: 14px; background: var(--ink); }
+        .chapter-dot.active::after { width: 22px; background: var(--blue); }
+
+        .notes {
+            position: absolute;
+            left: 50%;
+            bottom: 96px;
+            width: min(720px, calc(100vw - 48px));
+            padding: 18px 22px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 14px;
+            background: var(--panel);
+            color: var(--text);
+            box-shadow: 0 18px 70px rgba(20,22,28,.25);
+            backdrop-filter: blur(16px);
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, 12px);
+            transition: opacity .3s, transform .4s var(--ease), visibility .3s;
+            z-index: 30;
+            pointer-events: auto;
+        }
+        .notes.open { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+        .notes-label { margin-bottom: 7px; color: #7cffb2; font-size: 10px; letter-spacing: .15em; }
+        #notes-text { font-size: 14px; line-height: 1.75; }
+
+        dialog {
+            width: min(780px, calc(100vw - 32px));
+            max-height: min(82vh, 900px);
+            padding: 0;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 18px;
+            background: #f8f7f3;
+            color: var(--ink);
+            box-shadow: 0 30px 100px rgba(0,0,0,.3);
+        }
+        dialog::backdrop { background: rgba(12,13,17,.7); backdrop-filter: blur(8px); }
+        .dialog-head {
+            position: sticky;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px 28px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(248,247,243,.94);
+            backdrop-filter: blur(10px);
+            z-index: 2;
+        }
+        .dialog-head strong { font-size: 12px; letter-spacing: .12em; }
+        .dialog-close {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+        }
+        .transcript-body { padding: 32px 42px 48px; }
+        .transcript-body h1 { font-size: clamp(34px, 5vw, 52px); }
+        .transcript-body h2 { margin-top: 42px; font-size: 25px; letter-spacing: -.03em; }
+        .transcript-body p, .transcript-body li { color: #4f5561; font-size: 15px; line-height: 1.95; }
+        .transcript-body strong { color: var(--ink); }
+        .transcript-body .transcript-lead { color: var(--ink); font-size: 18px; }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            z-index: 100;
+            background: var(--paper);
+            transition: opacity .6s ease, visibility .6s;
+        }
+        #loader.done { opacity: 0; visibility: hidden; }
+        .loader-inner { width: min(320px, 70vw); text-align: center; }
+        .loader-mark { margin-bottom: 18px; font-size: 12px; font-weight: 700; letter-spacing: .18em; }
+        .loader-line { height: 2px; overflow: hidden; background: var(--line); }
+        .loader-line::after {
+            content: "";
+            display: block;
+            width: 45%;
+            height: 100%;
+            background: var(--blue);
+            animation: loading 1s ease-in-out infinite alternate;
+        }
+        @keyframes loading { from { transform: translateX(-20%); } to { transform: translateX(150%); } }
+        #webgl-error {
+            display: none;
+            position: fixed;
+            right: 20px;
+            top: 82px;
+            z-index: 60;
+            max-width: 340px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: var(--panel);
+            color: var(--text);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .topbar { padding: 22px; grid-template-columns: 1fr auto; }
+            .topbar-center { display: none; }
+            .slide { align-items: flex-start; padding: 96px 24px 120px; }
+            .slide-inner, .slide.center .slide-inner { width: min(680px, 100%); }
+            h1 { font-size: clamp(42px, 9vw, 66px); }
+            h2 { font-size: clamp(34px, 7.5vw, 52px); }
+            .lede { max-width: 580px; font-size: 15px; line-height: 1.7; }
+            .bottom-ui { left: 20px; right: 20px; grid-template-columns: 1fr auto; }
+            .help { display: none; }
+            .dock { grid-column: 1; justify-self: start; }
+            .utilities { grid-column: 2; }
+            .chapter-rail { right: 16px; }
+        }
+
+        @media (max-width: 600px) {
+            .topbar { padding: 14px 16px; font-size: 9px; }
+            .brand-mark { width: 23px; height: 23px; }
+            .text-link span { display: none; }
+            .eyebrow { margin-bottom: 14px; font-size: 9.5px; }
+            h1, h2 { margin-bottom: 14px; }
+            .quote { margin-top: 14px; padding: 12px 14px; font-size: 13px; }
+            .chips { margin-top: 14px; }
+            .chip { padding: 6px 10px; font-size: 10.5px; }
+            .principle-tabs { margin-top: 14px; gap: 6px; }
+            .principle-tab { padding: 10px 12px; font-size: 12.5px; }
+            .experiment-actions { margin-top: 16px; }
+            .experiment-status { margin-top: 10px; font-size: 12.5px; min-height: 40px; }
+            .action { padding: 10px 15px; font-size: 12.5px; }
+            .bottom-ui { left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); gap: 10px; }
+            .dock { gap: 4px; padding: 6px; }
+            .dock button { width: 40px; height: 40px; }
+            #counter { min-width: 54px; font-size: 10px; }
+            .utility { width: 40px; height: 40px; padding: 0; font-size: 11px; }
+            .utility span { display: none; }
+            .utility .lang-code { display: inline; letter-spacing: 0; }
+            .chapter-rail { display: none; }
+            .notes { bottom: calc(72px + env(safe-area-inset-bottom)); }
+            .transcript-body { padding: 24px 20px 44px; }
+            dialog { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+        }
+
+        /* 触屏与窄屏增强 */
+        #stage, #ui { height: 100vh; height: 100dvh; }
+        button, .action, .principle-tab, .dock button { touch-action: manipulation; }
+        .mobile-hint { display: none; }
+
+        @media (max-width: 900px) {
+            .slide { padding: 88px 20px calc(92px + env(safe-area-inset-bottom)); }
+            .slide-inner, .slide.center .slide-inner {
+                width: 100%;
+                max-width: 100%;
+                max-height: 100%;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                -webkit-overflow-scrolling: touch;
+                pointer-events: auto;
+                padding-bottom: 6px;
+                scrollbar-width: none;
+            }
+            .slide-inner::-webkit-scrollbar { display: none; }
+            .slide.center { text-align: left; justify-content: flex-start; }
+            .slide.center .eyebrow { justify-content: flex-start; }
+            .slide.center .lede { margin-left: 0; margin-right: 0; }
+            .kicker { display: block; font-size: 13.5px; }
+            #principle-detail { display: block; }
+            .principle-tab:hover { transform: none; }
+            .dock button { width: 40px; height: 40px; }
+            .utility { min-width: 40px; height: 40px; }
+            .action { min-height: 44px; }
+            .principle-tab { min-height: 46px; }
+            .notes { bottom: calc(76px + env(safe-area-inset-bottom)); }
+            .mobile-hint {
+                display: block;
+                position: absolute;
+                left: 16px;
+                bottom: calc(64px + env(safe-area-inset-bottom));
+                z-index: 19;
+                color: var(--muted);
+                font-size: 10px;
+                letter-spacing: .06em;
+                pointer-events: none;
+                opacity: .85;
+            }
+            #webgl-error { left: 14px; right: 14px; top: 68px; max-width: none; }
+            .text-link {
+                justify-content: center;
+                min-width: 40px;
+                min-height: 40px;
+                padding: 0;
+                border: 1px solid var(--line);
+                border-radius: 999px;
+            }
+        }
+
+        @media (max-width: 900px) and (max-height: 520px) {
+            .slide { padding: 58px 18px calc(70px + env(safe-area-inset-bottom)); }
+            .eyebrow { margin-bottom: 10px; }
+            h1 { font-size: clamp(26px, 6.4vw, 34px); }
+            h2 { font-size: clamp(24px, 5.8vw, 32px); }
+            .lede { font-size: 13px; line-height: 1.6; }
+            .kicker, .chips, .quote, .mobile-hint { display: none; }
+            .notes { bottom: calc(62px + env(safe-area-inset-bottom)); }
+        }
+
+        @media (max-width: 900px), (max-width: 1000px) and (max-height: 520px) {
+            html, body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+            body { min-height: 100dvh; }
+            #stage {
+                position: absolute;
+                inset: var(--scene-shift, 0px) 0 auto;
+                height: 100dvh;
+            }
+            #ui { position: relative; inset: auto; height: auto; min-height: 100dvh; }
+            #slides { position: relative; inset: auto; min-height: 100dvh; }
+            .topbar {
+                padding-top: max(14px, env(safe-area-inset-top));
+                padding-left: max(16px, env(safe-area-inset-left));
+                padding-right: max(16px, env(safe-area-inset-right));
+            }
+            .slide {
+                padding-top: calc(76px + env(safe-area-inset-top));
+                padding-right: max(20px, env(safe-area-inset-right));
+                padding-bottom: calc(42dvh + 100px + env(safe-area-inset-bottom));
+                padding-left: max(20px, env(safe-area-inset-left));
+                transform: none;
+            }
+            .slide.active { position: relative; inset: auto; min-height: 100dvh; }
+            .slide-inner, .slide.center .slide-inner {
+                max-height: none;
+                overflow: visible;
+                padding: 0 4px 10px 0;
+                scroll-padding: 8px 0;
+            }
+            .slide.center .slide-inner { margin-right: auto; }
+            .bottom-ui {
+                position: fixed;
+                left: max(12px, env(safe-area-inset-left));
+                right: max(12px, env(safe-area-inset-right));
+                gap: 8px;
+            }
+            .chapter-rail { display: none; }
+            .dock { gap: 4px; padding: 6px; }
+            .dock button, .utility { width: 44px; min-width: 44px; height: 44px; }
+            .utilities { gap: 6px; }
+            .text-link { min-width: 44px; min-height: 44px; }
+            .dialog-close { width: 44px; height: 44px; flex: 0 0 44px; }
+            .mobile-hint { position: fixed; bottom: calc(84px + env(safe-area-inset-bottom)); }
+            .notes {
+                position: fixed;
+                bottom: calc(88px + env(safe-area-inset-bottom));
+                max-height: 32dvh;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+            }
+            #webgl-error {
+                top: auto;
+                bottom: calc(146px + env(safe-area-inset-bottom));
+                max-height: 20dvh;
+                overflow-y: auto;
+            }
+            dialog { height: 100dvh; max-height: 100dvh; }
+            .dialog-head {
+                padding-top: max(16px, env(safe-area-inset-top));
+                padding-right: max(18px, env(safe-area-inset-right));
+                padding-left: max(18px, env(safe-area-inset-left));
+            }
+            .transcript-body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+        }
+
+        @media (max-width: 600px) and (min-height: 521px) {
+            h1 { font-size: clamp(38px, 10.5vw, 48px); }
+            h2 { font-size: clamp(32px, 8.8vw, 40px); }
+            .lede { font-size: 14px; line-height: 1.68; }
+            .kicker { margin-top: 18px; font-size: 12.5px; }
+            .quote { line-height: 1.65; }
+        }
+
+        @media (max-width: 360px) and (min-height: 521px) {
+            .bottom-ui { left: 8px; right: 8px; gap: 4px; }
+            .dock { gap: 2px; }
+            #counter { min-width: 44px; }
+            .utilities { gap: 4px; }
+        }
+
+        @media (max-width: 1000px) and (max-height: 520px) and (orientation: landscape) {
+            .slide {
+                padding-top: 58px;
+                padding-right: max(18px, env(safe-area-inset-right));
+                padding-bottom: calc(76px + env(safe-area-inset-bottom));
+                padding-left: max(18px, env(safe-area-inset-left));
+            }
+            .slide-inner, .slide.center .slide-inner { width: 52%; max-height: none; overflow: visible; }
+            .mobile-hint { display: none; }
+            .notes { max-height: 45dvh; }
+            #webgl-error {
+                left: auto;
+                right: max(14px, env(safe-area-inset-right));
+                top: 64px;
+                bottom: auto;
+                width: 43%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-track"><div id="progress"></div></div>
+    <div id="stage" role="img" data-i18n-aria="stageAria" aria-label="猪和鸡寓言的实时 3D 场景。点击画面进入下一幕。"></div>
+    <div class="grain"></div>
+
+    <div id="ui">
+        <header class="topbar">
+            <div class="brand"><span class="brand-mark"><i></i><i></i></span><span>Pig / Chicken</span></div>
+            <div class="topbar-center">An interactive Scrum fable</div>
+            <a class="text-link" href="/#/blog/agile-pig-and-chicken-story" data-i18n-title="readArticleTitle" title="阅读文字版博客"><span data-i18n="readArticle">阅读文字版</span> ↗</a>
+        </header>
+
+        <main id="slides">
+            <section class="slide active" id="opening" data-title="敏捷开发里的猪和鸡">
+                <div class="slide-inner">
+                    <div class="eyebrow" data-i18n-html="openingEyebrow">00 · A Scrum fable</div>
+                    <h1 data-i18n-html="openingTitle">敏捷开发里的<br><em>猪</em> 和 <span class="coral">鸡</span></h1>
+                    <p class="lede" data-i18n-html="openingLede">谁可以提建议，谁应该做决定？<br>一场关于<strong>参与、投入与权责边界</strong>的实时 3D 寓言。</p>
+                    <div class="chips" data-i18n-html="openingChips"><span class="chip">12 个场景</span><span class="chip">实时 3D</span><span class="chip">1 个决策实验</span></div>
+                </div>
+            </section>
+
+            <section class="slide" id="roadmap" data-title="一个故事，三个问题">
+                <div class="slide-inner">
+                    <div class="eyebrow" data-i18n-html="roadmapEyebrow">01 · Three questions</div>
+                    <h2 data-i18n-html="roadmapTitle">一个故事，<br><em>三个问题。</em></h2>
+                    <p class="lede" data-i18n="roadmapLede">我们各自付出什么？谁有权作出承诺？怎样既认真听取建议，又守住责任边界？</p>
+                    <p class="kicker" data-i18n="roadmapKicker">先听寓言，再拆规则，最后做一次选择。</p>
+                </div>
+            </section>
+
+            <section class="slide" id="fable" data-title="一盘火腿鸡蛋">
+                <div class="slide-inner">
+                    <div class="eyebrow" data-i18n-html="fableEyebrow">02 · The fable</div>
+                    <h2 data-i18n-html="fableTitle">一盘火腿鸡蛋，<br>两种合作方式。</h2>
+                    <p class="lede" data-i18n-html="fableLede">鸡说：“我负责鸡蛋，你负责火腿。”<br>猪想了想：“<strong>你只是参与，我却要全身心投入。</strong>”</p>
+                    <blockquote class="quote" data-i18n-html="fableQuote">同样出现在一盘早餐里，两者付出的代价却完全不同。笑点背后是一个严肃的问题：<b>不承担后果的人，能否替承担者作出承诺？</b></blockquote>
+                </div>
+            </section>
+
+            <section class="slide" id="cost" data-title="参与不等于投入">
+                <div class="slide-inner">
+                    <div class="eyebrow" data-i18n-html="costEyebrow">03 · The cost</div>
+                    <h2 data-i18n-html="costTitle">参与，<br><em>不等于</em>投入。</h2>
+                    <p class="lede" data-i18n-html="costLede"><strong>Involved</strong> 是关心、建议与贡献；<strong>Committed</strong> 是作出承诺，并承担结果。</p>
+                    <p class="kicker" data-i18n="costKicker">这个比喻不是比较谁更高贵，而是提醒团队：不同代价，应当对应不同的承诺权与决策权。</p>
+                </div>
+            </section>
+
+            <section class="slide" id="history" data-title="承诺不能代签">
+                <div class="slide-inner">
+                    <div class="eyebrow" data-i18n-html="historyEyebrow">04 · The old rule</div>
+                    <h2 data-i18n-html="historyTitle">承诺，不能由<br>旁观者代签。</h2>
+                    <p class="lede" data-i18n="historyLede">当“这个需求很简单，本周上线吧”替团队签下承诺，风险便转嫁给交付者。早期 Scrum 的“猪和鸡”规则，正是为了阻止这种越权。</p>
+                    <div class="chips" data-i18n-html="historyChips"><span class="chip"><b>Pigs</b> · Developers</span><span class="chip"><b>Chickens</b> · Stakeholders</span><span class="chip">历史语境</span></div>
+                </div>
+            </section>
+
+            <section class="slide" id="contribution" data-title="参与不等于没有价值">
+                <div class="slide-inner">
+                    <div class="eyebrow" data-i18n-html="contributionEyebrow">05 · Everyone contributes</div>
+                    <h2 data-i18n-html="contributionTitle">参与，<br><em>不等于没有价值。</em></h2>
+                    <p class="lede" data-i18n="contributionLede">干系人带来用户洞察、业务约束与风险提醒；交付者带来技术判断、工作量评估与可实现的路径。</p>
+                    <p class="kicker" data-i18n="contributionKicker">问题不是“要不要参与”，而是建议是否越过了责任边界。</p>
+                </div>
+            </section>
+
+            <section class="slide" id="modern" data-title="不再贴动物标签">
+                <div class="slide-inner">
+                    <div class="eyebrow" data-i18n-html="modernEyebrow">06 · The modern view</div>
+                    <h2 data-i18n-html="modernTitle">别急着给同事<br>贴<em>动物标签</em>。</h2>
+                    <p class="lede" data-i18n="modernLede">参与不等于没有价值，承担交付也不等于拥有所有答案。现代 Scrum 强调整个 Scrum Team 围绕目标协作，同时与干系人保持透明。</p>
+                    <p class="kicker" data-i18n="modernKicker">Product Owner 和 Scrum Master 不是旁观者。今天的问题不再是“谁是猪、谁是鸡”，而是“谁对什么负责”。</p>
+                </div>
+            </section>
+
+            <section class="slide" id="principles" data-title="三条现代协作原则">
+                <div class="slide-inner">
+                    <div class="eyebrow" data-i18n-html="principlesEyebrow">07 · Three principles</div>
+                    <h2 data-i18n-html="principlesTitle">把寓言换成<br>三条协作原则。</h2>
+                    <div class="principle-tabs interactive" role="group" data-i18n-aria="principleAria" aria-label="选择协作原则">
+                        <button class="principle-tab active" data-principle="0"><span class="num">01</span><span data-i18n="principleTab0">不让别人替团队作交付承诺</span><span class="arrow">→</span></button>
+                        <button class="principle-tab" data-principle="1"><span class="num">02</span><span data-i18n="principleTab1">让决策权与承担的责任匹配</span><span class="arrow">→</span></button>
+                        <button class="principle-tab" data-principle="2"><span class="num">03</span><span data-i18n="principleTab2">用透明代替身份对立</span><span class="arrow">→</span></button>
+                    </div>
+                    <p id="principle-detail" aria-live="polite" data-i18n="principleDetail0">真正承担交付的人必须参与估算与计划，并有空间说出风险和不同意见。</p>
+                </div>
+            </section>
+
+            <section class="slide" id="experiment" data-title="决策实验">
+                <div class="slide-inner">
+                    <div class="eyebrow" data-i18n-html="experimentEyebrow">08 · Try it yourself</div>
+                    <h2 data-i18n-html="experimentTitle">客户要求：<br>本周再加三个功能。</h2>
+                    <p class="lede" data-i18n="experimentLede">团队还没有评估工作量。你会怎样回应？选择一种方式，观察承诺天平的变化。</p>
+                    <div class="experiment-actions interactive">
+                        <button class="action danger" id="promise-direct" data-i18n="expActionDirect">直接答应</button>
+                        <button class="action primary" id="promise-together" data-i18n="expActionTogether">共同评估</button>
+                    </div>
+                    <div class="experiment-status" id="experiment-status" aria-live="polite" data-i18n="expStatus0">等待你的决定。天平左侧是需求，右侧是交付能力。</div>
+                </div>
+            </section>
+
+            <section class="slide" id="commitment" data-title="好的承诺如何形成">
+                <div class="slide-inner">
+                    <div class="eyebrow" data-i18n-html="commitmentEyebrow">09 · A better promise</div>
+                    <h2 data-i18n-html="commitmentTitle">好的承诺，<br>不是一句<em>“没问题”。</em></h2>
+                    <p class="lede" data-i18n="commitmentLede">先评估工作量与风险，再协商范围和优先级，最后由真正履行承诺的人作出承诺。</p>
+                    <div class="chips" data-i18n-html="commitmentChips"><span class="chip">评估 · Assess</span><span class="chip">协商 · Align</span><span class="chip">承诺 · Commit</span></div>
+                </div>
+            </section>
+
+            <section class="slide" id="practice" data-title="带进下一次协作">
+                <div class="slide-inner">
+                    <div class="eyebrow" data-i18n-html="practiceEyebrow">10 · Make it practical</div>
+                    <h2 data-i18n-html="practiceTitle">下一次协作前，<br><em>先问三句。</em></h2>
+                    <p class="lede" data-i18n-html="practiceLede"><strong>谁承担结果？谁参与估算？变更如何公开？</strong></p>
+                    <p class="kicker" data-i18n="practiceKicker">把答案写进 Sprint 计划与日常协作，让权责边界不再依赖某个人的临场争取。</p>
+                </div>
+            </section>
+
+            <section class="slide" id="conclusion" data-title="让承诺与决策权站在一起">
+                <div class="slide-inner">
+                    <div class="eyebrow" data-i18n-html="conclusionEyebrow">11 · The point</div>
+                    <h2 data-i18n-html="conclusionTitle">让承诺与决策权，<br><em>站在同一边。</em></h2>
+                    <p class="lede" data-i18n="conclusionLede">谁为结果承担代价，谁就必须拥有与承诺相匹配的决策空间；谁提供建议，谁就应被认真倾听，但不能随意替承担者作出承诺。</p>
+                    <div class="experiment-actions interactive">
+                        <button class="action primary" id="restart" data-i18n-html="conclusionRestart">重新演绎 ↺</button>
+                        <button class="action" id="open-transcript" data-i18n-html="conclusionTranscript">阅读全文 T</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <nav class="chapter-rail" data-i18n-aria="chapterNavAria" aria-label="场景导航">
+            <button class="chapter-dot active" data-slide="0" data-i18n-aria="chapterAria0" aria-label="第 1 幕：开场" aria-current="step"></button>
+            <button class="chapter-dot" data-slide="1" data-i18n-aria="chapterAria1" aria-label="第 2 幕：导读"></button>
+            <button class="chapter-dot" data-slide="2" data-i18n-aria="chapterAria2" aria-label="第 3 幕：寓言"></button>
+            <button class="chapter-dot" data-slide="3" data-i18n-aria="chapterAria3" aria-label="第 4 幕：代价"></button>
+            <button class="chapter-dot" data-slide="4" data-i18n-aria="chapterAria4" aria-label="第 5 幕：旧规则"></button>
+            <button class="chapter-dot" data-slide="5" data-i18n-aria="chapterAria5" aria-label="第 6 幕：参与价值"></button>
+            <button class="chapter-dot" data-slide="6" data-i18n-aria="chapterAria6" aria-label="第 7 幕：现代团队"></button>
+            <button class="chapter-dot" data-slide="7" data-i18n-aria="chapterAria7" aria-label="第 8 幕：协作原则"></button>
+            <button class="chapter-dot" data-slide="8" data-i18n-aria="chapterAria8" aria-label="第 9 幕：决策实验"></button>
+            <button class="chapter-dot" data-slide="9" data-i18n-aria="chapterAria9" aria-label="第 10 幕：承诺形成"></button>
+            <button class="chapter-dot" data-slide="10" data-i18n-aria="chapterAria10" aria-label="第 11 幕：实践清单"></button>
+            <button class="chapter-dot" data-slide="11" data-i18n-aria="chapterAria11" aria-label="第 12 幕：结论"></button>
+        </nav>
+
+        <aside class="notes" id="notes" aria-hidden="true">
+            <div class="notes-label" data-i18n="notesLabel">SPEAKER NOTES · N</div>
+            <div id="notes-text"></div>
+        </aside>
+
+        <div class="bottom-ui">
+            <div class="help" data-i18n-html="help"><kbd>←</kbd> <kbd>→</kbd> 切换场景 &nbsp;·&nbsp; <kbd>N</kbd> 备注 &nbsp;·&nbsp; <kbd>T</kbd> 全文<br>也可以点击 3D 画面继续</div>
+            <div class="mobile-hint" aria-hidden="true" data-i18n="mobileHint">左右滑动切换 · 轻点画面继续</div>
+            <div class="dock">
+                <button id="prev" data-i18n-aria="prevAria" aria-label="上一幕" disabled>←</button>
+                <div id="counter">01 <span>/ 12</span></div>
+                <button class="next" id="next" data-i18n-aria="nextAria" aria-label="下一幕">→</button>
+            </div>
+            <div class="utilities">
+                <button class="utility" id="notes-toggle" data-i18n-aria="notesToggleAria" data-i18n-title="notesToggleTitle" aria-label="显示讲者备注" title="讲者备注 (N)">N <span data-i18n="notesToggleLabel">备注</span></button>
+                <button class="utility" id="transcript-toggle" data-i18n-aria="transcriptToggleAria" data-i18n-title="transcriptToggleTitle" aria-label="阅读全文" title="阅读全文 (T)">T <span data-i18n="transcriptToggleLabel">全文</span></button>
+                <button class="utility" id="lang-toggle" data-i18n-aria="langAria" data-i18n-title="langTitle" aria-label="切换语言" title="切换语言"><span class="lang-code">EN</span></button>
+            </div>
+        </div>
+    </div>
+
+    <dialog id="transcript" aria-labelledby="transcript-title">
+        <div class="dialog-head"><strong data-i18n="dialogHead">THE COMPLETE STORY · 全文</strong><button class="dialog-close" id="close-transcript" data-i18n-aria="closeTranscriptAria" aria-label="关闭全文">×</button></div>
+        <article class="transcript-body" data-i18n-html="transcriptBody">
+            <div class="eyebrow">A Scrum fable</div>
+            <h1 id="transcript-title">敏捷开发里的“猪和鸡”</h1>
+            <p class="transcript-lead">谁可以提建议，谁应该做决定？</p>
+            <p>如果一只鸡和一头猪合伙开餐馆，谁更应该拥有最终决定权？这个问题来自 Scrum 早期流传的一则寓言。它用一顿有些“黑色幽默”的早餐，解释了敏捷协作中两个容易混淆的概念：<strong>参与（involved）和投入（committed）</strong>。</p>
+            <h2>一顿早餐里的两种代价</h2>
+            <p>鸡和猪商量合伙开一家餐馆，招牌菜是“火腿鸡蛋”。鸡说：“我们合作吧，我负责提供鸡蛋，你负责提供火腿。”猪拒绝了：“这对我可不公平。你只是参与——下个蛋就行了；而我却是全身心投入——得把自己搭进去。”</p>
+            <p>笑点背后是一个严肃的问题：<strong>如果一个人不需要承担承诺失败的后果，他是否可以替真正承担后果的人作出承诺？</strong></p>
+            <h2>为什么这个故事被带进 Scrum</h2>
+            <p>这个比喻由 Scrum 联合创始人 Ken Schwaber 在早期推广。“猪”指真正负责交付、对 Sprint 目标作出承诺并承担结果的人；“鸡”指关心项目、提供意见，但不直接承担交付承诺的人。</p>
+            <p>在旧版每日站会规则中，这个比喻甚至被简化为：“猪”可以发言和承诺，“鸡”可以旁听，但不应指挥团队工作。它想强调的是：<strong>承诺应该由真正履行承诺的人作出。</strong></p>
+            <h2>参与不等于没有价值</h2>
+            <p>提出需求、分享行业经验、指出风险和提供用户反馈，都可能是产品成功的关键。问题不在于干系人是否参与，而在于参与方式是否越过了责任边界。</p>
+            <p>开发团队也不能以“我们才是猪”为理由拒绝反馈。健康的协作不是“鸡闭嘴、猪决定”，而是：不同角色充分提供信息，由相应责任的承担者作出与其责任匹配的决定。</p>
+            <h2>为什么今天不宜机械套用标签</h2>
+            <p>这个说法容易把人分成三六九等，也容易让人误以为 Product Owner 和 Scrum Master 只是旁观者。现代 Scrum 中，他们与 Developers 共同组成 Scrum Team，各自承担明确责任，并围绕产品目标和 Sprint 目标协作。</p>
+            <p>Scrum.org 也已不建议继续使用“猪和鸡”的标签。今天更合理的理解不是给成员分类，而是检查团队是否做到了权责对等。</p>
+            <h2>三条现代协作原则</h2>
+            <ol>
+                <li><strong>不让别人替团队作交付承诺。</strong>真正承担交付的人必须参与估算与计划，并有空间说出风险和不同意见。</li>
+                <li><strong>决策权要与承担的责任匹配。</strong>任何一方都不应在不了解代价时，替另一方作出不可更改的决定。</li>
+                <li><strong>用透明代替身份对立。</strong>进展、困难和变更应当公开可见，共同讨论它对 Sprint 目标的影响。</li>
+            </ol>
+            <h2>好的承诺如何形成</h2>
+            <p>好的承诺不是一句“没问题”，而是一个共同建立事实的过程：先评估工作量与风险，再协商范围和优先级，最后由真正履行承诺的人作出承诺。承诺之后，仍要持续公开进展与变化。</p>
+            <h2>带进下一次协作</h2>
+            <p>在下一次计划会或站会前，先问三句：<strong>谁承担结果？谁参与估算？变更如何公开？</strong>把答案写进 Sprint 计划与日常协作，让权责边界不再依赖某个人的临场争取。</p>
+            <h2>结语</h2>
+            <p><strong>谁为结果承担代价，谁就必须拥有与承诺相匹配的决策空间；谁提供建议，谁就应被认真倾听，但不能随意替承担者作出承诺。</strong></p>
+            <p>当我们不再纠结“谁是猪、谁是鸡”，转而讨论责任、承诺和决策边界，这个古老的敏捷寓言才真正发挥了作用。</p>
+        </article>
+    </dialog>
+
+    <div id="loader"><div class="loader-inner"><div class="loader-mark">SETTING THE TABLE</div><div class="loader-line"></div></div></div>
+    <div id="webgl-error" data-i18n="webglError">当前浏览器无法启动 WebGL。文字内容与导航仍可使用，请启用硬件加速以查看实时 3D 场景。</div>
+    <noscript><style>#loader{display:none}.slide:first-child{opacity:1;visibility:visible}</style><div style="position:fixed;bottom:20px;left:20px;z-index:200;background:#14161c;color:white;padding:12px" data-i18n="noscriptText">启用 JavaScript 以体验实时 3D 场景。</div></noscript>
+
+    <script src="js/three.min.js"></script>
+    <script>
+        (() => {
+            'use strict';
+
+            const I18N = {
+                zh: {
+                    stageAria: '猪和鸡寓言的实时 3D 场景。点击画面进入下一幕。',
+                    readArticle: '阅读文字版', readArticleTitle: '阅读文字版博客',
+                    openingEyebrow: '00 · 一则敏捷开发寓言',
+                    openingTitle: '敏捷开发里的<br><em>猪</em> 和 <span class="coral">鸡</span>',
+                    openingLede: '谁可以提建议，谁应该做决定？<br>一场关于<strong>参与、投入与权责边界</strong>的实时三维寓言。',
+                    openingChips: '<span class="chip">12 个场景</span><span class="chip">实时三维</span><span class="chip">1 个决策实验</span>',
+                    roadmapEyebrow: '01 · 三个问题',
+                    roadmapTitle: '一个故事，<br><em>三个问题。</em>',
+                    roadmapLede: '我们各自付出什么？谁有权作出承诺？怎样既认真听取建议，又守住责任边界？',
+                    roadmapKicker: '先听寓言，再拆规则，最后做一次选择。',
+                    fableEyebrow: '02 · 寓言',
+                    fableTitle: '一盘火腿鸡蛋，<br>两种合作方式。',
+                    fableLede: '鸡说：“我负责鸡蛋，你负责火腿。”<br>猪想了想：“<strong>你只是参与，我却要全身心投入。</strong>”',
+                    fableQuote: '同样出现在一盘早餐里，两者付出的代价却完全不同。笑点背后是一个严肃的问题：<b>不承担后果的人，能否替承担者作出承诺？</b>',
+                    costEyebrow: '03 · 代价',
+                    costTitle: '参与，<br><em>不等于</em>投入。',
+                    costLede: '<strong>参与</strong>是关心、建议与贡献；<strong>投入</strong>是作出承诺，并承担结果。',
+                    costKicker: '这个比喻不是比较谁更高贵，而是提醒团队：不同代价，应当对应不同的承诺权与决策权。',
+                    historyEyebrow: '04 · 旧规则',
+                    historyTitle: '承诺，不能由<br>旁观者代签。',
+                    historyLede: '当“这个需求很简单，本周上线吧”替团队签下承诺，风险便转嫁给交付者。早期敏捷开发的“猪和鸡”规则，正是为了阻止这种越权。',
+                    historyChips: '<span class="chip"><b>猪</b> · 开发者</span><span class="chip"><b>鸡</b> · 干系人</span><span class="chip">历史语境</span>',
+                    contributionEyebrow: '05 · 人人都在贡献',
+                    contributionTitle: '参与，<br><em>不等于没有价值。</em>',
+                    contributionLede: '干系人带来用户洞察、业务约束与风险提醒；交付者带来技术判断、工作量评估与可实现的路径。',
+                    contributionKicker: '问题不是“要不要参与”，而是建议是否越过了责任边界。',
+                    modernEyebrow: '06 · 现代视角',
+                    modernTitle: '别急着给同事<br>贴<em>动物标签</em>。',
+                    modernLede: '参与不等于没有价值，承担交付也不等于拥有所有答案。现代敏捷开发强调整个团队围绕目标协作，同时与干系人保持透明。',
+                    modernKicker: '产品负责人和敏捷教练不是旁观者。今天的问题不再是“谁是猪、谁是鸡”，而是“谁对什么负责”。',
+                    principlesEyebrow: '07 · 三条原则',
+                    principlesTitle: '把寓言换成<br>三条协作原则。',
+                    principleAria: '选择协作原则',
+                    principleTab0: '不让别人替团队作交付承诺', principleTab1: '让决策权与承担的责任匹配', principleTab2: '用透明代替身份对立',
+                    principleDetail0: '真正承担交付的人必须参与估算与计划，并有空间说出风险和不同意见。',
+                    principleDetail1: '关心价值的人参与优先级讨论；承担实现责任的人对技术方案和迭代计划拥有合理决定权。',
+                    principleDetail2: '公开目标、进展、困难和变更影响，不靠职位强推，也不用“你只是鸡”终止对话。',
+                    experimentEyebrow: '08 · 亲手试一试',
+                    experimentTitle: '客户要求：<br>本周再加三个功能。',
+                    experimentLede: '团队还没有评估工作量。你会怎样回应？选择一种方式，观察承诺天平的变化。',
+                    expActionDirect: '直接答应', expActionTogether: '共同评估',
+                    expStatus0: '等待你的决定。天平左侧是需求，右侧是交付能力。',
+                    expStatus1: '承诺与能力脱节：额外需求被直接接受，风险最终转嫁给交付者。',
+                    expStatus2: '先评估，再承诺：部分需求进入后续计划，迭代目标与交付能力重新对齐。',
+                    commitmentEyebrow: '09 · 更好的承诺',
+                    commitmentTitle: '好的承诺，<br>不是一句<em>“没问题”。</em>',
+                    commitmentLede: '先评估工作量与风险，再协商范围和优先级，最后由真正履行承诺的人作出承诺。',
+                    commitmentChips: '<span class="chip">评估</span><span class="chip">协商</span><span class="chip">承诺</span>',
+                    practiceEyebrow: '10 · 落到实践',
+                    practiceTitle: '下一次协作前，<br><em>先问三句。</em>',
+                    practiceLede: '<strong>谁承担结果？谁参与估算？变更如何公开？</strong>',
+                    practiceKicker: '把答案写进迭代计划与日常协作，让权责边界不再依赖某个人的临场争取。',
+                    conclusionEyebrow: '11 · 核心观点',
+                    conclusionTitle: '让承诺与决策权，<br><em>站在同一边。</em>',
+                    conclusionLede: '谁为结果承担代价，谁就必须拥有与承诺相匹配的决策空间；谁提供建议，谁就应被认真倾听，但不能随意替承担者作出承诺。',
+                    conclusionRestart: '重新演绎 ↺', conclusionTranscript: '阅读全文 T',
+                    chapterNavAria: '场景导航',
+                    chapterAria0: '第 1 幕：开场', chapterAria1: '第 2 幕：导读', chapterAria2: '第 3 幕：寓言',
+                    chapterAria3: '第 4 幕：代价', chapterAria4: '第 5 幕：旧规则', chapterAria5: '第 6 幕：参与价值',
+                    chapterAria6: '第 7 幕：现代团队', chapterAria7: '第 8 幕：协作原则', chapterAria8: '第 9 幕：决策实验',
+                    chapterAria9: '第 10 幕：承诺形成', chapterAria10: '第 11 幕：实践清单', chapterAria11: '第 12 幕：结论',
+                    notesLabel: 'SPEAKER NOTES · N',
+                    help: '<kbd>←</kbd> <kbd>→</kbd> 切换场景 &nbsp;·&nbsp; <kbd>N</kbd> 备注 &nbsp;·&nbsp; <kbd>T</kbd> 全文<br>也可以点击 3D 画面继续',
+                    mobileHint: '左右滑动切换 · 轻点画面继续',
+                    prevAria: '上一幕', nextAria: '下一幕',
+                    notesToggleAria: '显示讲者备注', notesToggleTitle: '讲者备注 (N)', notesToggleLabel: '备注',
+                    transcriptToggleAria: '阅读全文', transcriptToggleTitle: '阅读全文 (T)', transcriptToggleLabel: '全文',
+                    langAria: '切换语言', langTitle: '切换语言',
+                    dialogHead: 'THE COMPLETE STORY · 全文', closeTranscriptAria: '关闭全文',
+                    webglError: '当前浏览器无法启动 WebGL。文字内容与导航仍可使用，请启用硬件加速以查看实时 3D 场景。',
+                    noscriptText: '启用 JavaScript 以体验实时 3D 场景。',
+                    metaDesc: '用一场可交互的实时 3D 演讲，重新讲述 Scrum 中猪和鸡的故事：参与、投入，以及权责边界。',
+                    ogTitle: '敏捷开发里的猪和鸡 · An Interactive Fable', ogDesc: '谁可以提建议，谁应该做决定？',
+                    slideTitles: ['敏捷开发里的猪和鸡', '一个故事，三个问题', '一盘火腿鸡蛋', '参与不等于投入', '承诺不能代签', '参与不等于没有价值', '不再贴动物标签', '三条现代协作原则', '决策实验', '好的承诺如何形成', '带进下一次协作', '让承诺与决策权站在一起'],
+                    notes: [
+                        '开场不要急着解释 Scrum。先邀请观众把这个故事当成一次合伙谈判：同样参与一盘早餐，两种角色承担的代价并不相同。',
+                        '用三个问题建立听讲地图：代价是什么、承诺权在哪里、如何协作。告诉观众最后会有一个可操作的决策实验。',
+                        '可以停顿一下，让观众笑一笑。随后把问题落到工作现场：有没有人被领导或客户替自己承诺过截止日期？',
+                        'Involved 不是“没有贡献”，Committed 也不是“身份更高”。差别在于承诺失败后，谁需要承担直接后果。',
+                        '说明这是历史语境，不是今天应该照搬的团队规则。它原本用于保护团队，不让未参与估算的人随意指定工作量。',
+                        '请观众列举干系人提供过的关键帮助，例如用户反馈、行业约束或风险提醒。参与方式需要边界，但参与本身有重要价值。',
+                        'Product Owner、Scrum Master 和 Developers 都是 Scrum Team 的一部分。干系人的反馈也很重要，关键是信息充分且权责匹配。',
+                        '依次点击三条原则，邀请观众各举一个工作实例。透明不是公开所有聊天，而是公开目标、进展、风险和变更影响。',
+                        '先让观众选择，再解释动画。直接答应会让需求压过能力；共同评估不是拒绝客户，而是让承诺建立在真实信息之上。',
+                        '把刚才的选择整理成可复用流程：评估工作量和风险，协商范围与优先级，最后由履行者作出承诺。承诺之后仍要持续公开变化。',
+                        '邀请观众用这三句话检查下一次计划会或站会。尤其注意第三句：变化不可怕，可怕的是变化发生却只有交付者最后知道。',
+                        '用这句话收尾：不是猪决定、鸡闭嘴，而是承诺与决策空间匹配，建议与认真倾听匹配。按 T 可以回到完整文字。'
+                    ],
+                    principleDetail: [
+                        '真正承担交付的人必须参与估算与计划，并有空间说出风险和不同意见。',
+                        '关心价值的人参与优先级讨论；承担实现责任的人对技术方案和迭代计划拥有合理决定权。',
+                        '公开目标、进展、困难和变更影响，不靠职位强推，也不用“你只是鸡”终止对话。'
+                    ],
+                    transcriptBody: '<div class="eyebrow">一则 Scrum 寓言</div><h1 id="transcript-title">敏捷开发里的“猪和鸡”</h1><p class="transcript-lead">谁可以提建议，谁应该做决定？</p><p>如果一只鸡和一头猪合伙开餐馆，谁更应该拥有最终决定权？这个问题来自 Scrum 早期流传的一则寓言。它用一顿有些“黑色幽默”的早餐，解释了敏捷协作中两个容易混淆的概念：<strong>参与（involved）和投入（committed）</strong>。</p><h2>一顿早餐里的两种代价</h2><p>鸡和猪商量合伙开一家餐馆，招牌菜是“火腿鸡蛋”。鸡说：“我们合作吧，我负责提供鸡蛋，你负责提供火腿。”猪拒绝了：“这对我可不公平。你只是参与——下个蛋就行了；而我却是全身心投入——得把自己搭进去。”</p><p>笑点背后是一个严肃的问题：<strong>如果一个人不需要承担承诺失败的后果，他是否可以替真正承担后果的人作出承诺？</strong></p><h2>为什么这个故事被带进 Scrum</h2><p>这个比喻由 Scrum 联合创始人 Ken Schwaber 在早期推广。“猪”指真正负责交付、对 Sprint 目标作出承诺并承担结果的人；“鸡”指关心项目、提供意见，但不直接承担交付承诺的人。</p><p>在旧版每日站会规则中，这个比喻甚至被简化为：“猪”可以发言和承诺，“鸡”可以旁听，但不应指挥团队工作。它想强调的是：<strong>承诺应该由真正履行承诺的人作出。</strong></p><h2>参与不等于没有价值</h2><p>提出需求、分享行业经验、指出风险和提供用户反馈，都可能是产品成功的关键。问题不在于干系人是否参与，而在于参与方式是否越过了责任边界。</p><p>开发团队也不能以“我们才是猪”为理由拒绝反馈。健康的协作不是“鸡闭嘴、猪决定”，而是：不同角色充分提供信息，由相应责任的承担者作出与其责任匹配的决定。</p><h2>为什么今天不宜机械套用标签</h2><p>这个说法容易把人分成三六九等，也容易让人误以为 Product Owner 和 Scrum Master 只是旁观者。现代 Scrum 中，他们与 Developers 共同组成 Scrum Team，各自承担明确责任，并围绕产品目标和 Sprint 目标协作。</p><p>Scrum.org 也已不建议继续使用“猪和鸡”的标签。今天更合理的理解不是给成员分类，而是检查团队是否做到了权责对等。</p><h2>三条现代协作原则</h2><ol><li><strong>不让别人替团队作交付承诺。</strong>真正承担交付的人必须参与估算与计划，并有空间说出风险和不同意见。</li><li><strong>决策权要与承担的责任匹配。</strong>任何一方都不应在不了解代价时，替另一方作出不可更改的决定。</li><li><strong>用透明代替身份对立。</strong>进展、困难和变更应当公开可见，共同讨论它对 Sprint 目标的影响。</li></ol><h2>好的承诺如何形成</h2><p>好的承诺不是一句“没问题”，而是一个共同建立事实的过程：先评估工作量与风险，再协商范围和优先级，最后由真正履行承诺的人作出承诺。承诺之后，仍要持续公开进展与变化。</p><h2>带进下一次协作</h2><p>在下一次计划会或站会前，先问三句：<strong>谁承担结果？谁参与估算？变更如何公开？</strong>把答案写进 Sprint 计划与日常协作，让权责边界不再依赖某个人的临场争取。</p><h2>结语</h2><p><strong>谁为结果承担代价，谁就必须拥有与承诺相匹配的决策空间；谁提供建议，谁就应被认真倾听，但不能随意替承担者作出承诺。</strong></p><p>当我们不再纠结“谁是猪、谁是鸡”，转而讨论责任、承诺和决策边界，这个古老的敏捷寓言才真正发挥了作用。</p>',
+                    lblHamEggs: '火腿 + 鸡蛋',
+                    lblCost: '代价', lblAuthority: '承诺权', lblCollaboration: '协作',
+                    lblWhatWeRisk: '我们承担什么', lblWhoDecides: '谁来决定', lblHowWeWork: '如何协作',
+                    lblEggInvolved: '鸡蛋 · 参与', lblHamCommitted: '火腿 · 投入',
+                    lblInvolved: '参与', lblCommitted: '投入',
+                    lblSpeakCommit: '发言 + 承诺', lblObserve: '旁听 · 旧版每日站会',
+                    lblDelivery: '交付', lblUserInsight: '用户洞察', lblBetterProduct: '更好的产品',
+                    lblProductGoal: '产品目标', lblPo: 'PO', lblSm: 'SM', lblDev: 'DEV',
+                    lblValue: '价值', lblEffectiveness: '效能', lblDeliverySub: '交付',
+                    lblOneTeam: '一个团队 · 共同目标 · 开放反馈',
+                    lblOwnPromise: '守住\n承诺', lblMatchAuthority: '权责\n匹配', lblStayTransparent: '保持\n透明',
+                    lblCommit: '承诺', lblDecide: '决定', lblShare: '公开',
+                    lblRequests: '需求 × 5', lblCapacity: '产能 × 3', lblNext: '后续 · 透明计划',
+                    lblAssess: '评估', lblAlign: '协商', lblCommit2: '承诺',
+                    lblWorkloadRisk: '工作量 + 风险', lblScopePriority: '范围 + 优先级', lblSprintGoal: 'Sprint 目标',
+                    lblPromiseBuilt: '建立在共同事实之上的承诺',
+                    lblWhoOwns: '谁承担结果？', lblWhoEstimates: '谁参与估算？', lblHowChange: '变更如何公开？',
+                    lblBeforeNextSprint: '下一次 Sprint 之前',
+                    lblCommitEqAuth: '承诺 = 决策权'
+                },
+                en: {
+                    stageAria: 'A real-time 3D scene from the pig-and-chicken fable. Click the scene to advance.',
+                    readArticle: 'Read the article', readArticleTitle: 'Read the full article',
+                    openingEyebrow: '00 · A Scrum fable',
+                    openingTitle: '<em>Pigs</em> and <span class="coral">chickens</span><br>in agile development',
+                    openingLede: 'Who can offer advice, and who should decide?<br>A real-time 3D fable about <strong>involvement, commitment, and the line between responsibility and authority</strong>.',
+                    openingChips: '<span class="chip">12 scenes</span><span class="chip">Real-time 3D</span><span class="chip">1 decision experiment</span>',
+                    roadmapEyebrow: '01 · Three questions',
+                    roadmapTitle: 'One story,<br><em>three questions.</em>',
+                    roadmapLede: 'What does each of us give? Who has the right to make a promise? How do we listen to advice seriously while holding the line on responsibility?',
+                    roadmapKicker: 'Hear the fable first, then unpack the rules, and finally make a choice.',
+                    fableEyebrow: '02 · The fable',
+                    fableTitle: 'One plate of ham and eggs,<br>two ways to collaborate.',
+                    fableLede: 'The chicken says: “I\'ll provide the eggs, you provide the ham.”<br>The pig thinks for a moment: “<strong>You\'re only involved — I\'m fully committed.</strong>”',
+                    fableQuote: 'Both appear on the same breakfast plate, yet the price each pays is entirely different. Behind the joke lies a serious question: <b>can someone who bears no consequences make a promise on behalf of those who do?</b>',
+                    costEyebrow: '03 · The cost',
+                    costTitle: 'Being involved<br>is <em>not the same as</em> being committed.',
+                    costLede: '<strong>Involved</strong> means caring, advising, and contributing; <strong>Committed</strong> means making a promise and owning the result.',
+                    costKicker: 'This metaphor isn\'t about who is more noble. It reminds the team that different stakes should come with different rights to promise and to decide.',
+                    historyEyebrow: '04 · The old rule',
+                    historyTitle: 'A promise can\'t be signed<br>by a bystander.',
+                    historyLede: 'When “this requirement is simple, let\'s ship it this week” signs a promise for the team, the risk is passed on to those who deliver. The early Scrum “pigs and chickens” rule existed precisely to stop that overreach.',
+                    historyChips: '<span class="chip"><b>Pigs</b> · Developers</span><span class="chip"><b>Chickens</b> · Stakeholders</span><span class="chip">Historical context</span>',
+                    contributionEyebrow: '05 · Everyone contributes',
+                    contributionTitle: 'Involvement<br><em>isn\'t worthless.</em>',
+                    contributionLede: 'Stakeholders bring user insight, business constraints, and risk warnings; deliverers bring technical judgment, effort estimates, and a realistic path.',
+                    contributionKicker: 'The question isn\'t whether to be involved, but whether advice crosses the line of responsibility.',
+                    modernEyebrow: '06 · The modern view',
+                    modernTitle: 'Don\'t rush to stick<br><em>animal labels</em> on colleagues.',
+                    modernLede: 'Involvement doesn\'t mean worthlessness, and owning delivery doesn\'t mean having all the answers. Modern Scrum emphasizes the whole Scrum Team collaborating around goals while staying transparent with stakeholders.',
+                    modernKicker: 'Product Owners and Scrum Masters aren\'t bystanders. Today\'s question is no longer “who\'s a pig, who\'s a chicken,” but “who is accountable for what.”',
+                    principlesEyebrow: '07 · Three principles',
+                    principlesTitle: 'Turn the fable into<br>three collaboration principles.',
+                    principleAria: 'Choose a collaboration principle',
+                    principleTab0: 'Don\'t let others promise delivery for the team', principleTab1: 'Match decision-making authority to accountability', principleTab2: 'Replace identity divides with transparency',
+                    principleDetail0: 'Those who actually deliver must take part in estimation and planning, with room to voice risks and disagreement.',
+                    principleDetail1: 'Those who care about value join the priority discussion; those accountable for delivery have a fair say over the technical approach and Sprint plan.',
+                    principleDetail2: 'Make goals, progress, difficulties, and the impact of changes visible — don\'t push by rank, and don\'t end a conversation with “you\'re just a chicken.”',
+                    experimentEyebrow: '08 · Try it yourself',
+                    experimentTitle: 'The customer asks:<br>add three more features this week.',
+                    experimentLede: 'The team hasn\'t estimated the effort yet. How do you respond? Pick an approach and watch the promise scale tip.',
+                    expActionDirect: 'Promise on the spot', expActionTogether: 'Assess together',
+                    expStatus0: 'Waiting for your decision. The left pan holds requests, the right holds delivery capacity.',
+                    expStatus1: 'Promise and capacity are out of sync: extra requests are accepted outright, and the risk ultimately falls on deliverers.',
+                    expStatus2: 'Assess first, then promise: some requests move to a later plan, and the Sprint goal realigns with delivery capacity.',
+                    commitmentEyebrow: '09 · A better promise',
+                    commitmentTitle: 'A good promise isn\'t<br>a quick <em>“no problem.”</em>',
+                    commitmentLede: 'Assess the effort and risks first, then align on scope and priority, and finally let those who will keep the promise make it.',
+                    commitmentChips: '<span class="chip">Assess</span><span class="chip">Align</span><span class="chip">Commit</span>',
+                    practiceEyebrow: '10 · Make it practical',
+                    practiceTitle: 'Before the next collaboration,<br><em>ask three questions.</em>',
+                    practiceLede: '<strong>Who owns the result? Who estimates the work? How will changes be shared?</strong>',
+                    practiceKicker: 'Write the answers into the Sprint plan and daily collaboration, so the line between authority and accountability no longer depends on one person fighting for it in the moment.',
+                    conclusionEyebrow: '11 · The point',
+                    conclusionTitle: 'Put commitment and decision-making<br><em>on the same side.</em>',
+                    conclusionLede: 'Whoever pays the price for the result must have the decision space that matches their promise; whoever gives advice should be heard seriously, but can\'t casually promise on behalf of those accountable.',
+                    conclusionRestart: 'Replay ↺', conclusionTranscript: 'Read full text T',
+                    chapterNavAria: 'Scene navigation',
+                    chapterAria0: 'Scene 1: Opening', chapterAria1: 'Scene 2: Roadmap', chapterAria2: 'Scene 3: Fable',
+                    chapterAria3: 'Scene 4: The cost', chapterAria4: 'Scene 5: The old rule', chapterAria5: 'Scene 6: Everyone contributes',
+                    chapterAria6: 'Scene 7: Modern team', chapterAria7: 'Scene 8: Three principles', chapterAria8: 'Scene 9: Decision experiment',
+                    chapterAria9: 'Scene 10: A better promise', chapterAria10: 'Scene 11: Make it practical', chapterAria11: 'Scene 12: The point',
+                    notesLabel: 'SPEAKER NOTES · N',
+                    help: '<kbd>←</kbd> <kbd>→</kbd> Change scene &nbsp;·&nbsp; <kbd>N</kbd> Notes &nbsp;·&nbsp; <kbd>T</kbd> Full text<br>Or click the 3D scene to continue',
+                    mobileHint: 'Swipe to change · Tap the scene to continue',
+                    prevAria: 'Previous scene', nextAria: 'Next scene',
+                    notesToggleAria: 'Show speaker notes', notesToggleTitle: 'Speaker notes (N)', notesToggleLabel: 'Notes',
+                    transcriptToggleAria: 'Read full text', transcriptToggleTitle: 'Read full text (T)', transcriptToggleLabel: 'Text',
+                    langAria: 'Switch language', langTitle: 'Switch language',
+                    dialogHead: 'THE COMPLETE STORY', closeTranscriptAria: 'Close full text',
+                    webglError: 'Your browser can\'t start WebGL. The text and navigation still work; enable hardware acceleration to view the real-time 3D scene.',
+                    noscriptText: 'Enable JavaScript to experience the real-time 3D scene.',
+                    metaDesc: 'An interactive real-time 3D talk retelling the Scrum story of pigs and chickens: involvement, commitment, and the line between responsibility and authority.',
+                    ogTitle: 'Pigs and Chickens in Agile Development · An Interactive Fable', ogDesc: 'Who can offer advice, and who should decide?',
+                    slideTitles: ['Pigs and chickens in agile development', 'One story, three questions', 'A plate of ham and eggs', 'Involvement is not commitment', 'Promises can\'t be signed by proxy', 'Involvement has value', 'No more animal labels', 'Three modern collaboration principles', 'A decision experiment', 'How a good promise forms', 'Bring it to your next collaboration', 'Keep commitment and authority together'],
+                    notes: [
+                        'Don\'t rush to explain Scrum in the opening. Invite the audience to treat this story as a partnership negotiation: both take part in one breakfast, but the two roles pay very different prices.',
+                        'Use the three questions to build a map for the talk: what the cost is, where the right to promise sits, and how to collaborate. Tell the audience there\'s a hands-on decision experiment at the end.',
+                        'Pause a moment and let the audience smile. Then bring the question into the workplace: has anyone ever had a deadline promised for them by a manager or a customer?',
+                        'Involved doesn\'t mean “no contribution,” and Committed doesn\'t mean “higher status.” The difference is who bears the direct consequences when a promise fails.',
+                        'Explain this is a historical context, not a team rule to copy today. It originally protected the team from people who hadn\'t estimated the work freely assigning it.',
+                        'Ask the audience to name key help stakeholders have given — user feedback, industry constraints, risk warnings. Involvement needs boundaries, but involvement itself has real value.',
+                        'Product Owners, Scrum Masters, and Developers are all part of the Scrum Team. Stakeholder feedback matters too; the key is full information and matched authority.',
+                        'Click through the three principles and invite a work example for each. Transparency isn\'t publishing every chat — it\'s making goals, progress, risks, and the impact of changes visible.',
+                        'Let the audience choose first, then explain the animation. Promising on the spot lets requests outweigh capacity; assessing together isn\'t refusing the customer, it\'s grounding the promise in real information.',
+                        'Turn the choice into a reusable flow: assess effort and risk, align on scope and priority, then let those accountable make the promise. After that, keep sharing changes.',
+                        'Invite the audience to check the next planning session or stand-up against these three questions. Watch the third especially: change isn\'t scary — change that only deliverers learn about last is.',
+                        'Close with this line: it\'s not pigs deciding and chickens staying quiet, but promises matched to decision space, and advice matched to being heard. Press T to return to the full text.'
+                    ],
+                    principleDetail: [
+                        'Those who actually deliver must take part in estimation and planning, with room to voice risks and disagreement.',
+                        'Those who care about value join the priority discussion; those accountable for delivery have a fair say over the technical approach and Sprint plan.',
+                        'Make goals, progress, difficulties, and the impact of changes visible — don\'t push by rank, and don\'t end a conversation with “you\'re just a chicken.”'
+                    ],
+                    transcriptBody: '<div class="eyebrow">A Scrum fable</div><h1 id="transcript-title">Pigs and Chickens in Agile Development</h1><p class="transcript-lead">Who can offer advice, and who should decide?</p><p>If a chicken and a pig go into business together to open a restaurant, who should really have the final say? This question comes from a fable that circulated in the early days of Scrum. Using a breakfast with a touch of dark humor, it explains two easily confused ideas in agile collaboration: <strong>being involved and being committed</strong>.</p><h2>Two prices in one breakfast</h2><p>A chicken and a pig decide to open a restaurant. Their signature dish is “ham and eggs.” The chicken says: “Let\'s work together — I\'ll provide the eggs, you provide the ham.” The pig refuses: “That\'s not fair to me. You\'re only involved — you just lay an egg; but I\'m fully committed — I have to give myself.”</p><p>Behind the joke lies a serious question: <strong>if someone doesn\'t bear the consequences of a broken promise, can they make that promise on behalf of those who do?</strong></p><h2>Why this story entered Scrum</h2><p>This metaphor was popularized early on by Scrum co-founder Ken Schwaber. “Pigs” are the people truly responsible for delivery, who commit to the Sprint goal and own the result; “chickens” care about the project and offer input, but don\'t directly carry the delivery commitment.</p><p>In the old Daily Scrum rules, the metaphor was even simplified to: “pigs” may speak and commit, “chickens” may observe but shouldn\'t direct the team\'s work. The point it wanted to make: <strong>a promise should be made by those who will actually keep it.</strong></p><h2>Involvement isn\'t worthless</h2><p>Raising requirements, sharing industry experience, pointing out risks, and providing user feedback can all be critical to a product\'s success. The issue isn\'t whether stakeholders are involved, but whether their involvement crosses the line of responsibility.</p><p>Nor can the development team refuse feedback by claiming “we\'re the pigs.” Healthy collaboration isn\'t “chickens stay quiet, pigs decide”; it\'s: every role provides full information, and those accountable for a result make the decisions that match their accountability.</p><h2>Why labels shouldn\'t be applied mechanically today</h2><p>The phrase can easily rank people into tiers, and it can mislead people into thinking Product Owners and Scrum Masters are mere bystanders. In modern Scrum, they form the Scrum Team together with the Developers, each carrying clear accountability, collaborating around the product goal and the Sprint goal.</p><p>Scrum.org no longer recommends using the “pigs and chickens” labels. A more useful reading today isn\'t categorizing members, but checking whether the team has aligned authority with accountability.</p><h2>Three modern collaboration principles</h2><ol><li><strong>Don\'t let others promise delivery for the team.</strong> Those who actually deliver must take part in estimation and planning, with room to voice risks and disagreement.</li><li><strong>Match decision-making authority to accountability.</strong> Neither side should make irreversible decisions for the other without understanding the cost.</li><li><strong>Replace identity divides with transparency.</strong> Goals, progress, difficulties, and the impact of changes should be visible, and their effect on the Sprint goal discussed together.</li></ol><h2>How a good promise forms</h2><p>A good promise isn\'t a quick “no problem” — it\'s a process of building shared facts: assess the effort and risks first, then align on scope and priority, and finally let those who will keep the promise make it. After the promise, keep sharing progress and changes.</p><h2>Bring it to your next collaboration</h2><p>Before the next planning session or stand-up, ask three questions: <strong>Who owns the result? Who estimates the work? How will changes be shared?</strong> Write the answers into the Sprint plan and daily collaboration, so the line between authority and accountability no longer depends on one person fighting for it in the moment.</p><h2>Closing</h2><p><strong>Whoever pays the price for the result must have the decision space that matches their promise; whoever gives advice should be heard seriously, but can\'t casually promise on behalf of those accountable.</strong></p><p>When we stop fixating on “who\'s a pig, who\'s a chicken” and instead talk about accountability, promises, and decision boundaries, this old agile fable finally does its job.</p>',
+                    lblHamEggs: 'HAM + EGGS',
+                    lblCost: 'COST', lblAuthority: 'AUTHORITY', lblCollaboration: 'COLLABORATION',
+                    lblWhatWeRisk: 'WHAT WE RISK', lblWhoDecides: 'WHO DECIDES', lblHowWeWork: 'HOW WE WORK',
+                    lblEggInvolved: 'EGG · INVOLVED', lblHamCommitted: 'HAM · COMMITTED',
+                    lblInvolved: 'INVOLVED', lblCommitted: 'COMMITTED',
+                    lblSpeakCommit: 'SPEAK + COMMIT', lblObserve: 'OBSERVE · OLD DAILY SCRUM',
+                    lblDelivery: 'DELIVERY', lblUserInsight: 'USER INSIGHT', lblBetterProduct: 'A BETTER PRODUCT',
+                    lblProductGoal: 'PRODUCT GOAL', lblPo: 'PO', lblSm: 'SM', lblDev: 'DEV',
+                    lblValue: 'VALUE', lblEffectiveness: 'EFFECTIVENESS', lblDeliverySub: 'DELIVERY',
+                    lblOneTeam: 'ONE TEAM · SHARED GOALS · OPEN FEEDBACK',
+                    lblOwnPromise: 'OWN THE\nPROMISE', lblMatchAuthority: 'MATCH\nAUTHORITY', lblStayTransparent: 'STAY\nTRANSPARENT',
+                    lblCommit: 'COMMIT', lblDecide: 'DECIDE', lblShare: 'SHARE',
+                    lblRequests: 'REQUESTS × 5', lblCapacity: 'CAPACITY × 3', lblNext: 'NEXT · TRANSPARENT PLAN',
+                    lblAssess: 'ASSESS', lblAlign: 'ALIGN', lblCommit2: 'COMMIT',
+                    lblWorkloadRisk: 'WORKLOAD + RISK', lblScopePriority: 'SCOPE + PRIORITY', lblSprintGoal: 'SPRINT GOAL',
+                    lblPromiseBuilt: 'A PROMISE BUILT ON SHARED FACTS',
+                    lblWhoOwns: 'WHO OWNS THE RESULT?', lblWhoEstimates: 'WHO ESTIMATES THE WORK?', lblHowChange: 'HOW WILL CHANGE BE SHARED?',
+                    lblBeforeNextSprint: 'BEFORE THE NEXT SPRINT',
+                    lblCommitEqAuth: 'COMMITMENT = AUTHORITY'
+                }
+            };
+
+            let currentLang = window.__LANG === 'en' ? 'en' : 'zh';
+            const t = key => {
+                const dict = I18N[currentLang] || I18N.zh;
+                return dict[key] != null ? dict[key] : (I18N.zh[key] != null ? I18N.zh[key] : '');
+            };
+            const slideNotes = () => I18N[currentLang].notes;
+            const principleDetails = () => I18N[currentLang].principleDetail;
+            const experimentStatusText = mode => mode === 1 ? t('expStatus1') : mode === 2 ? t('expStatus2') : t('expStatus0');
+
+            const slideElements = [...document.querySelectorAll('.slide')];
+            const slideIds = slideElements.map(slide => slide.id);
+
+            let currentSlide = 0;
+            let previousSlide = null;
+            let transition = 1;
+            let notesOpen = false;
+            let experimentMode = 0;
+            let activePrinciple = 0;
+            let renderer, scene, camera, sceneRoot;
+            let sceneGroups = [];
+            let animationFrame = 0;
+            let lastTime = performance.now();
+            let pointerX = 0;
+            let pointerY = 0;
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const clock = { elapsed: 0 };
+
+            const $ = selector => document.querySelector(selector);
+            const $$ = selector => [...document.querySelectorAll(selector)];
+            const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+            const lerp = (a, b, t) => a + (b - a) * t;
+            const easeOut = t => 1 - Math.pow(1 - t, 4);
+
+            function applyLang(lang) {
+                currentLang = (lang === 'en') ? 'en' : 'zh';
+                try { localStorage.setItem('scrum-lang', currentLang); } catch (e) {}
+                const root = document.documentElement;
+                root.setAttribute('data-lang', currentLang);
+                root.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+                document.querySelectorAll('[data-i18n], [data-i18n-html]').forEach(el => {
+                    const key = el.dataset.i18n || el.dataset.i18nHtml;
+                    const dict = I18N[currentLang] || I18N.zh;
+                    if (!(key in dict) && !(key in I18N.zh)) return;
+                    const val = t(key);
+                    if (el.hasAttribute('data-i18n-html')) el.innerHTML = val;
+                    else el.textContent = val;
+                });
+                document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                    const v = t(el.dataset.i18nAria);
+                    if (v) el.setAttribute('aria-label', v);
+                });
+                document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                    const v = t(el.dataset.i18nTitle);
+                    if (v) el.setAttribute('title', v);
+                });
+                const code = document.querySelector('.lang-code');
+                if (code) code.textContent = currentLang === 'zh' ? 'EN' : '中文';
+                const metaDesc = document.querySelector('meta[name="description"]');
+                if (metaDesc) metaDesc.setAttribute('content', t('metaDesc'));
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute('content', t('ogTitle'));
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute('content', t('ogDesc'));
+                if (typeof updateUI === 'function') updateUI(false);
+                refreshDynamicText();
+                refreshLabels();
+            }
+
+            function refreshDynamicText() {
+                const detail = document.getElementById('principle-detail');
+                if (detail) detail.textContent = principleDetails()[activePrinciple] || '';
+                const status = document.getElementById('experiment-status');
+                if (status) status.textContent = experimentStatusText(experimentMode);
+                const note = document.getElementById('notes-text');
+                if (note) note.textContent = slideNotes()[currentSlide] || '';
+                syncMobileLayout();
+            }
+
+            function refreshLabels() {
+                if (!sceneGroups || !sceneGroups.length) return;
+                sceneGroups.forEach(group => group.traverse(obj => {
+                    if (obj.isSprite && obj.userData && typeof obj.userData.redraw === 'function') {
+                        obj.userData.redraw();
+                        if (obj.material && obj.material.map) obj.material.map.needsUpdate = true;
+                    }
+                }));
+            }
+
+            let mobileLayoutFrame = 0;
+
+            function syncMobileLayout() {
+                cancelAnimationFrame(mobileLayoutFrame);
+                mobileLayoutFrame = requestAnimationFrame(() => {
+                    const mobile = innerWidth <= 900 || (innerWidth <= 1000 && innerHeight <= 520);
+                    const stage = $('#stage');
+                    const ui = $('#ui');
+                    if (!mobile) {
+                        stage.style.removeProperty('--scene-shift');
+                        ui.style.removeProperty('min-height');
+                        return;
+                    }
+                    const active = slideElements[currentSlide];
+                    const height = Math.max(innerHeight, Math.ceil(active.getBoundingClientRect().height));
+                    stage.style.setProperty('--scene-shift', `${Math.max(0, height - innerHeight)}px`);
+                    ui.style.minHeight = `${height}px`;
+                });
+            }
+
+            applyLang(currentLang);
+
+            function updateUI(updateHash = true) {
+                slideElements.forEach((slide, index) => {
+                    const active = index === currentSlide;
+                    slide.classList.toggle('active', active);
+                    slide.setAttribute('aria-hidden', String(!active));
+                });
+                $$('.chapter-dot').forEach((dot, index) => {
+                    const active = index === currentSlide;
+                    dot.classList.toggle('active', active);
+                    if (active) dot.setAttribute('aria-current', 'step');
+                    else dot.removeAttribute('aria-current');
+                });
+                $('#counter').innerHTML = `${String(currentSlide + 1).padStart(2, '0')} <span>/ ${String(slideElements.length).padStart(2, '0')}</span>`;
+                $('#progress').style.width = `${((currentSlide + 1) / slideElements.length) * 100}%`;
+                $('#prev').disabled = currentSlide === 0;
+                $('#next').disabled = currentSlide === slideElements.length - 1;
+                $('#next').textContent = currentSlide === slideElements.length - 1 ? '·' : '→';
+                $('#notes-text').textContent = slideNotes()[currentSlide] || '';
+                document.title = `${(t('slideTitles')[currentSlide] || slideElements[currentSlide].dataset.title)} · Pig / Chicken`;
+                if (updateHash) history.replaceState(null, '', `#${slideIds[currentSlide]}`);
+                syncMobileLayout();
+            }
+
+            function goToSlide(index, updateHash = true) {
+                const nextIndex = clamp(index, 0, slideElements.length - 1);
+                if (nextIndex === currentSlide) return;
+                if (previousSlide !== null) finishTransition();
+                const oldIndex = currentSlide;
+                currentSlide = nextIndex;
+                updateUI(updateHash);
+                window.scrollTo({ top: 0, behavior: 'auto' });
+                syncMobileLayout();
+
+                if (!sceneGroups.length || oldIndex === nextIndex) return;
+                previousSlide = oldIndex;
+                transition = reducedMotion ? 1 : 0;
+                prepareGroup(sceneGroups[oldIndex]);
+                prepareGroup(sceneGroups[nextIndex]);
+                sceneGroups[oldIndex].visible = true;
+                sceneGroups[nextIndex].visible = true;
+                sceneGroups[nextIndex].position.set(0, .8, 0);
+                sceneGroups[nextIndex].scale.setScalar(.9);
+                setGroupOpacity(sceneGroups[nextIndex], reducedMotion ? 1 : 0);
+                if (reducedMotion) finishTransition();
+            }
+
+            function finishTransition() {
+                if (previousSlide === null || !sceneGroups.length) return;
+                const previous = sceneGroups[previousSlide];
+                previous.visible = false;
+                previous.position.set(0, 0, 0);
+                previous.scale.setScalar(1);
+                setGroupOpacity(previous, 1);
+                const current = sceneGroups[currentSlide];
+                current.visible = true;
+                current.position.set(0, 0, 0);
+                current.scale.setScalar(1);
+                current.rotation.set(0, 0, 0);
+                setGroupOpacity(current, 1);
+                previousSlide = null;
+                transition = 1;
+                if (reducedMotion) renderer?.render(scene, camera);
+            }
+
+            function toggleNotes(force) {
+                notesOpen = typeof force === 'boolean' ? force : !notesOpen;
+                $('#notes').classList.toggle('open', notesOpen);
+                $('#notes').setAttribute('aria-hidden', String(!notesOpen));
+                $('#notes-toggle').classList.toggle('active', notesOpen);
+            }
+
+            function openTranscript() {
+                toggleNotes(false);
+                if (!$('#transcript').open) $('#transcript').showModal();
+            }
+
+            function setPrinciple(index) {
+                activePrinciple = index;
+                $$('.principle-tab').forEach((button, buttonIndex) => button.classList.toggle('active', buttonIndex === index));
+                $('#principle-detail').textContent = principleDetails()[index] || '';
+                syncMobileLayout();
+                if (reducedMotion) {
+                    sceneGroups[7]?.userData.tick?.(0, 10);
+                    renderer?.render(scene, camera);
+                }
+            }
+
+            function setExperiment(mode) {
+                experimentMode = mode;
+                const direct = $('#promise-direct');
+                const together = $('#promise-together');
+                direct.classList.toggle('selected', mode === 1);
+                together.classList.toggle('selected', mode === 2);
+                const status = $('#experiment-status');
+                status.classList.remove('bad', 'good');
+                status.textContent = experimentStatusText(mode);
+                syncMobileLayout();
+                if (mode === 1) status.classList.add('bad');
+                else if (mode === 2) status.classList.add('good');
+                if (reducedMotion) {
+                    sceneGroups[8]?.userData.tick?.(0, 10);
+                    renderer?.render(scene, camera);
+                }
+            }
+
+            $('#next').addEventListener('click', () => goToSlide(currentSlide + 1));
+            $('#prev').addEventListener('click', () => goToSlide(currentSlide - 1));
+            $('#restart').addEventListener('click', () => { setExperiment(0); goToSlide(0); });
+            $$('.chapter-dot').forEach(dot => dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide))));
+            $$('.principle-tab').forEach(button => button.addEventListener('click', () => setPrinciple(Number(button.dataset.principle))));
+            $('#promise-direct').addEventListener('click', () => setExperiment(1));
+            $('#promise-together').addEventListener('click', () => setExperiment(2));
+            $('#notes-toggle').addEventListener('click', () => toggleNotes());
+            $('#transcript-toggle').addEventListener('click', openTranscript);
+            $('#open-transcript').addEventListener('click', openTranscript);
+            $('#close-transcript').addEventListener('click', () => $('#transcript').close());
+            $('#lang-toggle').addEventListener('click', () => applyLang(currentLang === 'zh' ? 'en' : 'zh'));
+            window.addEventListener('resize', syncMobileLayout);
+            document.fonts?.ready.then(syncMobileLayout);
+            $('#transcript').addEventListener('click', event => {
+                if (event.target === $('#transcript')) $('#transcript').close();
+            });
+
+            document.addEventListener('keydown', event => {
+                if ($('#transcript').open) return;
+                const key = event.key.toLowerCase();
+                if (['arrowright', 'pagedown'].includes(key)) { event.preventDefault(); goToSlide(currentSlide + 1); }
+                if (['arrowleft', 'pageup'].includes(key)) { event.preventDefault(); goToSlide(currentSlide - 1); }
+                if (key === 'home') { event.preventDefault(); goToSlide(0); }
+                if (key === 'end') { event.preventDefault(); goToSlide(slideElements.length - 1); }
+                if (key === 'n') { event.preventDefault(); toggleNotes(); }
+                if (key === 't') { event.preventDefault(); openTranscript(); }
+                if ([' ', 'enter'].includes(key) && !event.target.closest('button, a')) {
+                    event.preventDefault();
+                    goToSlide(currentSlide + 1);
+                }
+            });
+
+            window.addEventListener('hashchange', () => {
+                const index = slideIds.indexOf(location.hash.slice(1));
+                if (index >= 0 && index !== currentSlide) goToSlide(index, false);
+            });
+
+            function initThree() {
+                if (!window.THREE) throw new Error('Three.js failed to load');
+                scene = new THREE.Scene();
+                scene.background = new THREE.Color(0xf3f1eb);
+                scene.fog = new THREE.Fog(0xf3f1eb, 19, 38);
+
+                camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, .1, 100);
+                camera.position.set(0, 5.2, 15);
+
+                renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+                renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+                renderer.setSize(innerWidth, innerHeight);
+                renderer.outputColorSpace = THREE.SRGBColorSpace;
+                renderer.toneMapping = THREE.ACESFilmicToneMapping;
+                renderer.toneMappingExposure = 1.12;
+                renderer.shadowMap.enabled = true;
+                renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+                $('#stage').appendChild(renderer.domElement);
+
+                const hemisphere = new THREE.HemisphereLight(0xffffff, 0x8e96a8, 2.15);
+                scene.add(hemisphere);
+                const key = new THREE.DirectionalLight(0xffffff, 3.2);
+                key.position.set(-5, 11, 8);
+                key.castShadow = true;
+                key.shadow.mapSize.set(1024, 1024);
+                key.shadow.camera.left = -11;
+                key.shadow.camera.right = 11;
+                key.shadow.camera.top = 11;
+                key.shadow.camera.bottom = -11;
+                key.shadow.bias = -.0004;
+                scene.add(key);
+                const rim = new THREE.DirectionalLight(0x9fb5ff, 1.1);
+                rim.position.set(8, 5, -7);
+                scene.add(rim);
+
+                const floor = new THREE.Mesh(
+                    new THREE.PlaneGeometry(60, 60),
+                    new THREE.ShadowMaterial({ color: 0x283044, opacity: .12 })
+                );
+                floor.rotation.x = -Math.PI / 2;
+                floor.position.y = -.04;
+                floor.receiveShadow = true;
+                scene.add(floor);
+
+                const grid = new THREE.GridHelper(50, 50, 0xc9cbd1, 0xdeddd8);
+                grid.position.y = -.025;
+                grid.material.transparent = true;
+                grid.material.opacity = .38;
+                scene.add(grid);
+
+                sceneRoot = new THREE.Group();
+                scene.add(sceneRoot);
+                sceneGroups = [
+                    buildOpening(), buildRoadmap(), buildFable(), buildCost(),
+                    buildHistory(), buildContribution(), buildModern(), buildPrinciples(),
+                    buildExperiment(), buildCommitment(), buildPractice(), buildConclusion()
+                ];
+                sceneGroups.forEach((group, index) => {
+                    group.visible = index === 0;
+                    sceneRoot.add(group);
+                });
+
+                let pressX = 0;
+                let pressY = 0;
+                let pressTime = 0;
+                let pressMoved = false;
+                renderer.domElement.addEventListener('pointerdown', event => {
+                    pressX = event.clientX;
+                    pressY = event.clientY;
+                    pressTime = performance.now();
+                    pressMoved = false;
+                });
+                renderer.domElement.addEventListener('pointermove', event => {
+                    if (Math.abs(event.clientX - pressX) > 12 || Math.abs(event.clientY - pressY) > 12) pressMoved = true;
+                });
+                renderer.domElement.addEventListener('pointerup', event => {
+                    const dx = event.clientX - pressX;
+                    const dy = event.clientY - pressY;
+                    const elapsed = performance.now() - pressTime;
+                    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                        goToSlide(currentSlide + (dx < 0 ? 1 : -1));
+                        return;
+                    }
+                    if (!pressMoved && elapsed < 600) goToSlide(currentSlide + 1);
+                });
+                let swipeX = 0;
+                let swipeY = 0;
+                let swipeTime = 0;
+                window.addEventListener('touchstart', event => {
+                    if (event.touches.length !== 1) return;
+                    if (event.target.closest('#stage, a, button, .action, .principle-tab, dialog, .dock')) return;
+                    const touch = event.touches[0];
+                    swipeX = touch.clientX;
+                    swipeY = touch.clientY;
+                    swipeTime = performance.now();
+                }, { passive: true });
+                window.addEventListener('touchend', event => {
+                    if (!swipeTime) return;
+                    const touch = event.changedTouches[0];
+                    const dx = touch.clientX - swipeX;
+                    const dy = touch.clientY - swipeY;
+                    const elapsed = performance.now() - swipeTime;
+                    swipeTime = 0;
+                    if (elapsed < 700 && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+                        goToSlide(currentSlide + (dx < 0 ? 1 : -1));
+                    }
+                }, { passive: true });
+                window.addEventListener('pointermove', event => {
+                    pointerX = (event.clientX / innerWidth - .5) * 2;
+                    pointerY = (event.clientY / innerHeight - .5) * 2;
+                }, { passive: true });
+                window.addEventListener('resize', resizeThree);
+                resizeThree();
+
+                renderer.render(scene, camera);
+                $('#loader').classList.add('done');
+                animationFrame = requestAnimationFrame(animate);
+            }
+
+            function resizeThree() {
+                if (!renderer || !camera || !sceneRoot) return;
+                const mobile = innerWidth <= 900 || (innerWidth <= 1000 && innerHeight <= 520);
+                const landscape = mobile && innerWidth > innerHeight && innerHeight <= 520;
+                camera.aspect = innerWidth / innerHeight;
+                camera.fov = landscape ? 42 : (mobile ? 46 : 38);
+                camera.updateProjectionMatrix();
+                renderer.setSize(innerWidth, innerHeight);
+                renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 1.75));
+                const portraitFit = Math.min(1, innerWidth / 390);
+                sceneRoot.position.x = !mobile || landscape ? 2.45 : 0;
+                sceneRoot.position.y = landscape ? -.45 : (mobile ? -2.05 : 0);
+                sceneRoot.scale.setScalar(landscape ? .72 : (mobile ? .82 * portraitFit : 1));
+                syncMobileLayout();
+                if (reducedMotion) renderer.render(scene, camera);
+            }
+
+            const palette = {
+                ink: 0x20242e, blue: 0x2b5cff, coral: 0xed776d, amber: 0xeaa52e,
+                cream: 0xfff8e9, white: 0xffffff, pink: 0xf29a9d, darkPink: 0xb95862,
+                red: 0xd95252, orange: 0xe99136, mint: 0x65b895, gray: 0x9ba3b1,
+                paleBlue: 0xb9c9ff, wood: 0x9d6648, darkWood: 0x674635
+            };
+
+            function material(color, options = {}) {
+                return new THREE.MeshStandardMaterial({ color, roughness: .68, metalness: .03, ...options });
+            }
+
+            function addMesh(parent, geometry, color, position = [0, 0, 0], scale = [1, 1, 1], options = {}) {
+                const object = new THREE.Mesh(geometry, color && color.isMaterial ? color : material(color, options));
+                object.position.set(...position);
+                object.scale.set(...scale);
+                object.castShadow = true;
+                object.receiveShadow = true;
+                parent.add(object);
+                return object;
+            }
+
+            function sphere(parent, radius, color, position, scale = [1, 1, 1], options = {}) {
+                return addMesh(parent, new THREE.SphereGeometry(radius, 24, 16), color, position, scale, options);
+            }
+
+            function box(parent, size, color, position, options = {}) {
+                return addMesh(parent, new THREE.BoxGeometry(...size), color, position, [1, 1, 1], options);
+            }
+
+            function cylinder(parent, radii, color, position, options = {}) {
+                return addMesh(parent, new THREE.CylinderGeometry(...radii), color, position, [1, 1, 1], options);
+            }
+
+            function makeLabel(text, options = {}) {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1024;
+                canvas.height = 256;
+                const context = canvas.getContext('2d');
+                const getText = () => (typeof text === 'function' ? text(currentLang) : text);
+                const redraw = () => {
+                    context.clearRect(0, 0, 1024, 256);
+                    const background = options.background;
+                    if (background) {
+                        context.fillStyle = background;
+                        context.beginPath();
+                        context.roundRect(8, 8, 1008, 240, 46);
+                        context.fill();
+                    }
+                    context.fillStyle = options.color || '#14161c';
+                    context.font = `${options.weight || 700} ${options.fontSize || 76}px ${options.font || 'Arial, Noto Sans SC, sans-serif'}`;
+                    context.textAlign = 'center';
+                    context.textBaseline = 'middle';
+                    const lines = String(getText()).split('\n');
+                    const fontSize = options.fontSize || 76;
+                    const lineHeight = fontSize * 1.08;
+                    lines.forEach((line, index) => {
+                        const y = 128 + (index - (lines.length - 1) / 2) * lineHeight;
+                        context.fillText(line, 512, y, 940);
+                    });
+                };
+                redraw();
+                const texture = new THREE.CanvasTexture(canvas);
+                texture.colorSpace = THREE.SRGBColorSpace;
+                texture.minFilter = THREE.LinearFilter;
+                const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false }));
+                const width = options.scale || 3.5;
+                sprite.scale.set(width, width / 4, 1);
+                sprite.renderOrder = 10;
+                sprite.userData.redraw = redraw;
+                return sprite;
+            }
+
+            function addRing(parent, radius, color, position = [0, .03, 0], tube = .025) {
+                const ring = addMesh(parent, new THREE.TorusGeometry(radius, tube, 10, 96), color, position);
+                ring.rotation.x = Math.PI / 2;
+                return ring;
+            }
+
+            function addLine(parent, from, to, color = palette.blue, dashed = false) {
+                const geometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...from), new THREE.Vector3(...to)]);
+                const lineMaterial = dashed
+                    ? new THREE.LineDashedMaterial({ color, dashSize: .16, gapSize: .12, transparent: true })
+                    : new THREE.LineBasicMaterial({ color, transparent: true });
+                const line = new THREE.Line(geometry, lineMaterial);
+                if (dashed) line.computeLineDistances();
+                parent.add(line);
+                return line;
+            }
+
+            function createPig(scale = 1, chef = true) {
+                const pig = new THREE.Group();
+                sphere(pig, .88, palette.cream, [0, 1.02, 0], [.95, 1.12, .78]);
+                sphere(pig, .74, palette.pink, [0, 2.12, .02], [1, .93, .9]);
+                sphere(pig, .22, palette.pink, [-.64, 2.66, 0], [.75, 1.35, .55]);
+                sphere(pig, .22, palette.pink, [.64, 2.66, 0], [.75, 1.35, .55]);
+                const snout = cylinder(pig, [.36, .4, .24, 32], palette.darkPink, [0, 1.98, .66]);
+                snout.rotation.x = Math.PI / 2;
+                sphere(pig, .055, palette.ink, [-.14, 2.0, .805], [1, 1.35, .45]);
+                sphere(pig, .055, palette.ink, [.14, 2.0, .805], [1, 1.35, .45]);
+                [-.28, .28].forEach(x => {
+                    sphere(pig, .14, palette.white, [x, 2.34, .57], [1, 1.12, .55]);
+                    sphere(pig, .065, palette.ink, [x, 2.34, .68], [1, 1.12, .45]);
+                });
+                sphere(pig, .24, palette.pink, [-.8, 1.16, .06], [.65, 1.5, .65]);
+                sphere(pig, .24, palette.pink, [.8, 1.16, .06], [.65, 1.5, .65]);
+                sphere(pig, .27, palette.ink, [-.4, .2, .04], [1, .55, 1.2]);
+                sphere(pig, .27, palette.ink, [.4, .2, .04], [1, .55, 1.2]);
+                if (chef) {
+                    cylinder(pig, [.5, .55, .32, 32], palette.white, [0, 2.83, 0]);
+                    sphere(pig, .38, palette.white, [-.3, 3.12, 0], [1, .9, 1]);
+                    sphere(pig, .42, palette.white, [0, 3.2, 0], [1, .9, 1]);
+                    sphere(pig, .38, palette.white, [.3, 3.12, 0], [1, .9, 1]);
+                    [0.82, 1.15, 1.48].forEach(y => sphere(pig, .045, palette.gray, [0, y, .72]));
+                }
+                pig.scale.setScalar(scale);
+                return pig;
+            }
+
+            function createChicken(scale = 1) {
+                const chicken = new THREE.Group();
+                sphere(chicken, .88, palette.cream, [0, 1.02, 0], [.9, 1.12, .8]);
+                sphere(chicken, .62, palette.cream, [0, 2.12, .02], [.92, 1.04, .88]);
+                sphere(chicken, .4, palette.cream, [-.72, 1.18, .02], [.55, 1.35, .72]);
+                sphere(chicken, .4, palette.cream, [.72, 1.18, .02], [.55, 1.35, .72]);
+                const beak = addMesh(chicken, new THREE.ConeGeometry(.24, .55, 4), palette.orange, [0, 2.06, .68]);
+                beak.rotation.x = Math.PI / 2;
+                [-.25, .25].forEach(x => {
+                    sphere(chicken, .13, palette.white, [x, 2.32, .49], [1, 1.12, .6]);
+                    sphere(chicken, .065, palette.ink, [x, 2.32, .59], [1, 1.12, .45]);
+                });
+                [-.22, 0, .22].forEach((x, index) => sphere(chicken, .2, palette.red, [x, 2.75 + (index === 1 ? .12 : 0), 0], [.8, 1.25, .6]));
+                sphere(chicken, .16, palette.red, [0, 1.82, .5], [.8, 1.2, .65]);
+                [-.38, 0, .38].forEach((x, index) => {
+                    const feather = addMesh(chicken, new THREE.ConeGeometry(.2, .9, 8), palette.cream, [x, 1.35 + (index === 1 ? .2 : 0), -.7]);
+                    feather.rotation.x = -.55;
+                });
+                [-.31, .31].forEach(x => {
+                    cylinder(chicken, [.055, .065, .45, 12], palette.orange, [x, .27, 0]);
+                    sphere(chicken, .17, palette.orange, [x, .06, .15], [1.4, .25, 1.5]);
+                });
+                chicken.scale.setScalar(scale);
+                return chicken;
+            }
+
+            function createEgg(scale = 1) {
+                const egg = new THREE.Group();
+                sphere(egg, .48, palette.cream, [0, .55, 0], [.78, 1.08, .78]);
+                egg.scale.setScalar(scale);
+                return egg;
+            }
+
+            function createPlate() {
+                const plate = new THREE.Group();
+                cylinder(plate, [1.18, 1.28, .13, 64], palette.white, [0, .1, 0]);
+                cylinder(plate, [.88, .95, .05, 64], 0xe5e7ec, [0, .18, 0]);
+                sphere(plate, .48, palette.cream, [.26, .27, 0], [1.25, .16, .9]);
+                sphere(plate, .2, palette.amber, [.25, .34, 0], [1, .45, 1]);
+                const ham = cylinder(plate, [.36, .36, .07, 32], palette.coral, [-.42, .25, .02]);
+                return plate;
+            }
+
+            function createTable() {
+                const table = new THREE.Group();
+                box(table, [4.7, .24, 2.3], palette.wood, [0, 1.0, 0]);
+                [[-1.8, .48, -.75], [1.8, .48, -.75], [-1.8, .48, .75], [1.8, .48, .75]].forEach(position => {
+                    box(table, [.18, .95, .18], palette.darkWood, position);
+                });
+                return table;
+            }
+
+            function buildOpening() {
+                const group = new THREE.Group();
+                const pig = createPig(1.02);
+                pig.position.set(-1.8, 0, 0);
+                pig.rotation.y = .12;
+                group.add(pig);
+                const chicken = createChicken(1.02);
+                chicken.position.set(1.8, 0, 0);
+                chicken.rotation.y = -.12;
+                group.add(chicken);
+                const pedestal = cylinder(group, [1.25, 1.4, .55, 64], palette.ink, [0, .28, 1.0]);
+                const plate = createPlate();
+                plate.position.set(0, .58, 1.0);
+                plate.scale.setScalar(.8);
+                group.add(plate);
+                addRing(group, 3.6, palette.blue, [0, .02, 0], .035);
+                addRing(group, 3.9, palette.gray, [0, .015, 0], .012);
+                const sign = makeLabel(() => t('lblHamEggs'), { background: '#14161c', color: '#f2f4f8', scale: 3.7 });
+                sign.position.set(0, 4.25, -.4);
+                group.add(sign);
+                group.userData.tick = time => {
+                    pig.position.y = Math.sin(time * 1.4) * .035;
+                    chicken.position.y = Math.sin(time * 1.4 + 1.4) * .035;
+                    plate.rotation.y = time * .16;
+                };
+                return group;
+            }
+
+            function buildRoadmap() {
+                const group = new THREE.Group();
+                const items = [
+                    { title: 'lblCost', sub: 'lblWhatWeRisk', color: palette.amber, x: -2.6 },
+                    { title: 'lblAuthority', sub: 'lblWhoDecides', color: palette.coral, x: 0 },
+                    { title: 'lblCollaboration', sub: 'lblHowWeWork', color: palette.blue, x: 2.6 }
+                ];
+                const nodes = [];
+                addLine(group, [-2.6, 1.65, 0], [2.6, 1.65, 0], palette.gray, true);
+                items.forEach((item, index) => {
+                    const node = new THREE.Group();
+                    node.position.set(item.x, 1.65, 0);
+                    node.userData.homeY = 1.65;
+                    sphere(node, .58, item.color, [0, 0, 0], [1, 1, 1], { emissive: item.color, emissiveIntensity: .12 });
+                    addRing(node, .92, item.color, [0, -1.58, 0], .025);
+                    const number = makeLabel(`0${index + 1}`, { background: '#14161c', color: '#ffffff', scale: 1.05 });
+                    number.position.set(0, 0, .65);
+                    node.add(number);
+                    const title = makeLabel(() => t(item.title), { scale: t(item.title).length > 10 ? 3.15 : 2.35, color: '#14161c', fontSize: 62 });
+                    title.position.set(0, 1.2, 0);
+                    node.add(title);
+                    const sub = makeLabel(() => t(item.sub), { scale: 2.1, color: '#666c78', fontSize: 54 });
+                    sub.position.set(0, -1.05, 0);
+                    node.add(sub);
+                    group.add(node);
+                    nodes.push(node);
+                });
+                const pulse = sphere(group, .12, palette.blue, [-2.6, 1.65, .05], [1, 1, 1], { emissive: palette.blue, emissiveIntensity: .35 });
+                addRing(group, 4.25, palette.gray, [0, .015, 0], .016);
+                group.userData.tick = time => {
+                    nodes.forEach((node, index) => {
+                        node.position.y = node.userData.homeY + Math.sin(time * 1.2 + index * 1.5) * .09;
+                        node.rotation.y = Math.sin(time * .7 + index) * .1;
+                    });
+                    pulse.position.x = -2.6 + ((time * .24) % 1) * 5.2;
+                };
+                return group;
+            }
+
+            function buildFable() {
+                const group = new THREE.Group();
+                const table = createTable();
+                table.position.z = .5;
+                group.add(table);
+                const pig = createPig(.82);
+                pig.position.set(-1.6, .85, -.85);
+                group.add(pig);
+                const chicken = createChicken(.82);
+                chicken.position.set(1.6, .85, -.85);
+                group.add(chicken);
+                const plate = createPlate();
+                plate.position.set(0, 1.16, .8);
+                group.add(plate);
+                const egg = createEgg(.65);
+                egg.position.set(2.4, 3.15, .1);
+                group.add(egg);
+                const ham = cylinder(group, [.45, .45, .14, 32], palette.coral, [-2.35, 3.45, .1]);
+                ham.rotation.x = Math.PI / 2;
+                const eggLabel = makeLabel(() => t('lblEggInvolved'), { scale: 2.8, color: '#9b6711' });
+                eggLabel.position.set(2.25, 4.2, 0);
+                group.add(eggLabel);
+                const hamLabel = makeLabel(() => t('lblHamCommitted'), { scale: 3.25, color: '#b84252' });
+                hamLabel.position.set(-2.15, 4.2, 0);
+                group.add(hamLabel);
+                addLine(group, [2.15, 3.15, 0], [.55, 1.55, .65], palette.amber, true);
+                addLine(group, [-2.05, 3.2, 0], [-.55, 1.55, .65], palette.coral, true);
+                group.userData.tick = time => {
+                    egg.position.y = 3.15 + Math.sin(time * 1.7) * .09;
+                    ham.position.y = 3.45 + Math.sin(time * 1.7 + 1) * .09;
+                };
+                return group;
+            }
+
+            function buildCost() {
+                const group = new THREE.Group();
+                const pivot = addMesh(group, new THREE.ConeGeometry(.85, 1.4, 4), palette.ink, [0, .72, 0]);
+                pivot.rotation.y = Math.PI / 4;
+                const beam = new THREE.Group();
+                beam.position.y = 1.48;
+                box(beam, [6.4, .2, .8], palette.ink, [0, 0, 0]);
+                group.add(beam);
+                [-2.35, 2.35].forEach(x => {
+                    cylinder(beam, [1.05, 1.15, .12, 48], palette.white, [x, .18, 0]);
+                    addLine(beam, [x, .12, 0], [x, 1.0, 0], palette.gray);
+                });
+                const eggs = new THREE.Group();
+                [-.36, .36, 0].forEach((x, index) => {
+                    const egg = createEgg(.72);
+                    egg.position.set(x, .25, index === 2 ? -.35 : .15);
+                    eggs.add(egg);
+                });
+                eggs.position.set(-2.35, .28, 0);
+                beam.add(eggs);
+                const pig = createPig(.52, false);
+                pig.position.set(2.35, .25, 0);
+                beam.add(pig);
+                const involved = makeLabel(() => t('lblInvolved'), { scale: 2.5, color: '#9b6711' });
+                involved.position.set(-2.35, 3.1, 0);
+                group.add(involved);
+                const committed = makeLabel(() => t('lblCommitted'), { scale: 2.8, color: '#2b5cff' });
+                committed.position.set(2.35, 3.1, 0);
+                group.add(committed);
+                addRing(group, 4.1, palette.gray, [0, .01, 0], .018);
+                group.userData.tick = time => {
+                    beam.rotation.z = -.12 + Math.sin(time * 1.2) * .012;
+                };
+                return group;
+            }
+
+            function buildHistory() {
+                const group = new THREE.Group();
+                const innerRing = addRing(group, 1.65, palette.blue, [0, .03, 0], .05);
+                const outerRing = addRing(group, 3.65, palette.gray, [0, .02, 0], .025);
+                const pig = createPig(.75, false);
+                pig.position.y = .08;
+                group.add(pig);
+                const chickens = [];
+                for (let i = 0; i < 3; i++) {
+                    const angle = (i / 3) * Math.PI * 2 + .35;
+                    const chicken = createChicken(.48);
+                    chicken.position.set(Math.cos(angle) * 3.45, .05, Math.sin(angle) * 2.3);
+                    chicken.rotation.y = -angle + Math.PI / 2;
+                    group.add(chicken);
+                    chickens.push(chicken);
+                    addLine(group, [Math.cos(angle) * 2.85, .2, Math.sin(angle) * 1.9], [Math.cos(angle) * 1.75, .2, Math.sin(angle) * 1.15], palette.gray, true);
+                }
+                const commit = makeLabel(() => t('lblSpeakCommit'), { background: '#2b5cff', color: '#ffffff', scale: 3.1 });
+                commit.position.set(0, 3.6, 0);
+                group.add(commit);
+                const observe = makeLabel(() => t('lblObserve'), { scale: 4.2, color: '#666c78' });
+                observe.position.set(0, 4.45, 0);
+                group.add(observe);
+                group.userData.tick = time => {
+                    innerRing.rotation.z = time * .12;
+                    outerRing.rotation.z = -time * .06;
+                    chickens.forEach((chicken, index) => chicken.position.y = .05 + Math.sin(time * 1.4 + index) * .04);
+                };
+                return group;
+            }
+
+            function buildContribution() {
+                const group = new THREE.Group();
+                const pig = createPig(.72, false);
+                pig.position.set(-2.7, 0, 0);
+                pig.rotation.y = .28;
+                group.add(pig);
+                const chicken = createChicken(.72);
+                chicken.position.set(2.7, 0, 0);
+                chicken.rotation.y = -.28;
+                group.add(chicken);
+                const center = sphere(group, .7, palette.blue, [0, 1.75, 0], [1, 1, 1], { emissive: palette.blue, emissiveIntensity: .22 });
+                const delivery = makeLabel(() => t('lblDelivery'), { scale: 2.25, color: '#b84252' });
+                delivery.position.set(-2.55, 3.65, 0);
+                group.add(delivery);
+                const insight = makeLabel(() => t('lblUserInsight'), { scale: 2.75, color: '#9b6711' });
+                insight.position.set(2.55, 3.65, 0);
+                group.add(insight);
+                const goal = makeLabel(() => t('lblBetterProduct'), { background: '#14161c', color: '#ffffff', scale: 3.65 });
+                goal.position.set(0, 4.45, 0);
+                group.add(goal);
+                addLine(group, [-2.1, 1.95, .15], [-.6, 1.75, .15], palette.coral, true);
+                addLine(group, [2.1, 1.95, .15], [.6, 1.75, .15], palette.amber, true);
+                addLine(group, [-.45, 1.45, -.25], [-2.15, 1.35, -.25], palette.blue, true);
+                addLine(group, [.45, 1.45, -.25], [2.15, 1.35, -.25], palette.blue, true);
+                const routes = [
+                    { from: [-2.1, 1.95, .2], to: [-.55, 1.75, .2], color: palette.coral },
+                    { from: [2.1, 1.95, .2], to: [.55, 1.75, .2], color: palette.amber },
+                    { from: [-.5, 1.45, -.2], to: [-2.15, 1.35, -.2], color: palette.blue },
+                    { from: [.5, 1.45, -.2], to: [2.15, 1.35, -.2], color: palette.blue }
+                ];
+                const packets = [];
+                routes.forEach((route, routeIndex) => {
+                    for (let i = 0; i < 2; i++) {
+                        const packet = sphere(group, .11, route.color, route.from, [1, 1, 1], { emissive: route.color, emissiveIntensity: .2 });
+                        packet.userData.from = new THREE.Vector3(...route.from);
+                        packet.userData.to = new THREE.Vector3(...route.to);
+                        packet.userData.phase = i * .5 + routeIndex * .13;
+                        packets.push(packet);
+                    }
+                });
+                addRing(group, 4.2, palette.gray, [0, .015, 0], .018);
+                group.userData.tick = time => {
+                    center.scale.setScalar(1 + Math.sin(time * 2) * .055);
+                    packets.forEach(packet => {
+                        const progress = (time * .32 + packet.userData.phase) % 1;
+                        packet.position.lerpVectors(packet.userData.from, packet.userData.to, progress);
+                    });
+                    pig.position.y = Math.sin(time * 1.3) * .035;
+                    chicken.position.y = Math.sin(time * 1.3 + 1.5) * .035;
+                };
+                return group;
+            }
+
+            function buildModern() {
+                const group = new THREE.Group();
+                const team = new THREE.Group();
+                group.add(team);
+                const center = sphere(team, .72, palette.blue, [0, 2.9, 0], [1, 1, 1], { emissive: palette.blue, emissiveIntensity: .18 });
+                const goal = makeLabel(() => t('lblProductGoal'), { background: '#14161c', color: '#ffffff', scale: 3.0 });
+                goal.position.set(0, 4.3, 0);
+                team.add(goal);
+                const roles = [
+                    { text: 'lblPo', sub: 'lblValue', color: palette.amber, pos: [-2.75, 2.45, .35] },
+                    { text: 'lblSm', sub: 'lblEffectiveness', color: palette.mint, pos: [2.75, 2.45, .35] },
+                    { text: 'lblDev', sub: 'lblDeliverySub', color: palette.coral, pos: [0, .7, .35] }
+                ];
+                const nodes = [];
+                roles.forEach(role => {
+                    const node = new THREE.Group();
+                    node.position.set(...role.pos);
+                    sphere(node, .55, role.color, [0, 0, 0]);
+                    const label = makeLabel(() => t(role.text), { background: '#14161c', color: '#ffffff', scale: 1.55 });
+                    label.position.set(0, .95, 0);
+                    node.add(label);
+                    const sub = makeLabel(() => t(role.sub), { scale: 1.8, color: '#666c78' });
+                    sub.position.set(0, -.8, 0);
+                    node.add(sub);
+                    team.add(node);
+                    nodes.push(node);
+                    addLine(team, [0, 2.9, 0], role.pos, palette.blue);
+                });
+                addLine(team, roles[0].pos, roles[1].pos, palette.gray, true);
+                addLine(team, roles[1].pos, roles[2].pos, palette.gray, true);
+                addLine(team, roles[2].pos, roles[0].pos, palette.gray, true);
+                addRing(group, 4.2, palette.blue, [0, .02, 0], .022);
+                const transparent = makeLabel(() => t('lblOneTeam'), { scale: 4.8, color: '#2b5cff' });
+                transparent.position.set(0, 5.45, 0);
+                group.add(transparent);
+                group.userData.tick = time => {
+                    center.scale.setScalar(1 + Math.sin(time * 2) * .045);
+                    nodes.forEach((node, index) => node.position.y = roles[index].pos[1] + Math.sin(time * 1.3 + index * 1.7) * .08);
+                    team.rotation.y = Math.sin(time * .35) * .08;
+                };
+                return group;
+            }
+
+            function buildPrinciples() {
+                const group = new THREE.Group();
+                const cards = [];
+                const content = [
+                    { number: '01', title: 'lblOwnPromise', color: palette.blue },
+                    { number: '02', title: 'lblMatchAuthority', color: palette.coral },
+                    { number: '03', title: 'lblStayTransparent', color: palette.mint }
+                ];
+                content.forEach((item, index) => {
+                    const card = new THREE.Group();
+                    card.position.set((index - 1) * 2.55, 1.7, 0);
+                    card.userData.homeY = 1.7;
+                    const body = box(card, [2.05, 3.15, .3], item.color, [0, 0, 0]);
+                    body.material.emissive = new THREE.Color(item.color);
+                    body.material.emissiveIntensity = 0;
+                    const number = makeLabel(item.number, { background: '#f3f1eb', color: '#14161c', scale: 1.25 });
+                    number.position.set(0, .82, .2);
+                    card.add(number);
+                    const title = makeLabel(() => t(item.title), { color: '#ffffff', scale: 1.85, fontSize: 66 });
+                    title.position.set(0, -.38, .2);
+                    card.add(title);
+                    const small = makeLabel(() => t(['lblCommit', 'lblDecide', 'lblShare'][index]), { color: '#ffffff', scale: 1.3, fontSize: 58 });
+                    small.position.set(0, -1.12, .2);
+                    card.add(small);
+                    group.add(card);
+                    cards.push(card);
+                });
+                addRing(group, 4.4, palette.gray, [0, .015, 0], .018);
+                group.userData.tick = (time, delta) => {
+                    cards.forEach((card, index) => {
+                        const active = index === activePrinciple;
+                        const smoothing = 1 - Math.exp(-delta * 8);
+                        card.position.y = lerp(card.position.y, card.userData.homeY + (active ? .35 : 0), smoothing);
+                        card.rotation.y = lerp(card.rotation.y, active ? 0 : (index - 1) * .12, smoothing);
+                        const body = card.children[0];
+                        body.material.emissiveIntensity = lerp(body.material.emissiveIntensity, active ? .16 : 0, smoothing);
+                    });
+                };
+                return group;
+            }
+
+            function buildExperiment() {
+                const group = new THREE.Group();
+                const pivot = addMesh(group, new THREE.ConeGeometry(.75, 1.25, 4), palette.ink, [0, .64, 0]);
+                pivot.rotation.y = Math.PI / 4;
+                const beam = new THREE.Group();
+                beam.position.y = 1.35;
+                box(beam, [6.3, .22, 1.05], palette.ink, [0, 0, 0]);
+                group.add(beam);
+                const requestBlocks = [];
+                const capacityBlocks = [];
+                for (let i = 0; i < 5; i++) {
+                    const block = box(beam, [1.25, .48, .85], i < 3 ? palette.coral : palette.amber, [-2.05, .38 + i * .5, 0]);
+                    block.userData.home = block.position.clone();
+                    block.userData.index = i;
+                    requestBlocks.push(block);
+                }
+                for (let i = 0; i < 3; i++) {
+                    const block = box(beam, [1.25, .48, .85], palette.blue, [2.05, .38 + i * .5, 0]);
+                    capacityBlocks.push(block);
+                }
+                const requests = makeLabel(() => t('lblRequests'), { scale: 2.6, color: '#b84238' });
+                requests.position.set(-2.05, 4.6, 0);
+                beam.add(requests);
+                const capacity = makeLabel(() => t('lblCapacity'), { scale: 2.6, color: '#2b5cff' });
+                capacity.position.set(2.05, 2.85, 0);
+                beam.add(capacity);
+                const backlog = makeLabel(() => t('lblNext'), { scale: 3.2, color: '#277c5a' });
+                backlog.position.set(-3.35, .35, 0);
+                group.add(backlog);
+                addRing(group, 4.35, palette.gray, [0, .01, 0], .018);
+                group.userData.tick = (time, delta) => {
+                    const smoothing = 1 - Math.exp(-delta * 5.5);
+                    beam.rotation.z = lerp(beam.rotation.z, experimentMode === 1 ? .27 : 0, smoothing);
+                    requestBlocks.forEach((block, index) => {
+                        const home = block.userData.home;
+                        let targetX = home.x;
+                        let targetY = home.y;
+                        let targetZ = home.z;
+                        if (experimentMode === 2 && index >= 3) {
+                            targetX = -3.35;
+                            targetY = -1.02 + (index - 3) * .52;
+                            targetZ = .1;
+                        }
+                        if (experimentMode === 1) targetX += Math.sin(time * 8 + index) * .035 * index;
+                        block.position.x = lerp(block.position.x, targetX, smoothing);
+                        block.position.y = lerp(block.position.y, targetY, smoothing);
+                        block.position.z = lerp(block.position.z, targetZ, smoothing);
+                        block.rotation.z = lerp(block.rotation.z, experimentMode === 1 ? Math.sin(time * 6 + index) * .04 : 0, smoothing);
+                    });
+                };
+                return group;
+            }
+
+            function buildCommitment() {
+                const group = new THREE.Group();
+                const cards = [];
+                const content = [
+                    { number: '01', title: 'lblAssess', sub: 'lblWorkloadRisk', color: palette.amber },
+                    { number: '02', title: 'lblAlign', sub: 'lblScopePriority', color: palette.coral },
+                    { number: '03', title: 'lblCommit2', sub: 'lblSprintGoal', color: palette.blue }
+                ];
+                content.forEach((item, index) => {
+                    const card = new THREE.Group();
+                    card.position.set((index - 1) * 2.55, 1.7, 0);
+                    card.userData.homeY = 1.7;
+                    const body = box(card, [2.08, 3.1, .32], item.color, [0, 0, 0]);
+                    body.material.emissive = new THREE.Color(item.color);
+                    body.material.emissiveIntensity = 0;
+                    const number = makeLabel(item.number, { background: '#f3f1eb', color: '#14161c', scale: 1.05 });
+                    number.position.set(0, .85, .22);
+                    card.add(number);
+                    const title = makeLabel(() => t(item.title), { color: '#ffffff', scale: 1.65, fontSize: 66 });
+                    title.position.set(0, -.1, .22);
+                    card.add(title);
+                    const sub = makeLabel(() => t(item.sub), { color: '#ffffff', scale: 1.75, fontSize: 48 });
+                    sub.position.set(0, -1.05, .22);
+                    card.add(sub);
+                    group.add(card);
+                    cards.push({ card, body });
+                    if (index < content.length - 1) {
+                        addLine(group, [(index - 1) * 2.55 + 1.12, 1.7, .1], [(index - 1) * 2.55 + 1.43, 1.7, .1], palette.ink);
+                    }
+                });
+                const label = makeLabel(() => t('lblPromiseBuilt'), { scale: 4.6, color: '#2b5cff' });
+                label.position.set(0, 4.35, 0);
+                group.add(label);
+                addRing(group, 4.35, palette.gray, [0, .015, 0], .018);
+                group.userData.tick = (time, delta) => {
+                    const activeIndex = Math.floor(time * .65) % cards.length;
+                    const smoothing = 1 - Math.exp(-delta * 7);
+                    cards.forEach(({ card, body }, index) => {
+                        const active = index === activeIndex;
+                        card.position.y = lerp(card.position.y, card.userData.homeY + (active ? .28 : 0), smoothing);
+                        body.material.emissiveIntensity = lerp(body.material.emissiveIntensity, active ? .22 : 0, smoothing);
+                    });
+                };
+                return group;
+            }
+
+            function buildPractice() {
+                const group = new THREE.Group();
+                const rows = [];
+                const content = [
+                    'lblWhoOwns',
+                    'lblWhoEstimates',
+                    'lblHowChange'
+                ];
+                content.forEach((text, index) => {
+                    const y = 3.05 - index * 1.15;
+                    const row = new THREE.Group();
+                    row.position.set(0, y, 0);
+                    const body = box(row, [5.7, .86, .28], palette.white, [0, 0, 0]);
+                    body.material.emissive = new THREE.Color(palette.blue);
+                    body.material.emissiveIntensity = 0;
+                    const check = makeLabel('✓', { background: '#14161c', color: '#ffffff', scale: .7, fontSize: 104 });
+                    check.position.set(-2.25, 0, .22);
+                    row.add(check);
+                    const label = makeLabel(() => t(text), { color: '#14161c', scale: 3.55, fontSize: 54 });
+                    label.position.set(.45, 0, .22);
+                    row.add(label);
+                    group.add(row);
+                    rows.push({ row, body, check });
+                });
+                const heading = makeLabel(() => t('lblBeforeNextSprint'), { background: '#2b5cff', color: '#ffffff', scale: 3.9 });
+                heading.position.set(0, 4.45, 0);
+                group.add(heading);
+                addRing(group, 4.0, palette.gray, [0, .015, 0], .018);
+                group.userData.tick = (time, delta) => {
+                    const activeIndex = Math.floor(time * .55) % rows.length;
+                    const smoothing = 1 - Math.exp(-delta * 7);
+                    rows.forEach(({ row, body, check }, index) => {
+                        const active = index === activeIndex;
+                        row.position.x = lerp(row.position.x, active ? .12 : 0, smoothing);
+                        body.material.emissiveIntensity = lerp(body.material.emissiveIntensity, active ? .16 : 0, smoothing);
+                        check.material.opacity = lerp(check.material.opacity, active ? 1 : .42, smoothing);
+                    });
+                };
+                return group;
+            }
+
+            function buildConclusion() {
+                const group = new THREE.Group();
+                const pig = createPig(.82, false);
+                pig.position.set(-1.7, 0, 0);
+                pig.rotation.y = .25;
+                group.add(pig);
+                const chicken = createChicken(.82);
+                chicken.position.set(1.7, 0, 0);
+                chicken.rotation.y = -.25;
+                group.add(chicken);
+                const orb = sphere(group, .65, palette.blue, [0, 1.6, .3], [1, 1, 1], { emissive: palette.blue, emissiveIntensity: .25 });
+                const equal = makeLabel(() => t('lblCommitEqAuth'), { background: '#14161c', color: '#ffffff', scale: 4.8 });
+                equal.position.set(0, 4.1, 0);
+                group.add(equal);
+                addRing(group, 3.55, palette.blue, [0, .02, 0], .04);
+                addRing(group, 3.9, palette.amber, [0, .015, 0], .015);
+                const particles = [];
+                for (let i = 0; i < 28; i++) {
+                    const angle = (i / 28) * Math.PI * 2;
+                    const particle = box(group, [.07, .07, .07], i % 2 ? palette.blue : palette.amber, [Math.cos(angle) * 3.2, 1.8 + Math.sin(i * 2.1) * 1.4, Math.sin(angle) * 2.1]);
+                    particle.userData.angle = angle;
+                    particle.userData.speed = .08 + (i % 5) * .012;
+                    particles.push(particle);
+                }
+                group.userData.tick = time => {
+                    orb.scale.setScalar(1 + Math.sin(time * 2) * .06);
+                    pig.position.y = Math.sin(time * 1.3) * .035;
+                    chicken.position.y = Math.sin(time * 1.3 + Math.PI) * .035;
+                    particles.forEach((particle, index) => {
+                        const angle = particle.userData.angle + time * particle.userData.speed;
+                        particle.position.x = Math.cos(angle) * 3.2;
+                        particle.position.z = Math.sin(angle) * 2.1;
+                        particle.rotation.x = time + index;
+                        particle.rotation.y = time * .7 + index;
+                    });
+                };
+                return group;
+            }
+
+            function prepareGroup(group) {
+                if (group.userData.prepared) return;
+                const visited = new Set();
+                group.traverse(object => {
+                    if (!object.material) return;
+                    const materials = Array.isArray(object.material) ? object.material : [object.material];
+                    materials.forEach(item => {
+                        if (visited.has(item)) return;
+                        visited.add(item);
+                        item.transparent = true;
+                        item.needsUpdate = true;
+                    });
+                });
+                group.userData.prepared = true;
+            }
+
+            function setGroupOpacity(group, opacity) {
+                const visited = new Set();
+                group.traverse(object => {
+                    if (!object.material) return;
+                    const materials = Array.isArray(object.material) ? object.material : [object.material];
+                    materials.forEach(item => {
+                        if (visited.has(item)) return;
+                        visited.add(item);
+                        item.opacity = opacity;
+                    });
+                });
+            }
+
+            function animate(now) {
+                const elapsedDelta = Math.max(0, (now - lastTime) / 1000);
+                const delta = Math.min(elapsedDelta, .05);
+                lastTime = now;
+                clock.elapsed += delta;
+                const time = clock.elapsed;
+
+                if (previousSlide !== null) {
+                    transition = Math.min(1, transition + elapsedDelta / .85);
+                    const eased = easeOut(transition);
+                    const previous = sceneGroups[previousSlide];
+                    const current = sceneGroups[currentSlide];
+                    setGroupOpacity(previous, 1 - eased);
+                    previous.position.y = -.65 * eased;
+                    previous.scale.setScalar(1 + eased * .06);
+                    setGroupOpacity(current, eased);
+                    current.position.y = .8 * (1 - eased);
+                    current.scale.setScalar(.9 + eased * .1);
+                    if (transition >= 1) finishTransition();
+                }
+
+                const activeGroup = sceneGroups[currentSlide];
+                if (activeGroup?.userData.tick && !reducedMotion) activeGroup.userData.tick(time, delta);
+                if (activeGroup && !reducedMotion) activeGroup.rotation.y = Math.sin(time * .22) * .025;
+
+                const targetX = reducedMotion ? 0 : pointerX * .32;
+                const targetY = 5.2 + (reducedMotion ? 0 : -pointerY * .18);
+                camera.position.x = lerp(camera.position.x, targetX, 1 - Math.exp(-delta * 3));
+                camera.position.y = lerp(camera.position.y, targetY, 1 - Math.exp(-delta * 3));
+                camera.lookAt(0, 1.55, 0);
+                renderer.render(scene, camera);
+                animationFrame = reducedMotion ? 0 : requestAnimationFrame(animate);
+            }
+
+            const initialIndex = slideIds.indexOf(location.hash.slice(1));
+            if (initialIndex > 0) currentSlide = initialIndex;
+            updateUI(false);
+
+            try {
+                initThree();
+                if (initialIndex > 0) {
+                    sceneGroups.forEach((group, index) => group.visible = index === initialIndex);
+                }
+            } catch (error) {
+                console.error('3D initialization failed:', error);
+                $('#loader').classList.add('done');
+                $('#webgl-error').style.display = 'block';
+                $('#stage').style.background = 'radial-gradient(circle at 72% 48%, #dfe5f5 0, #f3f1eb 48%)';
+            }
+
+            window.addEventListener('pagehide', () => {
+                if (animationFrame) cancelAnimationFrame(animationFrame);
+                renderer?.dispose();
+            }, { once: true });
+        })();
+    </script>
+</body>
+</html>
