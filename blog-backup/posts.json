@@ -1,0 +1,84 @@
+[
+  {
+    "slug": "hello-2020",
+    "title": "Hello 2020",
+    "summary": "博客的第一篇文章：Hello World，我是陈良骥。",
+    "date": "2020-09-16",
+    "tags": [
+      "随笔"
+    ],
+    "file": "hello-2020.md"
+  },
+  {
+    "slug": "rebuild-site-with-vue-and-spring-boot",
+    "title": "用 Vue 3 重写个人网站",
+    "summary": "把原来的 Jekyll 博客改造成纯前端的 Vue 3 单页应用，内容随构建产物一起发布。",
+    "date": "2026-11-17",
+    "tags": [
+      "Vue",
+      "前端",
+      "静态站点"
+    ],
+    "file": "rebuild-site-with-vue-and-spring-boot.md"
+  },
+  {
+    "slug": "cultural-on-map-share",
+    "title": "诗词山河：从一句需求到 600 首唐宋诗词的可探索地图",
+    "summary": "从一句需求到 600 首唐宋诗词的可探索地图，分享「诗词山河」的创作过程。",
+    "date": "2026-11-30",
+    "tags": [
+      "创作分享",
+      "AI",
+      "Vibe Coding"
+    ],
+    "file": "cultural-on-map-share.md"
+  },
+  {
+    "slug": "agile-pig-and-chicken-story",
+    "title": "敏捷开发里的“猪和鸡”：谁可以提建议，谁应该做决定？",
+    "summary": "从火腿鸡蛋的寓言，理解投入、参与和决策边界。",
+    "date": "2026-12-11",
+    "tags": [
+      "敏捷开发",
+      "Scrum",
+      "团队协作"
+    ],
+    "file": "agile-pig-and-chicken-story.md"
+  },
+  {
+    "slug": "ai-software-good-products",
+    "title": "AI 让写软件更容易，为什么好产品依然稀缺？",
+    "summary": "尝试通过AI创作：AI 降低了软件开发门槛，但好产品仍取决于用户理解、产品取舍与长期信任。",
+    "date": "2026-12-11",
+    "tags": [
+      "AI",
+      "软件",
+      "互联网"
+    ],
+    "file": "ai-software-good-products.md"
+  },
+  {
+    "slug": "vibe-coding-with-ai",
+    "title": "Vibe Coding：用 AI 把想法更快变成软件",
+    "summary": "关于 AI 协作开发的一点实践：说清需求、小步验证、坚持审查，并保留工程化习惯。",
+    "date": "2026-12-11",
+    "tags": [
+      "AI",
+      "Vibe Coding",
+      "工程实践"
+    ],
+    "file": "vibe-coding-with-ai.md"
+  },
+  {
+    "slug": "the-optimal-solution",
+    "title": "最优解：一个关于 AI 数字战争的短篇",
+    "summary": "一个程序员把自己的银行账户交给了 AI，指令只有六个字。他没想到，这个优化函数没有终点。",
+    "date": "2026-12-12",
+    "tags": [
+      "小说",
+      "AI",
+      "科幻"
+    ],
+    "file": "the-optimal-solution.md"
+  }
+]
