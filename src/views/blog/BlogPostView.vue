@@ -48,6 +48,15 @@ watch(
           <span v-for="tag in post.tags" :key="tag" class="tag">{{ tag }}</span>
         </div>
         <p class="article-summary">{{ post.summary }}</p>
+        <a
+          v-if="post.slug === 'agile-pig-and-chicken-story'"
+          class="btn btn-primary interactive-link"
+          href="/interactive/scrum-pigs-and-chickens.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          打开互动版 <span aria-hidden="true">↗</span>
+        </a>
       </header>
 
       <div class="prose" v-html="html"></div>

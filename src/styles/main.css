@@ -658,6 +658,10 @@ a.section-note:hover {
   font-size: 16px;
 }
 
+.interactive-link {
+  margin-top: 24px;
+}
+
 .prose {
   margin-top: 36px;
   color: #33302a;
