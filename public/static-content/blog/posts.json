@@ -80,5 +80,18 @@
       "科幻"
     ],
     "file": "the-optimal-solution.md"
+  },
+  {
+    "slug": "agile-is-dead-iteration-prevails",
+    "title": "敏捷已死，迭代当立——AI 原生时代软件工程范式重构报告",
+    "summary": "基于 DORA 2025、Deloitte 等权威数据，论述 AI 原生时代软件工程范式如何从「敏捷」转向以意图与验证为核心的「迭代」，并给出组织可落地的行动框架。",
+    "date": "2026-12-15",
+    "tags": [
+      "AI",
+      "软件工程",
+      "敏捷",
+      "研究报告"
+    ],
+    "file": "agile-is-dead-iteration-prevails.md"
   }
 ]
