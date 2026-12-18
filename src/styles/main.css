@@ -642,6 +642,12 @@ a.section-note:hover {
   margin-top: 12px;
 }
 
+.article-subtitle {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.8vw, 19px);
+}
+
 .article-meta {
   margin-top: 16px;
   display: flex;

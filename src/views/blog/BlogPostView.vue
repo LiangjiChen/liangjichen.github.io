@@ -42,6 +42,7 @@ watch(
       <header class="article-header">
         <p class="page-kicker">Blog</p>
         <h1 class="article-title">{{ post.title }}</h1>
+        <p v-if="post.subtitle" class="article-subtitle">{{ post.subtitle }}</p>
         <div class="article-meta">
           <time :datetime="post.date">{{ formatDate(post.date) }}</time>
           <span aria-hidden="true">·</span>

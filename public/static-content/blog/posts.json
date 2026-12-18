@@ -93,5 +93,18 @@
       "研究报告"
     ],
     "file": "agile-is-dead-iteration-prevails.md"
+  },
+  {
+    "slug": "should-you-be-polite-to-ai",
+    "title": "使用 AI，到底需不需要用敬语？",
+    "subtitle": "对 AI 说「请」和「谢谢」，有必要吗？",
+    "summary": "一句「请」不会让模型更努力，但它会改变你把话说清楚的方式。关于与 AI 对话时的礼貌，我的三点看法。",
+    "date": "2026-12-18",
+    "tags": [
+      "AI",
+      "提示词",
+      "思考"
+    ],
+    "file": "should-you-be-polite-to-ai.md"
   }
 ]

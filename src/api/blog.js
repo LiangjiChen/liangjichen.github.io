@@ -21,6 +21,7 @@ export async function fetchPost(slug) {
     return {
       slug: meta.slug,
       title: meta.title,
+      subtitle: meta.subtitle,
       summary: meta.summary,
       date: meta.date,
       tags: meta.tags,
