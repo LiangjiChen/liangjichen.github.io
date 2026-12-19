@@ -106,5 +106,17 @@
       "思考"
     ],
     "file": "should-you-be-polite-to-ai.md"
+  },
+  {
+    "slug": "do-ai-agents-need-comments",
+    "title": "AI Agent 写代码，还需要注释吗？",
+    "summary": "当写代码的人变成审代码的人，注释的读者也换成了 Agent——它既比人类更需要「为什么」，也更容易被过期的注释误导。",
+    "date": "2026-12-19",
+    "tags": [
+      "AI",
+      "工程实践",
+      "代码注释"
+    ],
+    "file": "do-ai-agents-need-comments.md"
   }
 ]
