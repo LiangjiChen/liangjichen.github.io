@@ -118,5 +118,17 @@
       "代码注释"
     ],
     "file": "do-ai-agents-need-comments.md"
+  },
+  {
+    "slug": "boss-employee-agent-relationships",
+    "title": "老板、员工与智能体：AI 时代的三种关系",
+    "summary": "当智能体成为可以被「雇佣」的数字劳动力，老板与员工的关系、人与智能体的关系，以及谁该为结果负责，都需要重新定义一遍。",
+    "date": "2026-12-20",
+    "tags": [
+      "AI",
+      "组织管理",
+      "思考"
+    ],
+    "file": "boss-employee-agent-relationships.md"
   }
 ]
