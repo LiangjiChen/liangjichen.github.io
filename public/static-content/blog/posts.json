@@ -130,5 +130,17 @@
       "思考"
     ],
     "file": "boss-employee-agent-relationships.md"
+  },
+  {
+    "slug": "ai-10x-in-2027-explained",
+    "title": "解读《AI 10X in 2027》：拉开差距的不是模型，而是部署",
+    "summary": "Elad Gil 刷屏长文的核心不是「10 倍」，而是认知鸿沟与部署鸿沟：能力指数增长，落地线性扩散，2027 年会把三道时间差拉得更开。",
+    "date": "2026-12-22",
+    "tags": [
+      "AI",
+      "前沿解读",
+      "研究报告"
+    ],
+    "file": "ai-10x-in-2027-explained.md"
   }
 ]
