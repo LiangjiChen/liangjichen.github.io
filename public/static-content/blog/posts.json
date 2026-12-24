@@ -152,6 +152,10 @@
       "工具",
       "生活"
     ],
+    "cta": {
+      "label": "打开在线大筛子",
+      "url": "https://liangji-tool.traesite.cn/tool/dice/"
+    },
     "file": "cant-find-your-dice.md"
   }
 ]

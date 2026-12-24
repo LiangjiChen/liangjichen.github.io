@@ -612,6 +612,15 @@ a.section-note:hover {
   padding: 2px 10px;
 }
 
+.article-cta {
+  display: flex;
+  width: fit-content;
+  margin-top: 36px;
+  padding: 14px 30px;
+  font-size: 16px;
+  box-shadow: 0 10px 24px rgba(15, 95, 78, 0.16);
+}
+
 .back-link {
   display: inline-flex;
   align-items: center;

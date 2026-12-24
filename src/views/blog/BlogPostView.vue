@@ -62,6 +62,16 @@ watch(
 
       <div class="prose" v-html="html"></div>
 
+      <a
+        v-if="post.cta"
+        class="btn btn-primary article-cta"
+        :href="post.cta.url"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ post.cta.label }} <span aria-hidden="true">↗</span>
+      </a>
+
       <RouterLink to="/blog" class="back-link">← 返回博客列表</RouterLink>
     </article>
   </div>
