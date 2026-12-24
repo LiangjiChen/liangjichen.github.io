@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f3f1eb">
+<meta name="description" content="食堂订餐系统创作过程复盘：从一句原始需求，到边界、原型、契约、订单闭环与部署收口。">
+<title>食堂订餐系统 · 创作过程复盘</title>
+<style>
+  :root {
+    --paper: #f3f1eb;
+    --ink: #14161c;
+    --muted: #666c78;
+    --line: rgba(20, 22, 28, .14);
+    --blue: #2b5cff;
+    --amber: #eaa52e;
+    --coral: #ed776d;
+    --mint: #4fae86;
+    --panel: rgba(16, 18, 24, .92);
+    --text: #f2f4f8;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Geist, Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, a { font: inherit; color: inherit; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+  ::selection { background: var(--blue); color: #fff; }
+
+  .grain {
+    position: fixed; inset: 0; opacity: .045; pointer-events: none; z-index: 2;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  }
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; background: rgba(20,22,28,.06); }
+  #progress { height: 100%; width: 6.6667%; background: var(--blue); transition: width .7s var(--ease); }
+
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 12;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
+    padding: 26px 36px; font-size: 11px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 11px; }
+  .brand-mark {
+    display: grid; grid-template-columns: 1fr 1fr; width: 27px; height: 27px;
+    overflow: hidden; border: 1px solid var(--ink); border-radius: 50%;
+  }
+  .brand-mark i:first-child { background: var(--blue); }
+  .brand-mark i:last-child { background: var(--amber); }
+  .topbar-center { color: var(--muted); text-align: center; }
+  .text-link {
+    justify-self: end; display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 4px;
+    transition: border-color .2s, color .2s;
+  }
+  .text-link:hover { color: var(--blue); border-color: var(--blue); }
+
+  #slides { position: fixed; inset: 0; z-index: 8; }
+  .slide {
+    position: absolute; inset: 0; display: flex; align-items: center;
+    padding: 96px 7vw 120px;
+    opacity: 0; visibility: hidden; transform: translateY(18px);
+    transition: opacity .55s ease, transform .75s var(--ease), visibility .55s;
+    pointer-events: none;
+  }
+  .slide.active { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+  .slide-inner { width: min(1060px, 100%); max-height: 100%; overflow-y: auto; scrollbar-width: thin; }
+  .slide.center { justify-content: center; text-align: center; }
+  .slide.center .slide-inner { width: min(880px, 100%); }
+  .slide.center .eyebrow { justify-content: center; }
+  .slide.center .lede { margin-left: auto; margin-right: auto; }
+  .slide.center .chips { justify-content: center; }
+
+  .eyebrow {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 22px;
+    color: var(--muted); font-size: 11px; line-height: 1.3; font-weight: 650;
+    letter-spacing: .18em; text-transform: uppercase;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--blue); flex: none; }
+  h1, h2, p { margin-top: 0; }
+  h1, h2 { margin-bottom: 20px; font-weight: 720; letter-spacing: -.05em; line-height: 1.1; }
+  h1 { font-size: clamp(42px, 5.2vw, 82px); }
+  h2 { font-size: clamp(28px, 3.1vw, 46px); }
+  h1 em, h2 em { color: var(--blue); font-style: normal; }
+  .lede { max-width: 720px; margin-bottom: 0; color: var(--muted); font-size: clamp(14px, 1.15vw, 17px); line-height: 1.85; }
+  .lede strong { color: var(--ink); font-weight: 650; }
+  .kicker {
+    margin: 24px 0 0; padding-left: 16px; border-left: 3px solid var(--amber);
+    font-size: 13.5px; line-height: 1.8; color: var(--ink); max-width: 860px;
+  }
+  .slide.center .kicker { border-left: 0; padding-left: 0; color: var(--muted); }
+
+  .quote {
+    margin: 22px 0 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px;
+    background: rgba(255,255,255,.5); font-size: 13px; line-height: 1.85; color: var(--muted);
+  }
+  .quote b { color: var(--ink); }
+  .quote .tag { display: block; margin-bottom: 8px; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); font-weight: 650; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chip {
+    padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(255,255,255,.45); color: var(--muted); font-size: 11.5px; letter-spacing: .03em;
+  }
+  .chip b { color: var(--ink); font-weight: 650; }
+  .chip.blue { border-color: rgba(43,92,255,.4); color: var(--blue); }
+  .chip.coral { border-color: rgba(237,119,109,.5); color: #b84238; }
+  .chip.mint { border-color: rgba(79,174,134,.5); color: #277c5a; }
+
+  .grid { display: grid; gap: 12px; margin-top: 22px; }
+  .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .card {
+    padding: 15px 17px; border: 1px solid var(--line); border-radius: 13px;
+    background: rgba(255,255,255,.5); font-size: 13px; line-height: 1.75;
+  }
+  .card .label {
+    display: block; margin-bottom: 6px; font-size: 10.5px; font-weight: 650;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+  }
+  .card .label.blue { color: var(--blue); }
+  .card .label.coral { color: #c65a51; }
+  .card .label.mint { color: #277c5a; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 680; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); }
+  .card ul { margin: 0; padding-left: 17px; color: var(--muted); }
+  .card li { margin: 3px 0; }
+  .card.strong { background: rgba(43,92,255,.06); border-color: rgba(43,92,255,.28); }
+  .card.strong p, .card.strong li { color: #2c3550; }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
+  .flow .node {
+    padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px;
+    background: rgba(255,255,255,.55); font-size: 12.5px; font-weight: 600;
+  }
+  .flow .node small { display: block; margin-top: 3px; font-weight: 400; font-size: 11px; color: var(--muted); }
+  .flow .node.bad { border-color: rgba(237,119,109,.55); background: rgba(237,119,109,.1); color: #b84238; }
+  .flow .node.good { border-color: rgba(79,174,134,.55); background: rgba(79,174,134,.1); color: #277c5a; }
+  .flow .arrow { color: var(--muted); font-size: 13px; }
+  .flow-title { margin: 24px 0 0; font-size: 11px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin-top: 22px; }
+  .step {
+    display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-align: left;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 11px;
+    background: rgba(255,255,255,.45); cursor: pointer;
+    transition: background .25s, color .25s, border-color .25s, transform .25s;
+  }
+  .step:hover { transform: translateY(-2px); border-color: rgba(43,92,255,.45); }
+  .step.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .step .num { font-size: 10.5px; letter-spacing: .14em; opacity: .7; }
+  .step .name { font-size: 14px; font-weight: 680; }
+  .step-detail {
+    min-height: 58px; margin-top: 14px; padding: 14px 17px;
+    border: 1px dashed var(--line); border-radius: 12px;
+    color: var(--muted); font-size: 13px; line-height: 1.8;
+  }
+
+  .bars { display: flex; align-items: flex-end; gap: 18px; margin-top: 26px; height: 150px; }
+  .bar { flex: 1; max-width: 130px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; height: 100%; }
+  .bar .value { font-size: 22px; font-weight: 720; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .bar .track { height: 0; border-radius: 8px 8px 4px 4px; background: var(--blue); opacity: .85; transition: height .9s var(--ease); }
+  .bar:nth-child(1) .track { background: var(--muted); }
+  .bar:nth-child(2) .track { background: var(--mint); }
+  .bar:nth-child(3) .track { background: var(--amber); }
+  .bar .name { font-size: 11.5px; color: var(--muted); }
+
+  .bottom-ui {
+    position: fixed; left: 36px; right: 36px; bottom: max(24px, env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 20px; z-index: 20;
+  }
+  .help { color: var(--muted); font-size: 11px; line-height: 1.7; letter-spacing: .04em; }
+  .help kbd {
+    display: inline-block; min-width: 20px; padding: 0 4px; border: 1px solid var(--line);
+    border-radius: 4px; background: rgba(255,255,255,.45); color: var(--ink);
+    text-align: center; font-family: inherit; font-size: 10px;
+  }
+  .dock {
+    display: flex; align-items: center; gap: 6px; padding: 7px;
+    border: 1px solid rgba(255,255,255,.08); border-radius: 999px;
+    background: var(--panel); color: var(--text);
+    box-shadow: 0 14px 50px rgba(20,22,28,.18); backdrop-filter: blur(14px);
+  }
+  .dock button {
+    display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 10px;
+    border: 0; border-radius: 999px; background: transparent; color: var(--text);
+    cursor: pointer; font-size: 13px; transition: background .2s, color .2s;
+  }
+  .dock button:hover:not(:disabled) { background: rgba(255,255,255,.1); color: #fff; }
+  .dock button:disabled { opacity: .25; cursor: default; }
+  .dock .counter { font-size: 11.5px; letter-spacing: .12em; color: #a4abb8; font-variant-numeric: tabular-nums; padding: 0 6px; }
+  .counter-note { justify-self: end; color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+
+  #nav-zones { position: fixed; inset: 0; z-index: 6; display: flex; }
+  #nav-zones div { flex: 1; }
+  #nav-zones div:first-child { cursor: w-resize; }
+  #nav-zones div:last-child { cursor: e-resize; }
+
+  @media (max-width: 900px) {
+    .grid.four, .grid.three { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  @media (max-width: 640px) {
+    .topbar { padding: 18px 20px; }
+    .topbar-center { display: none; }
+    .slide { padding: 84px 22px 128px; align-items: flex-start; }
+    .grid.two, .grid.three, .grid.four { grid-template-columns: 1fr; }
+    .bottom-ui { left: 20px; right: 20px; grid-template-columns: 1fr; justify-items: center; }
+    .help, .counter-note { display: none; }
+    .bars { gap: 12px; height: 120px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide, .bar .track, #progress { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress-track"><div id="progress"></div></div>
+
+<header class="topbar">
+  <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span>CANTEEN SYSTEM</span>
+  <span class="topbar-center">创作过程复盘 · 2026.12</span>
+  <a class="text-link" href="/#/blog">返回博客 <span aria-hidden="true">↗</span></a>
+</header>
+
+<div id="nav-zones" aria-hidden="true"><div></div><div></div></div>
+
+<main id="slides">
+
+  <!-- 01 封面 -->
+  <section class="slide center">
+    <div class="slide-inner">
+      <p class="eyebrow">Internal Sharing / 2026.12</p>
+      <h1>从一句需求，<br>到一套<em>可部署的系统</em></h1>
+      <p class="lede">食堂订餐系统 · 创作过程复盘。重点讲<strong>方法、决策、协作、踩坑与迭代</strong>，功能只作背景。</p>
+      <div class="chips">
+        <span class="chip">10 分钟分享</span>
+        <span class="chip">5 分钟问答</span>
+        <span class="chip">2026-12-21 · master bb8dfdb</span>
+        <span class="chip blue">含 AI 生成</span>
+      </div>
+      <p class="kicker">点击右侧或按 → 开始，共 15 页</p>
+    </div>
+  </section>
+
+  <!-- 02 背景故事 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">背景故事 / 德清 · 清溪小学</p>
+      <h2>点菜、算账、结账，<br><em>全压在一位老师身上</em></h2>
+      <div class="quote"><span class="tag">起因</span>我叫陈良骥，德清人。夫人是清溪小学的老师。学校以前有一项教职工福利：收集大家的菜品需求，食堂在下班前做好，老师们领取后带回家。<b>但点菜、算账、结账全是手工的</b>，全压在一位老师身上，费时费力。也想过买软件或服务，费钱费事，不合算；免费最好。</div>
+      <div class="flow">
+        <span class="node">1 收集菜品需求<small>一张纸、一个群，先把想吃的收齐</small></span>
+        <span class="arrow">→</span>
+        <span class="node">2 食堂下班前做好<small>按需求备餐，赶在下班前出锅</small></span>
+        <span class="arrow">→</span>
+        <span class="node">3 领取后带回家<small>老师取走，福利落到餐桌</small></span>
+      </div>
+      <div class="grid two">
+        <div class="card"><span class="label coral">矛盾一</span><p>点菜、算账、结账全压在一人身上。</p></div>
+        <div class="card"><span class="label coral">矛盾二</span><p>买软件或服务费钱费事，不合算。</p></div>
+      </div>
+      <p class="kicker">所以，我们决定用开源技术栈做一个自己部署、先把一条订单链跑通的系统。</p>
+    </div>
+  </section>
+
+  <!-- 03 原始需求 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">原始需求 / 第一版 · 未改写</p>
+      <h2>最初的需求：<br>一段话，<em>六个约束</em></h2>
+      <div class="quote"><span class="tag">原始需求原文</span>我想做一个食堂订餐管理系统，分为 PC 端和手机端，手机端给点餐用户使用，PC 端给点餐用户和餐厅经理使用。主要流程是：每天截止时间前用户点餐 → 餐厅经理截止时间后收到所有订餐需求准备餐品 → 用户扫码领取餐品。餐费支持预缴扣取和月度结算两种方式。用户和餐厅经理的登录账号，预先由管理员在 PC 端后台设置，激活后可登录。<b>技术栈描述：SpringBoot 后端 + Vue 前端 / 推荐给我更好的。</b></div>
+      <div class="grid three">
+        <div class="card"><span class="label">约束 ①</span><p>PC + 手机端双端</p></div>
+        <div class="card"><span class="label">约束 ②</span><p>手机端用户点餐，PC 端用户与经理共用</p></div>
+        <div class="card"><span class="label">约束 ③</span><p>截止前下单 → 截止后备餐 → 扫码取餐</p></div>
+        <div class="card"><span class="label">约束 ④</span><p>预缴扣取 + 月度结算</p></div>
+        <div class="card"><span class="label">约束 ⑤</span><p>管理员预建账号，激活后登录</p></div>
+        <div class="card"><span class="label">约束 ⑥</span><p>Spring Boot + Vue，评估更优方案</p></div>
+      </div>
+      <p class="flow-title">订单状态链（由原文主流程压缩）</p>
+      <div class="flow">
+        <span class="node">下单</span><span class="arrow">→</span>
+        <span class="node">备餐</span><span class="arrow">→</span>
+        <span class="node">待取餐</span><span class="arrow">→</span>
+        <span class="node">已取餐</span><span class="arrow">→</span>
+        <span class="node">账单</span>
+      </div>
+      <p class="kicker">原始需求只有六条约束；部门、菜品库、分页、审计、HTTPS 都是迭代中长出来的。原文称「餐厅经理」，后续统一为「食堂经理」。</p>
+    </div>
+  </section>
+
+  <!-- 04 开工与分工 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">阶段 01–02 / 开工与分工</p>
+      <h2>先锁边界，<em>再让三条线并行</em></h2>
+      <div class="grid two">
+        <div class="card strong">
+          <span class="label blue">P0：缺了就闭环不了</span>
+          <ul>
+            <li>登录与首次激活：先有身份</li>
+            <li>当天菜单与份数：先能备餐</li>
+            <li>截止前下单 / 取消：先有订单</li>
+            <li>核销与月结账单：先能取餐、能对账</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="label coral">明确不做：先承认资源有限</span>
+          <ul>
+            <li>在线支付 / 充值</li>
+            <li>采购与库存</li>
+            <li>多食堂 / 多租户</li>
+            <li>消息通知 / 导出</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid three">
+        <div class="card"><span class="label">产品 / 原型</span><h3>页面 · 状态 · 文案</h3><p>交付：可点击原型 + 验收条目</p></div>
+        <div class="card"><span class="label">架构 / TDD</span><h3>接口 · 状态机 · 错误码</h3><p>交付：架构说明 + TDD 用例</p></div>
+        <div class="card"><span class="label">全栈 / 测试</span><h3>实现 · 单测 · 页面用例</h3><p>交付：可运行版本 + 测试报告</p></div>
+      </div>
+      <p class="kicker">文档不是汇报材料，而是上下游的接口协议；边界先行，交接才算完成。判断标准：缺了它，订单能否走到对账。</p>
+    </div>
+  </section>
+
+  <!-- 05 需求到原型 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">阶段 03 / 需求到原型</p>
+      <h2>验收标准先写死，<em>原型才敢定稿</em></h2>
+      <div class="grid four">
+        <div class="card"><span class="label blue">截止前订餐</span><p>午餐 10:30 / 晚餐 16:00 截止，规则次日生效；截止后按钮禁用，接口拒绝。</p></div>
+        <div class="card"><span class="label blue">截止后备餐</span><p>按天按餐次配置份数，售完即止；份数递减，超卖请求被拒绝。</p></div>
+        <div class="card"><span class="label blue">扫码取餐</span><p>4 位取餐码 + 签名 Token；重复核销提示；扫码与手输返回同一结果。</p></div>
+        <div class="card"><span class="label blue">预缴 / 月结</span><p>余额不足禁止下单；只对已取餐订单出账；账单金额可逐单追溯。</p></div>
+      </div>
+      <p class="flow-title">原型只画三种关键状态</p>
+      <div class="chips">
+        <span class="chip"><b>截止前</b> 可选餐次、加购</span>
+        <span class="chip"><b>已截止</b> 菜品隐藏 / 禁用</span>
+        <span class="chip"><b>已取餐</b> 二维码关闭</span>
+        <span class="chip blue"><b>81 条验收标准</b> 每条都能操作、能判定</span>
+      </div>
+      <p class="kicker">原型不是画得漂亮，而是把「什么算完成」提前暴露。</p>
+    </div>
+  </section>
+
+  <!-- 06 架构与 TDD -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">阶段 04 / 架构与 TDD</p>
+      <h2>状态机和用例先定，<em>代码只是填空</em></h2>
+      <div class="grid two">
+        <div class="card strong">
+          <span class="label blue">先定契约（编码前）</span>
+          <ul>
+            <li><b>权限矩阵</b>：三类角色 × 功能，先定谁能做什么</li>
+            <li><b>订单状态机</b>：合法迁移与拒绝路径，先画出来</li>
+            <li><b>错误码表</b>：失败原因可枚举、可提示、可测试</li>
+            <li><b>验收用例</b>：TDD 条目先于实现存在</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="label">再写实现（契约冻结后）</span>
+          <ul>
+            <li><b>Controller</b>：REST + JWT，仅做参数与权限</li>
+            <li><b>Service</b>：状态机、事务、规则校验</li>
+            <li><b>Repository</b>：JPA / H2，唯一约束兜底</li>
+            <li><b>SSE / Jobs</b>：实时事件与定时任务</li>
+          </ul>
+        </div>
+      </div>
+      <p class="kicker">TDD 不是「先写测试」，而是把「什么算完成」提前到编码之前。契约冻结后再写实现，返工点从「联调」前移到「评审」。</p>
+    </div>
+  </section>
+
+  <!-- 07 实现与迭代 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">阶段 05 / 实现与迭代</p>
+      <h2>先跑通一条订单，<br><em>再让真实反馈决定下一刀</em></h2>
+      <div class="flow">
+        <span class="node">骨架<small>登录 / 菜单 / 权限</small></span><span class="arrow">→</span>
+        <span class="node">一条订单<small>下单 → 核销 → 账单</small></span><span class="arrow">→</span>
+        <span class="node">首轮可用<small>内部试用</small></span><span class="arrow">→</span>
+        <span class="node">反馈修复<small>一轮一个问题</small></span><span class="arrow">→</span>
+        <span class="node">收口上线<small>Compose + HTTPS</small></span>
+      </div>
+      <p class="flow-title">每一轮的固定动作</p>
+      <div class="flow">
+        <span class="node">真实反馈</span><span class="arrow">→</span>
+        <span class="node">复现问题</span><span class="arrow">→</span>
+        <span class="node">定位根因</span><span class="arrow">→</span>
+        <span class="node">最小修复</span><span class="arrow">→</span>
+        <span class="node good">回归验收</span>
+      </div>
+      <div class="chips">
+        <span class="chip">称呼统一 / H5 双模式</span>
+        <span class="chip">扫码识别修复</span>
+        <span class="chip">核销后 SSE 刷新</span>
+        <span class="chip">订单 / 账单分页</span>
+        <span class="chip">框架升级与回归</span>
+      </div>
+      <p class="kicker">不并行铺功能：一轮一个主题，做完立刻补测试与文档，再进入下一轮。先证明一条订单能走通，比先做十个页面更能暴露真实问题。</p>
+    </div>
+  </section>
+
+  <!-- 08 案例 01 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">案例 01 / 规则保存</p>
+      <h2>唯一约束，<em>逼我们修正事务顺序</em></h2>
+      <div class="steps" data-steps>
+        <button class="step active" type="button"><span class="num">01</span><span class="name">发现</span></button>
+        <button class="step" type="button"><span class="num">02</span><span class="name">定位</span></button>
+        <button class="step" type="button"><span class="num">03</span><span class="name">权衡</span></button>
+        <button class="step" type="button"><span class="num">04</span><span class="name">验证</span></button>
+      </div>
+      <p class="step-detail" data-detail
+        data-s0="同一生效日连续保存规则报 500；第一次成功，第二次必现。"
+        data-s1="先 INSERT 新餐次，派生 DELETE 被推迟到提交前，撞 (rule_version_id, meal_key) 唯一键。"
+        data-s2="改约束会放过脏数据；改事务顺序能保一致性。选择先删后插。"
+        data-s3="连续保存幂等；修改餐次只覆盖待生效版本，历史版本不变。">同一生效日连续保存规则报 500；第一次成功，第二次必现。</p>
+      <p class="flow-title">旧时序：插入在前，删除在后</p>
+      <div class="flow">
+        <span class="node">INSERT 新餐次</span><span class="arrow">→</span>
+        <span class="node">DELETE 旧餐次（延迟）</span><span class="arrow">→</span>
+        <span class="node bad">唯一键冲突</span>
+      </div>
+      <p class="flow-title">新时序：先删、刷出、再插</p>
+      <div class="flow">
+        <span class="node">DELETE 待生效餐次</span><span class="arrow">→</span>
+        <span class="node">flush / clear</span><span class="arrow">→</span>
+        <span class="node good">INSERT 新餐次</span>
+      </div>
+      <p class="kicker">关键不是「加个 try-catch」，而是把保存语义改成幂等覆盖：同一生效日重复保存成功，历史版本只读。这是缺陷修复，不是新功能；验收条目直接补在规则保存一致性下。</p>
+    </div>
+  </section>
+
+  <!-- 09 案例 02 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">案例 02 / 扫码核销</p>
+      <h2>浏览器差异，<br><em>逼出统一解码与手输兜底</em></h2>
+      <div class="steps" data-steps>
+        <button class="step active" type="button"><span class="num">01</span><span class="name">发现</span></button>
+        <button class="step" type="button"><span class="num">02</span><span class="name">定位</span></button>
+        <button class="step" type="button"><span class="num">03</span><span class="name">权衡</span></button>
+        <button class="step" type="button"><span class="num">04</span><span class="name">验证</span></button>
+      </div>
+      <p class="step-detail" data-detail
+        data-s0="部分手机扫不出码，但同一张码在另一台机器正常。"
+        data-s1="原生 BarcodeDetector 在不同浏览器支持不一致，降级路径也分叉。"
+        data-s2="继续做多套兼容 vs 统一 jsQR；选统一，并用 900px / 200ms 控制性能。"
+        data-s3="解码与解析用例通过；真机识别率仍需目标机型验收（待确认）。">部分手机扫不出码，但同一张码在另一台机器正常。</p>
+      <div class="flow">
+        <span class="node">取帧</span><span class="arrow">→</span>
+        <span class="node">缩至 900px</span><span class="arrow">→</span>
+        <span class="node">200ms 解码</span><span class="arrow">→</span>
+        <span class="node">解析 Token / 码</span><span class="arrow">→</span>
+        <span class="node good">核销</span>
+      </div>
+      <div class="chips">
+        <span class="chip mint">扫不到？保留手输 4 位码，核销不阻断</span>
+        <span class="chip">统一实现，比维护多套浏览器分支更可控</span>
+      </div>
+      <p class="kicker">自动化覆盖解码与解析；真机识别效果未验证，不写成已解决。</p>
+    </div>
+  </section>
+
+  <!-- 10 案例 03 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">案例 03 / 核销实时刷新</p>
+      <h2>不能整页刷新，<br><em>就把推送做成可降级通道</em></h2>
+      <div class="steps" data-steps>
+        <button class="step active" type="button"><span class="num">01</span><span class="name">发现</span></button>
+        <button class="step" type="button"><span class="num">02</span><span class="name">定位</span></button>
+        <button class="step" type="button"><span class="num">03</span><span class="name">权衡</span></button>
+        <button class="step" type="button"><span class="num">04</span><span class="name">验证</span></button>
+      </div>
+      <p class="step-detail" data-detail
+        data-s0="经理核销后，用户页面仍显示待取餐，需要手动刷新。"
+        data-s1="短轮询有延迟；整页刷新会打断正在展示的取餐二维码。"
+        data-s2="整页刷新 / 短轮询 / SSE：选 SSE 即时推送，轮询只做兜底。"
+        data-s3="两端就地更新、二维码自动关闭；断线重连与轮询可回退。">经理核销后，用户页面仍显示待取餐，需要手动刷新。</p>
+      <div class="flow">
+        <span class="node">核销 CAS 成功</span><span class="arrow">→</span>
+        <span class="node">事务提交后发布</span><span class="arrow">→</span>
+        <span class="node">按用户推送 SSE</span><span class="arrow">→</span>
+        <span class="node good">H5 / PC 就地更新</span>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>断线</b> 1s → 30s 退避</span>
+        <span class="chip"><b>不可用</b> 10 秒轮询</span>
+        <span class="chip"><b>回前台</b> 立即刷新</span>
+      </div>
+      <p class="kicker">边界：单实例内存注册表，重启会断连但自动重连；多实例广播未实现。</p>
+    </div>
+  </section>
+
+  <!-- 11 质量与部署 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">阶段 06 / 质量与部署</p>
+      <h2>测试跟着迭代长，<br><em>部署最后收成一条命令</em></h2>
+      <div class="bars" data-bars>
+        <div class="bar"><span class="value">299</span><div class="track" data-h="46"></div><span class="name">起步</span></div>
+        <div class="bar"><span class="value">338</span><div class="track" data-h="60"></div><span class="name">双模式</span></div>
+        <div class="bar"><span class="value">346</span><div class="track" data-h="64"></div><span class="name">规则修复</span></div>
+        <div class="bar"><span class="value">415</span><div class="track" data-h="88"></div><span class="name">最新</span></div>
+      </div>
+      <p class="lede" style="margin-top:14px">415 = 后端 247 + 前端 168，最近一次全量执行。每轮迭代补对应层的用例：接口、状态机、页面、双模式、扫码与 SSE。</p>
+      <p class="flow-title">部署收口：一条 Compose</p>
+      <div class="flow">
+        <span class="node">Node 22<small>前端构建</small></span><span class="arrow">→</span>
+        <span class="node">JRE 17<small>非 root 运行</small></span><span class="arrow">→</span>
+        <span class="node">Compose<small>一条命令起服务</small></span><span class="arrow">→</span>
+        <span class="node">Nginx 443<small>TLS 1.2 / 1.3</small></span><span class="arrow">→</span>
+        <span class="node">数据卷<small>H2 持久化</small></span>
+      </div>
+      <p class="kicker">密钥环境变量注入，缺失即启动失败；SSE 单独关闭代理缓冲。测试是迭代的刹车，部署是交付的收口。</p>
+    </div>
+  </section>
+
+  <!-- 12 协作复盘 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">阶段 07 / 协作复盘</p>
+      <h2>有效的不是工具，<br><em>而是每轮都回到验收</em></h2>
+      <div class="grid three">
+        <div class="card strong">
+          <span class="label mint">有效的做法</span>
+          <ul>
+            <li>原型先行，先评审再开发</li>
+            <li>契约与错误码先冻结</li>
+            <li>每轮补测试并回填文档</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="label coral">走过的弯路</span>
+          <ul>
+            <li>早期并行铺功能，链路反而不通</li>
+            <li>PC 与 H5 交互不同步，反复补</li>
+            <li>测试日志口径滞后，数字对不上</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="label blue">如果重做</span>
+          <ul>
+            <li>先跑通一条端到端，再铺功能</li>
+            <li>双端共用一份交互清单</li>
+            <li>测试报告随流水线自动生成</li>
+          </ul>
+        </div>
+      </div>
+      <p class="kicker">如果只保留一条经验：先锁验收，再排功能；先跑闭环，再谈扩展。</p>
+    </div>
+  </section>
+
+  <!-- 13 项目速览 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">Q&A 备用 A / 项目速览</p>
+      <h2>一页看懂<em>它是什么</em></h2>
+      <p class="lede"><strong>定位</strong>：单食堂内部订餐系统，PC 管理 + 移动点餐，覆盖预订、锁单、取餐、结算。</p>
+      <div class="grid three">
+        <div class="card"><span class="label">点餐用户</span><p>下单 / 取餐 / 账单</p></div>
+        <div class="card"><span class="label">食堂经理</span><p>菜单 / 核销 / 收款</p></div>
+        <div class="card"><span class="label">管理员</span><p>账号 / 规则 / 兜底</p></div>
+      </div>
+      <div class="chips">
+        <span class="chip">Spring Boot 4.2.1</span><span class="chip">Java 17</span>
+        <span class="chip">Vue 3.5</span><span class="chip">Vite 8</span>
+        <span class="chip">H2</span><span class="chip">SSE</span>
+        <span class="chip">Docker</span><span class="chip">Nginx</span><span class="chip">Node 22</span>
+      </div>
+      <p class="flow-title">创作主线</p>
+      <div class="flow">
+        <span class="node">一句需求</span><span class="arrow">›</span>
+        <span class="node">边界</span><span class="arrow">›</span>
+        <span class="node">原型</span><span class="arrow">›</span>
+        <span class="node">契约</span><span class="arrow">›</span>
+        <span class="node">闭环</span><span class="arrow">›</span>
+        <span class="node good">部署</span>
+      </div>
+      <p class="kicker">当前口径：测试 415（后端 247 + 前端 168），验收 81 条；需求说明书 v2.4；master bb8dfdb（2026-12-21）；单实例部署，H2 文件库 + 数据卷。功能细节不展开，详见需求说明书与可点击原型。</p>
+    </div>
+  </section>
+
+  <!-- 14 限制与下一步 -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">Q&A 备用 B / 限制与下一步</p>
+      <h2>不把待办<em>说成已交付</em></h2>
+      <div class="grid four">
+        <div class="card"><span class="label coral">SSE 仅单实例</span><p>重启断连、多副本不广播。自动重连；多实例需外部广播。</p></div>
+        <div class="card"><span class="label coral">H2 单机文件库</span><p>不支持水平扩展。单实例 + 数据卷；可替换 MySQL / PG。</p></div>
+        <div class="card"><span class="label coral">真机扫码未验证</span><p>机型与浏览器差异。jsQR + 10 秒提示 + 手输兜底。</p></div>
+        <div class="card"><span class="label coral">E2E 未自动化</span><p>跨端链路靠手工。补登录 → 下单 → 核销 → 账单链路。</p></div>
+      </div>
+      <p class="flow-title">下一步优先级</p>
+      <div class="chips">
+        <span class="chip coral"><b>P0</b> 服务端账单分页</span>
+        <span class="chip coral"><b>P0</b> 真机扫码验收</span>
+        <span class="chip"><b>P1</b> 多实例 SSE 广播</span>
+        <span class="chip"><b>P1</b> E2E 自动化</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 Q&A -->
+  <section class="slide center">
+    <div class="slide-inner">
+      <p class="eyebrow">Q &amp; A</p>
+      <h1>欢迎<em>提问</em></h1>
+      <p class="lede">需求取舍 · 架构与选型 · 测试 · 部署与踩坑</p>
+      <div class="chips">
+        <span class="chip">先锁验收，再排功能</span>
+        <span class="chip">先跑闭环，再谈扩展</span>
+      </div>
+      <p class="kicker">按 ← 回到上一页，或点击 dock 上的「回到封面」重新播放。</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="bottom-ui">
+  <p class="help"><kbd>←</kbd> <kbd>→</kbd> 翻页 · <kbd>空格</kbd> 下一页<br>也可以点击屏幕左右两侧，或用滚轮</p>
+  <nav class="dock" aria-label="幻灯片导航">
+    <button type="button" id="prev" aria-label="上一页">←</button>
+    <span class="counter" id="counter">01 / 15</span>
+    <button type="button" id="next" aria-label="下一页">→</button>
+    <button type="button" id="restart">回到封面</button>
+  </nav>
+  <span class="counter-note">Internal Sharing · 含 AI 生成</span>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var index = 0;
+  var progress = document.getElementById('progress');
+  var counter = document.getElementById('counter');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var wheelLock = false;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function animateBars(slide) {
+    var bars = slide.querySelectorAll('[data-bars] .track');
+    Array.prototype.forEach.call(bars, function (track) {
+      track.style.height = '0';
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          track.style.height = track.dataset.h + '%';
+        });
+      });
+    });
+  }
+
+  function go(i) {
+    if (i < 0 || i >= total || i === index) return;
+    slides[index].classList.remove('active');
+    index = i;
+    slides[index].classList.add('active');
+    slides[index].querySelector('.slide-inner').scrollTop = 0;
+    progress.style.width = ((index + 1) / total * 100) + '%';
+    counter.textContent = pad(index + 1) + ' / ' + total;
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === total - 1;
+    animateBars(slides[index]);
+  }
+
+  prevBtn.addEventListener('click', function () { go(index - 1); });
+  nextBtn.addEventListener('click', function () { go(index + 1); });
+  document.getElementById('restart').addEventListener('click', function () { go(0); });
+
+  var zones = document.querySelectorAll('#nav-zones div');
+  zones[0].addEventListener('click', function () { go(index - 1); });
+  zones[1].addEventListener('click', function () { go(index + 1); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(index + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(index - 1); }
+    else if (e.key === 'Home') { go(0); }
+    else if (e.key === 'End') { go(total - 1); }
+  });
+
+  document.addEventListener('wheel', function (e) {
+    if (wheelLock || Math.abs(e.deltaY) < 24) return;
+    var inner = slides[index].querySelector('.slide-inner');
+    if (inner.scrollHeight > inner.clientHeight) {
+      var atTop = inner.scrollTop <= 0;
+      var atBottom = inner.scrollTop + inner.clientHeight >= inner.scrollHeight - 2;
+      if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return;
+    }
+    wheelLock = true;
+    go(index + (e.deltaY > 0 ? 1 : -1));
+    setTimeout(function () { wheelLock = false; }, 700);
+  }, { passive: true });
+
+  var touchX = 0;
+  document.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 60) go(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // 「发现 / 定位 / 权衡 / 验证」步骤切换
+  Array.prototype.forEach.call(document.querySelectorAll('[data-steps]'), function (group) {
+    var detail = group.parentElement.querySelector('[data-detail]');
+    Array.prototype.forEach.call(group.children, function (btn, i) {
+      btn.addEventListener('click', function () {
+        Array.prototype.forEach.call(group.children, function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        detail.textContent = detail.dataset['s' + i];
+      });
+    });
+  });
+
+  slides[0].classList.add('active');
+  prevBtn.disabled = true;
+  counter.textContent = '01 / ' + total;
+  progress.style.width = (100 / total) + '%';
+})();
+</script>
+</body>
+</html>

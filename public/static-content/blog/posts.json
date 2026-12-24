@@ -157,5 +157,21 @@
       "url": "https://liangji-tool.traesite.cn/tool/dice/"
     },
     "file": "cant-find-your-dice.md"
+  },
+  {
+    "slug": "canteen-ordering-system-retro",
+    "title": "食堂订餐系统：从一句需求到一套可部署的系统",
+    "summary": "把一次内部分享做成可交互网页：边界、原型、契约、订单闭环、三次踩坑与部署收口，15 页逐页翻看。",
+    "date": "2026-12-24",
+    "tags": [
+      "创作分享",
+      "项目复盘",
+      "AI"
+    ],
+    "cta": {
+      "label": "打开互动复盘",
+      "url": "/interactive/canteen-ordering-story.html"
+    },
+    "file": "canteen-ordering-system-retro.md"
   }
 ]
