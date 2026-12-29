@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1320" width="720" height="1320" role="img" aria-labelledby="timeline-title timeline-desc">
+  <title id="timeline-title">人类「省事」简史：从纸笔时代到共产主义时代的时间轴</title>
+  <desc id="timeline-desc">一条纵向时间轴，依次展示纸笔时代、电脑时代、手机时代、对话智能时代、智能 Agent 时代、自主智能时代和共产主义时代，每个阶段配有一句幽默说明。</desc>
+
+  <defs>
+    <linearGradient id="rail" gradientUnits="userSpaceOnUse" x1="116" y1="289" x2="116" y2="1177">
+      <stop offset="0" stop-color="#8a6a24"/>
+      <stop offset="0.17" stop-color="#3f6ea3"/>
+      <stop offset="0.34" stop-color="#6b5aa6"/>
+      <stop offset="0.5" stop-color="#0f5f4e"/>
+      <stop offset="0.67" stop-color="#c05621"/>
+      <stop offset="0.84" stop-color="#9c2f5c"/>
+      <stop offset="1" stop-color="#b9382c"/>
+    </linearGradient>
+    <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="720" height="1320" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="1318" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="642" cy="92" r="44" fill="#e7f0eb"/>
+  <circle cx="676" cy="132" r="15" fill="#f6e2d6"/>
+
+  <!-- 标题区 -->
+  <text x="56" y="70" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">时代变迁示意图 · TIMELINE</text>
+  <text x="56" y="122" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="42" font-weight="700" fill="#1b2a24">人类「省事」简史</text>
+  <text x="56" y="160" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" fill="#6e665a">从纸笔时代到共产主义时代，七个阶段，一条越来越不用自己动手的路</text>
+
+  <!-- 时间轴主线 -->
+  <line x1="116" y1="289" x2="116" y2="1177" stroke="url(#rail)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- 01 纸笔时代 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <line x1="140" y1="289" x2="160" y2="289" stroke="#8a6a24" stroke-width="2" opacity="0.45"/>
+    <rect x="160" y="228" width="520" height="122" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <rect x="160" y="238" width="6" height="102" rx="3" fill="#8a6a24"/>
+    <text x="188" y="267" font-size="25" font-weight="700" fill="#1b2a24">纸笔时代</text>
+    <text x="660" y="265" font-size="14" text-anchor="end" fill="#8b8375">约公元前 3000 年 — 1970 年代</text>
+    <text x="188" y="301" font-size="17" fill="#4a453c">「备份」的意思是再抄一遍，写错一个字，</text>
+    <text x="188" y="327" font-size="17" fill="#4a453c">没有 Ctrl+Z，只有一团墨。</text>
+  </g>
+  <circle cx="116" cy="289" r="24" fill="#8a6a24" stroke="#f7f5f0" stroke-width="4"/>
+  <text x="116" y="295" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">01</text>
+
+  <!-- 02 电脑时代 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <line x1="140" y1="437" x2="160" y2="437" stroke="#3f6ea3" stroke-width="2" opacity="0.45"/>
+    <rect x="160" y="376" width="520" height="122" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <rect x="160" y="386" width="6" height="102" rx="3" fill="#3f6ea3"/>
+    <text x="188" y="415" font-size="25" font-weight="700" fill="#1b2a24">电脑时代</text>
+    <text x="660" y="413" font-size="14" text-anchor="end" fill="#8b8375">1980 年代 — 2007</text>
+    <text x="188" y="449" font-size="17" fill="#4a453c">终于可以删了重写，但从此患上「未保存」恐惧症，</text>
+    <text x="188" y="475" font-size="17" fill="#4a453c">Ctrl+S 成为全世界打工人的肌肉记忆。</text>
+  </g>
+  <circle cx="116" cy="437" r="24" fill="#3f6ea3" stroke="#f7f5f0" stroke-width="4"/>
+  <text x="116" y="443" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">02</text>
+
+  <!-- 03 手机时代 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <line x1="140" y1="585" x2="160" y2="585" stroke="#6b5aa6" stroke-width="2" opacity="0.45"/>
+    <rect x="160" y="524" width="520" height="122" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <rect x="160" y="534" width="6" height="102" rx="3" fill="#6b5aa6"/>
+    <text x="188" y="563" font-size="25" font-weight="700" fill="#1b2a24">手机时代</text>
+    <text x="660" y="561" font-size="14" text-anchor="end" fill="#8b8375">2007 — 2022</text>
+    <text x="188" y="597" font-size="17" fill="#4a453c">电脑住进了口袋，人却低下了头；</text>
+    <text x="188" y="623" font-size="17" fill="#4a453c">电量低于 20% 比 deadline 更让人焦虑。</text>
+  </g>
+  <circle cx="116" cy="585" r="24" fill="#6b5aa6" stroke="#f7f5f0" stroke-width="4"/>
+  <text x="116" y="591" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">03</text>
+
+  <!-- 04 对话智能时代 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <line x1="140" y1="733" x2="160" y2="733" stroke="#0f5f4e" stroke-width="2" opacity="0.45"/>
+    <rect x="160" y="672" width="520" height="122" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <rect x="160" y="682" width="6" height="102" rx="3" fill="#0f5f4e"/>
+    <text x="188" y="711" font-size="25" font-weight="700" fill="#1b2a24">对话智能时代</text>
+    <text x="660" y="709" font-size="14" text-anchor="end" fill="#8b8375">2022 — 2024</text>
+    <text x="188" y="745" font-size="17" fill="#4a453c">不用再学软件，改学怎么跟 AI 说话；</text>
+    <text x="188" y="771" font-size="17" fill="#4a453c">最大的风险是它一本正经地胡说八道。</text>
+  </g>
+  <circle cx="116" cy="733" r="24" fill="#0f5f4e" stroke="#f7f5f0" stroke-width="4"/>
+  <text x="116" y="739" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">04</text>
+
+  <!-- 05 智能 Agent 时代 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <line x1="140" y1="881" x2="160" y2="881" stroke="#c05621" stroke-width="2" opacity="0.45"/>
+    <rect x="160" y="820" width="520" height="122" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <rect x="160" y="830" width="6" height="102" rx="3" fill="#c05621"/>
+    <text x="188" y="859" font-size="25" font-weight="700" fill="#1b2a24">智能 Agent 时代</text>
+    <text x="660" y="857" font-size="14" text-anchor="end" fill="#8b8375">2024 — 2026</text>
+    <text x="188" y="893" font-size="17" fill="#4a453c">AI 开始接活：查资料、写代码、跑流程。</text>
+    <text x="188" y="919" font-size="17" fill="#4a453c">人类升级成甲方，主要工作是验收和返工。</text>
+  </g>
+  <circle cx="116" cy="881" r="24" fill="#c05621" stroke="#f7f5f0" stroke-width="4"/>
+  <text x="116" y="887" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">05</text>
+
+  <!-- 06 自主智能时代 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <line x1="140" y1="1029" x2="160" y2="1029" stroke="#9c2f5c" stroke-width="2" opacity="0.45"/>
+    <rect x="160" y="968" width="520" height="122" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <rect x="160" y="978" width="6" height="102" rx="3" fill="#9c2f5c"/>
+    <text x="188" y="1007" font-size="25" font-weight="700" fill="#1b2a24">自主智能时代</text>
+    <text x="660" y="1005" font-size="14" text-anchor="end" fill="#8b8375">2026 — 未来</text>
+    <text x="188" y="1041" font-size="17" fill="#4a453c">智能体自己组队、规划、迭代、互相审查。</text>
+    <text x="188" y="1067" font-size="17" fill="#4a453c">人类只做两件事：定目标，以及别把目标定歪。</text>
+  </g>
+  <circle cx="116" cy="1029" r="24" fill="#9c2f5c" stroke="#f7f5f0" stroke-width="4"/>
+  <text x="116" y="1035" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">06</text>
+
+  <!-- 07 共产主义时代 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <line x1="140" y1="1177" x2="160" y2="1177" stroke="#b9382c" stroke-width="2" opacity="0.45"/>
+    <rect x="160" y="1116" width="520" height="122" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <rect x="160" y="1126" width="6" height="102" rx="3" fill="#b9382c"/>
+    <text x="188" y="1155" font-size="25" font-weight="700" fill="#1b2a24">共产主义时代</text>
+    <text x="660" y="1153" font-size="14" text-anchor="end" fill="#8b8375">生产力极大丰富之后</text>
+    <text x="188" y="1189" font-size="17" fill="#4a453c">物质按需分配，劳动成为第一需要。</text>
+    <text x="188" y="1215" font-size="17" fill="#4a453c">唯一的烦恼：今天到底谁来定义「需要」？</text>
+  </g>
+  <circle cx="116" cy="1177" r="24" fill="#b9382c" stroke="#f7f5f0" stroke-width="4"/>
+  <text x="116" y="1183" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">07</text>
+
+  <!-- 页脚 -->
+  <line x1="56" y1="1268" x2="664" y2="1268" stroke="#e6dfd0" stroke-width="1.5"/>
+  <text x="360" y="1300" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" text-anchor="middle" fill="#6e665a">把重复交给工具，把判断留给自己。</text>
+</svg>
