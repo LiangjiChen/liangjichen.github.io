@@ -186,5 +186,18 @@
       "科技"
     ],
     "file": "from-paper-to-communism.md"
+  },
+  {
+    "slug": "code-less-programmer",
+    "title": "代码可以不写，锅不能不背：AI 时代程序员的价值",
+    "subtitle": "从码农到 AI 包工头，再到首席背锅官",
+    "summary": "AI 时代，程序员从手写代码变成调度 AI：AI 不背锅，锅只能人来背。于是核心价值变成了决策与负责；等哪天 AI 学会 RSI，决策越来越少，程序员还能靠什么吃饭？一点不太严肃的思考。",
+    "date": "2027-01-01",
+    "tags": [
+      "AI",
+      "程序员",
+      "思考"
+    ],
+    "file": "code-less-programmer.md"
   }
 ]
