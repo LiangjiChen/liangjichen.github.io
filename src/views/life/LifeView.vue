@@ -16,16 +16,30 @@ function seriesOf(section) {
     .filter((group) => group.books.length)
 }
 
-function standaloneItems(section) {
+function gridEntries(section) {
   const grouped = new Set()
-  seriesOf(section).forEach((group) => {
+  const seriesEntries = seriesOf(section).map((group) => {
     group.books.forEach((book) => grouped.add(book.slug))
+    return {
+      key: `series-${group.id}`,
+      title: group.title,
+      meta: group.meta,
+      description: group.description,
+      tags: group.tags,
+      to: `/life/${section.id}/${group.books[0].slug}`
+    }
   })
-  return section.items.filter((item) => !grouped.has(item.slug))
-}
-
-function hasContent(section) {
-  return section.items.length > 0 || seriesOf(section).length > 0
+  const itemEntries = section.items
+    .filter((item) => !grouped.has(item.slug))
+    .map((item) => ({
+      key: item.slug,
+      title: item.title,
+      meta: item.meta,
+      description: item.description,
+      tags: item.tags,
+      to: `/life/${section.id}/${item.slug}`
+    }))
+  return [...seriesEntries, ...itemEntries]
 }
 
 onMounted(async () => {
@@ -55,60 +69,27 @@ onMounted(async () => {
           <span class="section-note">{{ section.note }}</span>
         </div>
 
-        <div v-if="seriesOf(section).length" class="series-list">
-          <article v-for="group in seriesOf(section)" :key="group.id" class="series-block">
-            <header class="series-head">
-              <div>
-                <p class="series-kicker">{{ group.kicker || section.kicker }} · 系列</p>
-                <h3 class="series-title">{{ group.title }}</h3>
-                <p v-if="group.description" class="series-desc">{{ group.description }}</p>
-              </div>
-              <span class="series-count">共 {{ group.books.length }} 本</span>
-            </header>
-
-            <div class="tool-grid series-books">
-              <RouterLink
-                v-for="book in group.books"
-                :key="book.slug"
-                class="tool-card"
-                :to="`/life/${section.id}/${book.slug}`"
-              >
-                <div class="tool-topline">
-                  <span class="tool-category">{{ section.kicker }}</span>
-                  <span v-if="book.meta" class="life-meta">{{ book.meta }}</span>
-                  <span v-else class="tool-arrow" aria-hidden="true">→</span>
-                </div>
-                <h4 class="tool-name">{{ book.title }}</h4>
-                <p v-if="book.description" class="tool-desc">{{ book.description }}</p>
-                <div v-if="book.tags && book.tags.length" class="tool-tags">
-                  <span v-for="tag in book.tags" :key="tag" class="tool-tag">{{ tag }}</span>
-                </div>
-              </RouterLink>
-            </div>
-          </article>
-        </div>
-
-        <div v-if="standaloneItems(section).length" class="tool-grid">
+        <div v-if="gridEntries(section).length" class="tool-grid">
           <RouterLink
-            v-for="item in standaloneItems(section)"
-            :key="item.slug"
+            v-for="entry in gridEntries(section)"
+            :key="entry.key"
             class="tool-card"
-            :to="`/life/${section.id}/${item.slug}`"
+            :to="entry.to"
           >
             <div class="tool-topline">
               <span class="tool-category">{{ section.kicker }}</span>
-              <span v-if="item.meta" class="life-meta">{{ item.meta }}</span>
+              <span v-if="entry.meta" class="life-meta">{{ entry.meta }}</span>
               <span v-else class="tool-arrow" aria-hidden="true">→</span>
             </div>
-            <h3 class="tool-name">{{ item.title }}</h3>
-            <p v-if="item.description" class="tool-desc">{{ item.description }}</p>
-            <div v-if="item.tags && item.tags.length" class="tool-tags">
-              <span v-for="tag in item.tags" :key="tag" class="tool-tag">{{ tag }}</span>
+            <h3 class="tool-name">{{ entry.title }}</h3>
+            <p v-if="entry.description" class="tool-desc">{{ entry.description }}</p>
+            <div v-if="entry.tags && entry.tags.length" class="tool-tags">
+              <span v-for="tag in entry.tags" :key="tag" class="tool-tag">{{ tag }}</span>
             </div>
           </RouterLink>
         </div>
 
-        <p v-if="!hasContent(section)" class="state">{{ section.emptyText }}</p>
+        <p v-else class="state">{{ section.emptyText }}</p>
       </section>
     </template>
   </div>
