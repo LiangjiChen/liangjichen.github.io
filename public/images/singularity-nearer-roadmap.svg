@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1000" width="720" height="1000" role="img" aria-labelledby="nearer-title nearer-desc">
+  <title id="nearer-title">《奇点更近》2024 至 2045 年时间线示意图</title>
+  <desc id="nearer-desc">纵向时间轴依次展示：2024 年《奇点更近》出版、2020 年代 AI 成为基础设施、2029 年通用人工智能到来、2030 年代大脑接入云端与长寿逃逸速度、2045 年奇点。</desc>
+
+  <defs>
+    <linearGradient id="nearer-rail" gradientUnits="userSpaceOnUse" x1="108" y1="258" x2="108" y2="810">
+      <stop offset="0" stop-color="#8a6a24"/>
+      <stop offset="0.25" stop-color="#3f6ea3"/>
+      <stop offset="0.5" stop-color="#0f5f4e"/>
+      <stop offset="0.75" stop-color="#c05621"/>
+      <stop offset="1" stop-color="#9c2f5c"/>
+    </linearGradient>
+    <filter id="nearer-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="720" height="1000" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="998" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="124" r="14" fill="#f6e2d6"/>
+
+  <!-- 标题 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="66" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《奇点更近》· 更新版路线图 THE SINGULARITY IS NEARER</text>
+    <text x="56" y="112" font-size="38" font-weight="700" fill="#1b2a24">奇点更近：2024 → 2045</text>
+    <text x="56" y="148" font-size="17" fill="#6e665a">同一条时间线，十九年后的复核：2029 与 2045 没有改</text>
+  </g>
+
+  <!-- 时间轴主线 -->
+  <line x1="108" y1="258" x2="108" y2="810" stroke="url(#nearer-rail)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- 01 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <line x1="130" y1="258" x2="148" y2="258" stroke="#8a6a24" stroke-width="2" opacity="0.45"/>
+    <rect x="148" y="200" width="516" height="116" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#nearer-shadow)"/>
+    <rect x="148" y="210" width="5" height="96" rx="2.5" fill="#8a6a24"/>
+    <text x="636" y="240" font-size="14" text-anchor="end" fill="#8b8375">2024</text>
+    <text x="174" y="244" font-size="23" font-weight="700" fill="#1b2a24">《奇点更近》出版</text>
+    <text x="174" y="278" font-size="16" fill="#4a453c">大模型已经证明：语言、知识与推理，</text>
+    <text x="174" y="302" font-size="16" fill="#4a453c">都可以变成可扩展的计算。</text>
+  </g>
+  <circle cx="108" cy="258" r="22" fill="#8a6a24" stroke="#f7f5f0" stroke-width="4"/>
+  <text x="108" y="264" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">01</text>
+
+  <!-- 02 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <line x1="130" y1="396" x2="148" y2="396" stroke="#3f6ea3" stroke-width="2" opacity="0.45"/>
+    <rect x="148" y="338" width="516" height="116" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#nearer-shadow)"/>
+    <rect x="148" y="348" width="5" height="96" rx="2.5" fill="#3f6ea3"/>
+    <text x="636" y="378" font-size="14" text-anchor="end" fill="#8b8375">2020 年代</text>
+    <text x="174" y="382" font-size="23" font-weight="700" fill="#1b2a24">AI 成为基础设施</text>
+    <text x="174" y="416" font-size="16" fill="#4a453c">AI 助手与智能体进入日常工作流，</text>
+    <text x="174" y="440" font-size="16" fill="#4a453c">一个人开始指挥一支「数字团队」。</text>
+  </g>
+  <circle cx="108" cy="396" r="22" fill="#3f6ea3" stroke="#f7f5f0" stroke-width="4"/>
+  <text x="108" y="402" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">02</text>
+
+  <!-- 03 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <line x1="130" y1="534" x2="148" y2="534" stroke="#0f5f4e" stroke-width="2" opacity="0.45"/>
+    <rect x="148" y="476" width="516" height="116" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#nearer-shadow)"/>
+    <rect x="148" y="486" width="5" height="96" rx="2.5" fill="#0f5f4e"/>
+    <text x="636" y="516" font-size="14" text-anchor="end" fill="#8b8375">2029</text>
+    <text x="174" y="520" font-size="23" font-weight="700" fill="#1b2a24">通用人工智能（AGI）</text>
+    <text x="174" y="554" font-size="16" fill="#4a453c">通过图灵测试，在众多领域达到人类专家水平，</text>
+    <text x="174" y="578" font-size="16" fill="#4a453c">并能跨领域迁移知识、自主解决新问题。</text>
+  </g>
+  <circle cx="108" cy="534" r="22" fill="#0f5f4e" stroke="#f7f5f0" stroke-width="4"/>
+  <text x="108" y="540" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">03</text>
+
+  <!-- 04 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <line x1="130" y1="672" x2="148" y2="672" stroke="#c05621" stroke-width="2" opacity="0.45"/>
+    <rect x="148" y="614" width="516" height="116" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#nearer-shadow)"/>
+    <rect x="148" y="624" width="5" height="96" rx="2.5" fill="#c05621"/>
+    <text x="636" y="654" font-size="14" text-anchor="end" fill="#8b8375">2030 年代</text>
+    <text x="174" y="658" font-size="23" font-weight="700" fill="#1b2a24">大脑连上云端</text>
+    <text x="174" y="692" font-size="16" fill="#4a453c">纳米机器人经毛细血管进入大脑，扩展新皮层；</text>
+    <text x="174" y="716" font-size="16" fill="#4a453c">「长寿逃逸速度」有望到来：每年延长超过一年。</text>
+  </g>
+  <circle cx="108" cy="672" r="22" fill="#c05621" stroke="#f7f5f0" stroke-width="4"/>
+  <text x="108" y="678" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">04</text>
+
+  <!-- 05 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <line x1="130" y1="810" x2="148" y2="810" stroke="#9c2f5c" stroke-width="2" opacity="0.45"/>
+    <rect x="148" y="752" width="516" height="116" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#nearer-shadow)"/>
+    <rect x="148" y="762" width="5" height="96" rx="2.5" fill="#9c2f5c"/>
+    <text x="636" y="792" font-size="14" text-anchor="end" fill="#8b8375">2045</text>
+    <text x="174" y="796" font-size="23" font-weight="700" fill="#1b2a24">奇点</text>
+    <text x="174" y="830" font-size="16" fill="#4a453c">人机融合，非生物智能成为心智的主体，</text>
+    <text x="174" y="854" font-size="16" fill="#4a453c">人类智能整体扩展数百万倍。</text>
+  </g>
+  <circle cx="108" cy="810" r="22" fill="#9c2f5c" stroke="#f7f5f0" stroke-width="4"/>
+  <text x="108" y="816" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">05</text>
+
+  <!-- 页脚 -->
+  <line x1="56" y1="902" x2="664" y2="902" stroke="#e6dfd0" stroke-width="1.5"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="360" y="934" font-size="15" text-anchor="middle" fill="#6e665a">更新之处：大模型让「语言即智能入口」提前实现；</text>
+    <text x="360" y="962" font-size="15" text-anchor="middle" fill="#6e665a">但能源、监管与风险，仍是时间表上最大的变量。</text>
+  </g>
+</svg>

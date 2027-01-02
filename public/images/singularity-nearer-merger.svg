@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720" role="img" aria-labelledby="merger-title merger-desc">
+  <title id="merger-title">《奇点更近》人机融合示意图</title>
+  <desc id="merger-desc">左侧是生物大脑的新皮层神经网络，右侧是云端 AI 的模型与算力，中间通过纳米机器人双向连接；下方三个卡片分别说明现在用 AI、2030 年代接入云端与 2045 年人机融合三个阶段。</desc>
+
+  <defs>
+    <marker id="merger-arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c05621"/>
+    </marker>
+    <marker id="merger-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f5f4e"/>
+    </marker>
+    <filter id="merger-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="720" height="720" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="718" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="642" cy="84" r="42" fill="#e7f0eb"/>
+  <circle cx="676" cy="124" r="14" fill="#f6e2d6"/>
+
+  <!-- 标题 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="66" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《奇点更近》· 核心图景 MERGING WITH AI</text>
+    <text x="56" y="112" font-size="36" font-weight="700" fill="#1b2a24">从「用 AI」到「与 AI 融合」</text>
+    <text x="56" y="148" font-size="17" fill="#6e665a">大脑与云端之间的带宽，决定了智能增长的速度</text>
+  </g>
+
+  <!-- 生物大脑卡片 -->
+  <rect x="56" y="180" width="272" height="208" rx="16" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#merger-shadow)"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="76" y="214" font-size="19" font-weight="700" fill="#1b2a24">生物大脑</text>
+    <text x="76" y="236" font-size="13" fill="#8b8375">新皮层 · 神经元网络</text>
+  </g>
+  <circle cx="198" cy="318" r="60" fill="#e7f0eb" opacity="0.75"/>
+  <g stroke="#0f5f4e" stroke-opacity="0.38" stroke-width="2">
+    <line x1="106" y1="330" x2="146" y2="284"/>
+    <line x1="106" y1="330" x2="190" y2="312"/>
+    <line x1="146" y1="284" x2="190" y2="312"/>
+    <line x1="146" y1="284" x2="232" y2="272"/>
+    <line x1="190" y1="312" x2="232" y2="272"/>
+    <line x1="190" y1="312" x2="272" y2="304"/>
+    <line x1="232" y1="272" x2="272" y2="304"/>
+    <line x1="190" y1="312" x2="208" y2="352"/>
+    <line x1="190" y1="312" x2="292" y2="346"/>
+    <line x1="272" y1="304" x2="292" y2="346"/>
+    <line x1="208" y1="352" x2="292" y2="346"/>
+    <line x1="106" y1="330" x2="208" y2="352"/>
+  </g>
+  <circle cx="106" cy="330" r="11" fill="#0f5f4e"/>
+  <circle cx="146" cy="284" r="9" fill="#3f8a76"/>
+  <circle cx="190" cy="312" r="13" fill="#0f5f4e"/>
+  <circle cx="232" cy="272" r="9" fill="#3f8a76"/>
+  <circle cx="272" cy="304" r="12" fill="#0f5f4e"/>
+  <circle cx="208" cy="352" r="10" fill="#3f8a76"/>
+  <circle cx="292" cy="346" r="9" fill="#0f5f4e"/>
+
+  <!-- 云端 AI 卡片 -->
+  <rect x="392" y="180" width="272" height="208" rx="16" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#merger-shadow)"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="412" y="214" font-size="19" font-weight="700" fill="#1b2a24">云端 AI</text>
+    <text x="412" y="236" font-size="13" fill="#8b8375">海量算力 · 模型 · 知识库</text>
+  </g>
+  <path d="M 470 342 c -18 0 -32 -13 -32 -30 c 0 -15 12 -27 28 -29 c 5 -22 25 -38 49 -38 c 27 0 50 19 53 45 c 17 2 30 16 30 32 c 0 17 -15 30 -34 30 z" fill="#e7f0eb" stroke="#0f5f4e" stroke-width="2"/>
+  <text x="519" y="320" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#0f5f4e">AI</text>
+
+  <!-- 中间的连接 -->
+  <line x1="334" y1="278" x2="382" y2="278" stroke="#c05621" stroke-width="2.2" marker-end="url(#merger-arrow-orange)"/>
+  <line x1="386" y1="318" x2="338" y2="318" stroke="#0f5f4e" stroke-width="2.2" marker-end="url(#merger-arrow-green)"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" text-anchor="middle" fill="#6e665a">
+    <text x="360" y="258">双向连接</text>
+    <text x="360" y="348">纳米机器人</text>
+  </g>
+
+  <!-- 三个阶段 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="428" width="192" height="148" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5"/>
+    <rect x="56" y="438" width="5" height="128" rx="2.5" fill="#8b8375"/>
+    <text x="74" y="458" font-size="12.5" font-weight="600" letter-spacing="1.5" fill="#8b8375">现在</text>
+    <text x="74" y="486" font-size="18" font-weight="700" fill="#1b2a24">用 AI</text>
+    <text x="74" y="514" font-size="13.2" fill="#4a453c">打字、语音、摄像头</text>
+    <text x="74" y="536" font-size="13.2" fill="#4a453c">和机器对话</text>
+    <text x="74" y="558" font-size="13.2" fill="#4a453c">带宽以秒计算</text>
+
+    <rect x="264" y="428" width="192" height="148" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5"/>
+    <rect x="264" y="438" width="5" height="128" rx="2.5" fill="#c05621"/>
+    <text x="282" y="458" font-size="12.5" font-weight="600" letter-spacing="1.5" fill="#c05621">2030 年代</text>
+    <text x="282" y="486" font-size="18" font-weight="700" fill="#1b2a24">接入云端</text>
+    <text x="282" y="514" font-size="13.2" fill="#4a453c">纳米机器人进大脑</text>
+    <text x="282" y="536" font-size="13.2" fill="#4a453c">新皮层直连云端</text>
+    <text x="282" y="558" font-size="13.2" fill="#4a453c">思维直接调用算力</text>
+
+    <rect x="472" y="428" width="192" height="148" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5"/>
+    <rect x="472" y="438" width="5" height="128" rx="2.5" fill="#9c2f5c"/>
+    <text x="490" y="458" font-size="12.5" font-weight="600" letter-spacing="1.5" fill="#9c2f5c">2045</text>
+    <text x="490" y="486" font-size="18" font-weight="700" fill="#1b2a24">人机融合</text>
+    <text x="490" y="514" font-size="13.2" fill="#4a453c">生物与非生物智能</text>
+    <text x="490" y="536" font-size="13.2" fill="#4a453c">难以区分，智能</text>
+    <text x="490" y="558" font-size="13.2" fill="#4a453c">按计算规模扩展</text>
+  </g>
+
+  <!-- 页脚 -->
+  <line x1="56" y1="616" x2="664" y2="616" stroke="#e6dfd0" stroke-width="1.5"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="360" y="650" font-size="14.5" text-anchor="middle" fill="#6e665a">「融合」不是换一个身体，而是给思维加一条可扩展的总线。</text>
+    <text x="360" y="678" font-size="14.5" text-anchor="middle" fill="#6e665a">风险也真实：谁掌握接口、数据与开关，谁就握住新的权力。</text>
+  </g>
+</svg>
