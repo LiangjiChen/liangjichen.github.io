@@ -45,8 +45,10 @@ onMounted(async () => {
         <button
           v-for="category in categories"
           :key="category"
+          type="button"
           class="filter-btn"
           :class="{ 'is-active': category === activeCategory }"
+          :aria-pressed="category === activeCategory"
           @click="activeCategory = category"
         >
           {{ category }}

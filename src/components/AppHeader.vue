@@ -28,13 +28,14 @@ const currentLabel = computed(() => {
         <span class="brand-mark">L</span>
         <span class="brand-name">陈良骥 · Liangji Chen</span>
       </RouterLink>
-      <nav class="nav">
+      <nav class="nav" aria-label="主导航">
         <RouterLink
           v-for="item in navItems"
           :key="item.to"
           :to="item.to"
           class="nav-link"
           :class="{ 'is-active': isActive(item) }"
+          :aria-current="isActive(item) ? 'page' : undefined"
         >
           {{ item.label }}
         </RouterLink>

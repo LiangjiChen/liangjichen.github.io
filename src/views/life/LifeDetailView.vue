@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { marked } from 'marked'
 import { fetchLife } from '../../api/life'
+import { setPageMeta } from '../../utils/meta'
 
 const route = useRoute()
 const section = ref(null)
@@ -23,8 +24,9 @@ watch(
       item.value = matched?.items.find((i) => i.slug === route.params.slug) || null
       if (!item.value) {
         error.value = '没有找到这条记录'
+        setPageMeta('记录未找到', '这条生活记录可能已被移动或删除。')
       } else {
-        document.title = `${item.value.title} · 陈良骥`
+        setPageMeta(item.value.title, item.value.description || item.value.meta)
       }
     } catch (err) {
       error.value = err.message

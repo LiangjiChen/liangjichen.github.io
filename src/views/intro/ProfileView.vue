@@ -33,7 +33,13 @@ onMounted(async () => {
           </div>
         </div>
         <div class="hero-photo">
-          <img :src="profile.avatar" :alt="`${profile.name}的头像`" />
+          <img
+            :src="profile.avatar"
+            :alt="`${profile.name}的头像`"
+            width="240"
+            height="240"
+            fetchpriority="high"
+          />
         </div>
       </section>
 

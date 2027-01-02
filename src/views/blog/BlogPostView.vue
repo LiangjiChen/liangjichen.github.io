@@ -3,19 +3,14 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { marked } from 'marked'
 import { fetchPost } from '../../api/blog'
+import { formatDate } from '../../utils/date'
+import { setPageMeta } from '../../utils/meta'
 
 const route = useRoute()
 const post = ref(null)
 const error = ref('')
 
 const html = computed(() => (post.value ? marked.parse(post.value.content) : ''))
-
-const formatDate = (value) =>
-  new Intl.DateTimeFormat('zh-CN', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  }).format(new Date(value))
 
 watch(
   () => route.params.slug,
@@ -24,9 +19,10 @@ watch(
     error.value = ''
     try {
       post.value = await fetchPost(slug)
-      document.title = `${post.value.title} · 陈良骥`
+      setPageMeta(post.value.title, post.value.summary)
     } catch (err) {
       error.value = err.message
+      setPageMeta('文章未找到', '这篇文章可能已被移动或删除。')
     }
   },
   { immediate: true }
@@ -35,7 +31,10 @@ watch(
 
 <template>
   <div class="page">
-    <p v-if="error" class="state state-error">文章加载失败：{{ error }}</p>
+    <div v-if="error" class="state-block">
+      <p class="state state-error">文章加载失败：{{ error }}</p>
+      <RouterLink to="/blog" class="back-link">← 返回博客列表</RouterLink>
+    </div>
     <p v-else-if="!post" class="state">加载中…</p>
 
     <article v-else class="article">

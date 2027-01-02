@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { fetchPosts } from '../../api/blog'
+import { formatDate } from '../../utils/date'
 
 const posts = ref([])
 const error = ref('')
@@ -8,13 +9,6 @@ const error = ref('')
 const sortedPosts = computed(() =>
   [...posts.value].sort((a, b) => b.date.localeCompare(a.date))
 )
-
-const formatDate = (value) =>
-  new Intl.DateTimeFormat('zh-CN', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  }).format(new Date(value))
 
 onMounted(async () => {
   try {
@@ -30,7 +24,7 @@ onMounted(async () => {
     <div class="page-head">
       <p class="page-kicker">Blog</p>
       <h1 class="page-title">博客</h1>
-      <p class="page-desc">记录软件工程、CI/CD 与编程学习中的思考。</p>
+      <p class="page-desc">记录 AI 实践、软件工程、个人思考与生活观察。</p>
     </div>
 
     <p v-if="error" class="state state-error">博客加载失败：{{ error }}</p>
