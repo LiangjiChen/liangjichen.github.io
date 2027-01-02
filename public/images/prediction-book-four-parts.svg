@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 812" width="720" height="812" role="img" aria-labelledby="pb-title pb-desc">
+  <title id="pb-title">《预测之书》四个部分结构示意图</title>
+  <desc id="pb-desc">两行两列四张卡片，分别概括书中四个部分及其篇数：未来的我会更好吗（11 篇）、未来的世界会变糟吗（14 篇）、哪些机会正在涌现（16 篇）、现在的我该关注什么（8 篇），每张卡片列出三位预测者与他们的判断；底部说明全书以时间与主体两个维度构成的四象限框架。</desc>
+
+  <defs>
+    <filter id="pb-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="812" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="810" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《预测之书》· 49 FORECASTS</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">49 位预测者的四组问题</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">从「我会更好吗」到「世界会变糟吗」，再到机会与行动</text>
+  </g>
+
+  <!-- PART 01 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="196" width="296" height="206" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#pb-shadow)"/>
+    <rect x="56" y="206" width="6" height="186" rx="3" fill="#8a6a24"/>
+    <text x="80" y="234" font-size="12" letter-spacing="1.5" fill="#a39a8a">PART 01 · 11 篇</text>
+    <text x="80" y="274" font-size="20" font-weight="700" fill="#1b2a24">未来的我会更好吗？</text>
+    <text x="80" y="314" font-size="14" fill="#4a453c">刘擎：人类 2.0 会以全新方式存在</text>
+    <text x="80" y="342" font-size="14" fill="#4a453c">李松蔚：AI 无法取代的四种能力</text>
+    <text x="80" y="370" font-size="14" fill="#4a453c">沈祖芸：学校教育转向意义为先</text>
+  </g>
+
+  <!-- PART 02 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="368" y="196" width="296" height="206" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#pb-shadow)"/>
+    <rect x="368" y="206" width="6" height="186" rx="3" fill="#3f6ea3"/>
+    <text x="392" y="234" font-size="12" letter-spacing="1.5" fill="#a39a8a">PART 02 · 14 篇</text>
+    <text x="392" y="274" font-size="20" font-weight="700" fill="#1b2a24">未来的世界会变糟吗？</text>
+    <text x="392" y="314" font-size="14" fill="#4a453c">万维钢：富足时代即将到来</text>
+    <text x="392" y="342" font-size="14" fill="#4a453c">卫哲：一周四天工作制或将实现</text>
+    <text x="392" y="370" font-size="14" fill="#4a453c">苗千：量子计算改变日常生活</text>
+  </g>
+
+  <!-- PART 03 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="424" width="296" height="206" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#pb-shadow)"/>
+    <rect x="56" y="434" width="6" height="186" rx="3" fill="#0f5f4e"/>
+    <text x="80" y="462" font-size="12" letter-spacing="1.5" fill="#a39a8a">PART 03 · 16 篇</text>
+    <text x="80" y="502" font-size="20" font-weight="700" fill="#1b2a24">哪些机会正在涌现？</text>
+    <text x="80" y="542" font-size="14" fill="#4a453c">施展：「逆全球化」并没有真的发生</text>
+    <text x="80" y="570" font-size="14" fill="#4a453c">卓克：AI 将改变科学研究范式</text>
+    <text x="80" y="598" font-size="14" fill="#4a453c">刘润：中国的大航海时代正在到来</text>
+  </g>
+
+  <!-- PART 04 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="368" y="424" width="296" height="206" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#pb-shadow)"/>
+    <rect x="368" y="434" width="6" height="186" rx="3" fill="#6b5aa6"/>
+    <text x="392" y="462" font-size="12" letter-spacing="1.5" fill="#a39a8a">PART 04 · 8 篇</text>
+    <text x="392" y="502" font-size="20" font-weight="700" fill="#1b2a24">现在的我该关注什么？</text>
+    <text x="392" y="542" font-size="14" fill="#4a453c">陈海贤：「做自己」是未来的出路</text>
+    <text x="392" y="570" font-size="14" fill="#4a453c">孙立平：闲下来也是对社会做贡献</text>
+    <text x="392" y="598" font-size="14" fill="#4a453c">梁宁：面对变化，调优自己的选择</text>
+  </g>
+
+  <!-- 底部提示 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="654" width="608" height="86" rx="14" fill="#e7f0eb"/>
+    <text x="360" y="686" font-size="15" font-weight="600" text-anchor="middle" fill="#0b4a3d">时间 × 主体：一张四象限的观察地图</text>
+    <text x="360" y="712" font-size="13.5" text-anchor="middle" fill="#4a6b5e">时间：正在涌现 → 终将到来　｜　主体：与我相关 → 与世界相关</text>
+  </g>
+
+  <!-- 页脚 -->
+  <line x1="56" y1="762" x2="664" y2="762" stroke="#e6dfd0" stroke-width="1.5"/>
+  <text x="360" y="790" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" text-anchor="middle" fill="#6e665a">49 篇预测各自独立，可按最关心的问题挑读。</text>
+</svg>
