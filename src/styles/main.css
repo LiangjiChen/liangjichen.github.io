@@ -590,6 +590,223 @@ a.section-note:hover {
   }
 }
 
+/* Life series */
+.series-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.series-block {
+  position: relative;
+  padding: 26px 28px 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.series-block::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #6fa38f 60%, transparent);
+}
+
+.series-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.series-kicker {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.series-title {
+  margin-top: 6px;
+  font-size: 22px;
+}
+
+.series-desc {
+  margin-top: 8px;
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.series-count,
+.series-nav-count {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.series-books {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.series-book {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 22px 22px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.series-book:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: #d7d1c4;
+}
+
+.series-book:hover .tool-arrow {
+  color: var(--accent-strong);
+  transform: translate(2px, -2px);
+}
+
+.series-book-title {
+  font-size: 18px;
+}
+
+.series-nav {
+  margin-top: 32px;
+  padding: 22px 24px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.series-nav-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.series-nav-kicker {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.series-nav-title {
+  margin-top: 4px;
+  font-size: 19px;
+}
+
+.series-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.series-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  transition: border-color 0.18s ease, background-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.series-nav-item:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+.series-nav-item.is-current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.series-nav-item.is-current:hover {
+  transform: none;
+}
+
+.series-nav-order {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--accent-strong);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.series-nav-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.series-nav-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.series-nav-meta {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.series-nav-flag {
+  flex-shrink: 0;
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.series-nav-item .tool-arrow {
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+.series-nav-item:hover .tool-arrow {
+  color: var(--accent-strong);
+  transform: translate(2px, -2px);
+}
+
+.series-nav + .prose {
+  margin-top: 28px;
+}
+
 /* Blog */
 .post-list {
   margin-top: 8px;
@@ -905,6 +1122,24 @@ a.section-note:hover {
 
   .page-head {
     padding: 44px 0 24px;
+  }
+
+  .series-block {
+    padding: 22px 18px 20px;
+  }
+
+  .series-head {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .series-books,
+  .series-nav-list {
+    grid-template-columns: 1fr;
+  }
+
+  .series-nav {
+    padding: 18px 16px 20px;
   }
 }
 

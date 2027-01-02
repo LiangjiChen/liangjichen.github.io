@@ -5,6 +5,18 @@
     "kicker": "Books",
     "note": "读完后留下的一点记录",
     "emptyText": "阅读清单整理中，稍后补充。",
+    "series": [
+      {
+        "id": "singularity",
+        "kicker": "Singularity",
+        "title": "库兹韦尔「奇点」系列",
+        "description": "从 2005 年的《奇点临近》到 2024 年的《奇点更近》：一份写了十九年的技术时间表，建议按出版顺序读。",
+        "items": [
+          "the-singularity-is-near",
+          "the-singularity-is-nearer"
+        ]
+      }
+    ],
     "items": [
       {
         "slug": "the-singularity-is-near",

@@ -5,6 +5,29 @@ import { fetchLife } from '../../api/life'
 const sections = ref([])
 const error = ref('')
 
+function seriesOf(section) {
+  return (section.series || [])
+    .map((group) => {
+      const books = (group.items || [])
+        .map((slug) => section.items.find((item) => item.slug === slug))
+        .filter(Boolean)
+      return { ...group, books }
+    })
+    .filter((group) => group.books.length)
+}
+
+function standaloneItems(section) {
+  const grouped = new Set()
+  seriesOf(section).forEach((group) => {
+    group.books.forEach((book) => grouped.add(book.slug))
+  })
+  return section.items.filter((item) => !grouped.has(item.slug))
+}
+
+function hasContent(section) {
+  return section.items.length > 0 || seriesOf(section).length > 0
+}
+
 onMounted(async () => {
   try {
     sections.value = await fetchLife()
@@ -32,9 +55,42 @@ onMounted(async () => {
           <span class="section-note">{{ section.note }}</span>
         </div>
 
-        <div v-if="section.items.length" class="tool-grid">
+        <div v-if="seriesOf(section).length" class="series-list">
+          <article v-for="group in seriesOf(section)" :key="group.id" class="series-block">
+            <header class="series-head">
+              <div>
+                <p class="series-kicker">{{ group.kicker || section.kicker }} · 系列</p>
+                <h3 class="series-title">{{ group.title }}</h3>
+                <p v-if="group.description" class="series-desc">{{ group.description }}</p>
+              </div>
+              <span class="series-count">共 {{ group.books.length }} 本</span>
+            </header>
+
+            <div class="series-books">
+              <RouterLink
+                v-for="(book, index) in group.books"
+                :key="book.slug"
+                class="series-book"
+                :to="`/life/${section.id}/${book.slug}`"
+              >
+                <div class="tool-topline">
+                  <span class="tool-category">第 {{ index + 1 }} 本</span>
+                  <span v-if="book.meta" class="life-meta">{{ book.meta }}</span>
+                  <span v-else class="tool-arrow" aria-hidden="true">→</span>
+                </div>
+                <h4 class="series-book-title">{{ book.title }}</h4>
+                <p v-if="book.description" class="tool-desc">{{ book.description }}</p>
+                <div v-if="book.tags && book.tags.length" class="tool-tags">
+                  <span v-for="tag in book.tags" :key="tag" class="tool-tag">{{ tag }}</span>
+                </div>
+              </RouterLink>
+            </div>
+          </article>
+        </div>
+
+        <div v-if="standaloneItems(section).length" class="tool-grid">
           <RouterLink
-            v-for="item in section.items"
+            v-for="item in standaloneItems(section)"
             :key="item.slug"
             class="tool-card"
             :to="`/life/${section.id}/${item.slug}`"
@@ -52,7 +108,7 @@ onMounted(async () => {
           </RouterLink>
         </div>
 
-        <p v-else class="state">{{ section.emptyText }}</p>
+        <p v-if="!hasContent(section)" class="state">{{ section.emptyText }}</p>
       </section>
     </template>
   </div>
