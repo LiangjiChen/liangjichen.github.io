@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640" role="img" aria-labelledby="uwtrade-title uwtrade-desc">
+  <title id="uwtrade-title">《大航海时代》一条商路的四个步骤</title>
+  <desc id="uwtrade-desc">四张卡片说明看行情低价买入、找流行品高价卖出、装船出航的取舍、到港结算再投资四个步骤，底部说明同一个港口对不同身份玩家的意义。</desc>
+
+  <defs>
+    <filter id="uwtrade-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="640" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="638" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">大航海时代 · TRADE LOOP</text>
+    <text x="56" y="116" font-size="38" font-weight="700" fill="#1b2a24">一条商路是怎么赚钱的</text>
+    <text x="56" y="152" font-size="16" fill="#6e665a">低买高卖四个字，背后是一整套航海账</text>
+  </g>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <!-- 1 -->
+    <rect x="56" y="186" width="296" height="124" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#uwtrade-shadow)"/>
+    <rect x="56" y="196" width="5" height="104" rx="2.5" fill="#0f5f4e"/>
+    <text x="74" y="218" font-size="15" font-weight="700" fill="#0f5f4e">01 看行情 · 低价买入</text>
+    <text x="74" y="250" font-size="12.5" fill="#4a453c">每个港口都有本地特产，</text>
+    <text x="74" y="274" font-size="12.5" fill="#4a453c">价格随供需与季节浮动。</text>
+    <text x="74" y="298" font-size="12.5" fill="#8b8375">便宜时多买，别只盯一个港。</text>
+
+    <!-- 2 -->
+    <rect x="368" y="186" width="296" height="124" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#uwtrade-shadow)"/>
+    <rect x="368" y="196" width="5" height="104" rx="2.5" fill="#c05621"/>
+    <text x="386" y="218" font-size="15" font-weight="700" fill="#c05621">02 找流行品 · 高价卖出</text>
+    <text x="386" y="250" font-size="12.5" fill="#4a453c">某地正流行的商品，</text>
+    <text x="386" y="274" font-size="12.5" fill="#4a453c">拉到缺货的地方能翻几倍价。</text>
+    <text x="386" y="298" font-size="12.5" fill="#8b8375">酒吧里的传闻，就是商机线索。</text>
+
+    <!-- 3 -->
+    <rect x="56" y="322" width="296" height="124" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#uwtrade-shadow)"/>
+    <rect x="56" y="332" width="5" height="104" rx="2.5" fill="#3f6ea3"/>
+    <text x="74" y="354" font-size="15" font-weight="700" fill="#3f6ea3">03 装船出航 · 取舍</text>
+    <text x="74" y="386" font-size="12.5" fill="#4a453c">货舱、水手与火炮都要占位置，</text>
+    <text x="74" y="410" font-size="12.5" fill="#4a453c">装多少货、带多少炮得权衡。</text>
+    <text x="74" y="434" font-size="12.5" fill="#8b8375">风向与补给决定你能走多远。</text>
+
+    <!-- 4 -->
+    <rect x="368" y="322" width="296" height="124" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#uwtrade-shadow)"/>
+    <rect x="368" y="332" width="5" height="104" rx="2.5" fill="#6b5aa6"/>
+    <text x="386" y="354" font-size="15" font-weight="700" fill="#6b5aa6">04 到港结算 · 再投资</text>
+    <text x="386" y="386" font-size="12.5" fill="#4a453c">卖货收钱，再投资港口或买船，</text>
+    <text x="386" y="410" font-size="12.5" fill="#4a453c">雇更好的航海士、装更大的船。</text>
+    <text x="386" y="434" font-size="12.5" fill="#8b8375">滚起雪球，才敢往远洋走。</text>
+  </g>
+
+  <rect x="56" y="470" width="608" height="140" rx="14" fill="#e7f0eb"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="80" y="502" font-size="15" font-weight="600" fill="#0b4a3d">同一个港口，四种人看到四样东西</text>
+    <text x="80" y="532" font-size="12.5" fill="#4a6b5e">商人看价格表，探险家看发现物，海盗看船队，提督看势力范围。</text>
+    <text x="80" y="558" font-size="12.5" fill="#4a6b5e">高自由度就来自这里：没有规定你必须做什么，路线自己定。</text>
+    <text x="80" y="588" font-size="12" fill="#5d7f72">「大航海时代II」六位主角，正式把这四种活法分成了六条主线。</text>
+  </g>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 664" width="720" height="664" role="img" aria-labelledby="homm3hero-title homm3hero-desc">
+  <title id="homm3hero-title">《英雄无敌3》英雄四维与四系魔法</title>
+  <desc id="homm3hero-desc">上方四张卡片说明攻击、防御、力量、知识四个属性的作用；下方四张卡片说明气系、土系、水系、火系魔法的代表法术与定位，并附士气与幸运的说明。</desc>
+
+  <defs>
+    <filter id="homm3hero-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="664" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="662" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">英雄无敌3 · HERO BUILD</text>
+    <text x="56" y="116" font-size="38" font-weight="700" fill="#1b2a24">英雄是怎么变强的</text>
+    <text x="56" y="152" font-size="16" fill="#6e665a">四个数字，四系魔法，两样运气</text>
+  </g>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <!-- 四维 -->
+    <rect x="56" y="180" width="140" height="150" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3hero-shadow)"/>
+    <text x="126" y="222" font-size="17" font-weight="700" text-anchor="middle" fill="#8a6a24">攻击</text>
+    <text x="126" y="252" font-size="12" text-anchor="middle" fill="#4a453c">提高部队</text>
+    <text x="126" y="272" font-size="12" text-anchor="middle" fill="#4a453c">造成的伤害</text>
+    <text x="126" y="306" font-size="11.5" text-anchor="middle" fill="#8b8375">Attack</text>
+
+    <rect x="212" y="180" width="140" height="150" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3hero-shadow)"/>
+    <text x="282" y="222" font-size="17" font-weight="700" text-anchor="middle" fill="#3f6ea3">防御</text>
+    <text x="282" y="252" font-size="12" text-anchor="middle" fill="#4a453c">减少部队</text>
+    <text x="282" y="272" font-size="12" text-anchor="middle" fill="#4a453c">受到的伤害</text>
+    <text x="282" y="306" font-size="11.5" text-anchor="middle" fill="#8b8375">Defense</text>
+
+    <rect x="368" y="180" width="140" height="150" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3hero-shadow)"/>
+    <text x="438" y="222" font-size="17" font-weight="700" text-anchor="middle" fill="#9c2f5c">力量</text>
+    <text x="438" y="252" font-size="12" text-anchor="middle" fill="#4a453c">提高魔法</text>
+    <text x="438" y="272" font-size="12" text-anchor="middle" fill="#4a453c">的威力</text>
+    <text x="438" y="306" font-size="11.5" text-anchor="middle" fill="#8b8375">Spell Power</text>
+
+    <rect x="524" y="180" width="140" height="150" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3hero-shadow)"/>
+    <text x="594" y="222" font-size="17" font-weight="700" text-anchor="middle" fill="#0f5f4e">知识</text>
+    <text x="594" y="252" font-size="12" text-anchor="middle" fill="#4a453c">增加每场战斗</text>
+    <text x="594" y="272" font-size="12" text-anchor="middle" fill="#4a453c">的法力上限</text>
+    <text x="594" y="306" font-size="11.5" text-anchor="middle" fill="#8b8375">Knowledge</text>
+  </g>
+
+  <text x="56" y="368" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#1b2a24">四系魔法：学哪一系，决定打法</text>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="384" width="140" height="116" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3hero-shadow)"/>
+    <rect x="56" y="394" width="5" height="96" rx="2.5" fill="#3f6ea3"/>
+    <text x="74" y="416" font-size="15" font-weight="700" fill="#3f6ea3">气系</text>
+    <text x="74" y="444" font-size="12" fill="#4a453c">加速、闪电、</text>
+    <text x="74" y="466" font-size="12" fill="#4a453c">瞬移与飞行</text>
+    <text x="74" y="490" font-size="11.5" fill="#8b8375">机动与爆发</text>
+
+    <rect x="212" y="384" width="140" height="116" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3hero-shadow)"/>
+    <rect x="212" y="394" width="5" height="96" rx="2.5" fill="#8a6a24"/>
+    <text x="230" y="416" font-size="15" font-weight="700" fill="#8a6a24">土系</text>
+    <text x="230" y="444" font-size="12" fill="#4a453c">减速、护盾、</text>
+    <text x="230" y="466" font-size="12" fill="#4a453c">回城与复活</text>
+    <text x="230" y="490" font-size="11.5" fill="#8b8375">防护与补给</text>
+
+    <rect x="368" y="384" width="140" height="116" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3hero-shadow)"/>
+    <rect x="368" y="394" width="5" height="96" rx="2.5" fill="#1f7a7a"/>
+    <text x="386" y="416" font-size="15" font-weight="700" fill="#1f7a7a">水系</text>
+    <text x="386" y="444" font-size="12" fill="#4a453c">治疗、祝福、</text>
+    <text x="386" y="466" font-size="12" fill="#4a453c">祈祷与驱散</text>
+    <text x="386" y="490" font-size="11.5" fill="#8b8375">恢复与增益</text>
+
+    <rect x="524" y="384" width="140" height="116" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3hero-shadow)"/>
+    <rect x="524" y="394" width="5" height="96" rx="2.5" fill="#c05621"/>
+    <text x="542" y="416" font-size="15" font-weight="700" fill="#c05621">火系</text>
+    <text x="542" y="444" font-size="12" fill="#4a453c">火球、诅咒、</text>
+    <text x="542" y="466" font-size="12" fill="#4a453c">狂暴与末日</text>
+    <text x="542" y="490" font-size="11.5" fill="#8b8375">伤害与控制</text>
+  </g>
+
+  <rect x="56" y="524" width="608" height="100" rx="14" fill="#e7f0eb"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="80" y="556" font-size="14.5" font-weight="600" fill="#0b4a3d">士气与幸运：看不见的两个属性</text>
+    <text x="80" y="584" font-size="12.5" fill="#4a6b5e">士气高涨时部队可能再行动一次；幸运触发时可打出最大伤害。</text>
+    <text x="80" y="608" font-size="12.5" fill="#4a6b5e">同族兵种、访问设施都会影响它们，带兵不是把最强的拼在一起就行。</text>
+  </g>
+</svg>

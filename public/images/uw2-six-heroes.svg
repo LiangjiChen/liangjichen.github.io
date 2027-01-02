@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 748" width="720" height="748" role="img" aria-labelledby="uw2hero-title uw2hero-desc">
+  <title id="uw2hero-title">《大航海时代II》六位主角</title>
+  <desc id="uw2hero-desc">六张卡片分别介绍乔安·法雷尔、卡特琳娜·艾兰茨、奥托·斯宾诺拉、恩斯特、彼得罗·孔蒂、阿里·维萨斯六位主角的国籍、身份与故事目标。</desc>
+
+  <defs>
+    <filter id="uw2hero-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="748" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="746" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">大航海时代II · SIX HEROES</text>
+    <text x="56" y="116" font-size="38" font-weight="700" fill="#1b2a24">六个人，六条航线</text>
+    <text x="56" y="152" font-size="16" fill="#6e665a">同一个大航海时代，六种完全不同的目标</text>
+  </g>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <!-- 乔安 -->
+    <rect x="56" y="182" width="296" height="128" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#uw2hero-shadow)"/>
+    <rect x="56" y="192" width="5" height="108" rx="2.5" fill="#8a6a24"/>
+    <text x="74" y="214" font-size="16" font-weight="700" fill="#1b2a24">乔安·法雷尔</text>
+    <text x="74" y="236" font-size="11.5" fill="#8b8375">葡萄牙 · 探险家</text>
+    <text x="74" y="268" font-size="12.5" fill="#4a453c">奉父亲之命出海，去寻找传说中</text>
+    <text x="74" y="290" font-size="12.5" fill="#4a453c">的基督教王国「祭司王约翰」。</text>
+
+    <!-- 卡特琳娜 -->
+    <rect x="368" y="182" width="296" height="128" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#uw2hero-shadow)"/>
+    <rect x="368" y="192" width="5" height="108" rx="2.5" fill="#9c2f5c"/>
+    <text x="386" y="214" font-size="16" font-weight="700" fill="#1b2a24">卡特琳娜·艾兰茨</text>
+    <text x="386" y="236" font-size="11.5" fill="#8b8375">西班牙 · 女海盗</text>
+    <text x="386" y="268" font-size="12.5" fill="#4a453c">兄长与恋人战死后，她夺舰出走，</text>
+    <text x="386" y="290" font-size="12.5" fill="#4a453c">独自追查所谓的「幕后黑手」。</text>
+
+    <!-- 奥托 -->
+    <rect x="56" y="322" width="296" height="128" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#uw2hero-shadow)"/>
+    <rect x="56" y="332" width="5" height="108" rx="2.5" fill="#3f6ea3"/>
+    <text x="74" y="354" font-size="16" font-weight="700" fill="#1b2a24">奥托·斯宾诺拉</text>
+    <text x="74" y="376" font-size="11.5" fill="#8b8375">英国 · 私掠舰长</text>
+    <text x="74" y="408" font-size="12.5" fill="#4a453c">奉英王之命组建私掠船队，</text>
+    <text x="74" y="430" font-size="12.5" fill="#4a453c">与西班牙的无敌舰队抗衡。</text>
+
+    <!-- 恩斯特 -->
+    <rect x="368" y="322" width="296" height="128" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#uw2hero-shadow)"/>
+    <rect x="368" y="332" width="5" height="108" rx="2.5" fill="#0f5f4e"/>
+    <text x="386" y="354" font-size="16" font-weight="700" fill="#1b2a24">恩斯特</text>
+    <text x="386" y="376" font-size="11.5" fill="#8b8375">荷兰 · 地理学家</text>
+    <text x="386" y="408" font-size="12.5" fill="#4a453c">受友人墨卡托之托出海，</text>
+    <text x="386" y="430" font-size="12.5" fill="#4a453c">目标是画出最精确的世界地图。</text>
+
+    <!-- 彼得罗 -->
+    <rect x="56" y="462" width="296" height="128" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#uw2hero-shadow)"/>
+    <rect x="56" y="472" width="5" height="108" rx="2.5" fill="#c05621"/>
+    <text x="74" y="494" font-size="16" font-weight="700" fill="#1b2a24">彼得罗·孔蒂</text>
+    <text x="74" y="516" font-size="11.5" fill="#8b8375">意大利 · 商人</text>
+    <text x="74" y="548" font-size="12.5" fill="#4a453c">从商人之家走出，靠买卖与投资，</text>
+    <text x="74" y="570" font-size="12.5" fill="#4a453c">在各大港口之间铺开自己的商路。</text>
+
+    <!-- 阿里 -->
+    <rect x="368" y="462" width="296" height="128" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#uw2hero-shadow)"/>
+    <rect x="368" y="472" width="5" height="108" rx="2.5" fill="#6b5aa6"/>
+    <text x="386" y="494" font-size="16" font-weight="700" fill="#1b2a24">阿里·维萨斯</text>
+    <text x="386" y="516" font-size="11.5" fill="#8b8375">奥斯曼 · 商人</text>
+    <text x="386" y="548" font-size="12.5" fill="#4a453c">从一间小店铺起家，一点一点做大，</text>
+    <text x="386" y="570" font-size="12.5" fill="#4a453c">把生意做到地中海之外。</text>
+  </g>
+
+  <rect x="56" y="612" width="608" height="84" rx="14" fill="#e7f0eb"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="80" y="644" font-size="14.5" font-weight="600" fill="#0b4a3d">六种身份，一个世界：探险、复仇、私掠、制图、经商</text>
+    <text x="80" y="670" font-size="12.5" fill="#4a6b5e">换一个主角，等于换一套规则与目标，这是《大航海时代II》最耐玩的地方</text>
+  </g>
+</svg>

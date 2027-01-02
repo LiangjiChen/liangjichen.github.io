@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 784" width="720" height="784" role="img" aria-labelledby="homm3towns-title homm3towns-desc">
+  <title id="homm3towns-title">《英雄无敌3》九大城镇一览</title>
+  <desc id="homm3towns-desc">三行三列列出城堡、壁垒、塔楼、地狱、墓园、地下城、据点、要塞、元素城九座城镇，标注英文名、善恶阵营、七级兵种与玩法特色。</desc>
+
+  <defs>
+    <filter id="homm3towns-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="784" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="782" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">英雄无敌3 · NINE TOWNS</text>
+    <text x="56" y="116" font-size="38" font-weight="700" fill="#1b2a24">九座城，九套打法</text>
+    <text x="56" y="152" font-size="16" fill="#6e665a">《埃拉西亚的光复》八城，加上《末日之刃》的元素城</text>
+  </g>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <!-- 城堡 -->
+    <rect x="56" y="190" width="192" height="150" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3towns-shadow)"/>
+    <rect x="56" y="202" width="5" height="126" rx="2.5" fill="#8a6a24"/>
+    <text x="72" y="228" font-size="18" font-weight="700" fill="#1b2a24">城堡</text>
+    <text x="72" y="248" font-size="11.5" fill="#8b8375">Castle · 善</text>
+    <text x="72" y="282" font-size="13.5" font-weight="600" fill="#8a6a24">七级兵 · 天使</text>
+    <text x="72" y="308" font-size="12" fill="#4a453c">万金油，兵种齐全</text>
+    <!-- 壁垒 -->
+    <rect x="264" y="190" width="192" height="150" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3towns-shadow)"/>
+    <rect x="264" y="202" width="5" height="126" rx="2.5" fill="#2f7d4f"/>
+    <text x="280" y="228" font-size="18" font-weight="700" fill="#1b2a24">壁垒</text>
+    <text x="280" y="248" font-size="11.5" fill="#8b8375">Rampart · 善</text>
+    <text x="280" y="282" font-size="13.5" font-weight="600" fill="#2f7d4f">七级兵 · 金龙</text>
+    <text x="280" y="308" font-size="12" fill="#4a453c">弓手与树人的森林</text>
+    <!-- 塔楼 -->
+    <rect x="472" y="190" width="192" height="150" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3towns-shadow)"/>
+    <rect x="472" y="202" width="5" height="126" rx="2.5" fill="#3f6ea3"/>
+    <text x="488" y="228" font-size="18" font-weight="700" fill="#1b2a24">塔楼</text>
+    <text x="488" y="248" font-size="11.5" fill="#8b8375">Tower · 善</text>
+    <text x="488" y="282" font-size="13.5" font-weight="600" fill="#3f6ea3">七级兵 · 泰坦</text>
+    <text x="488" y="308" font-size="12" fill="#4a453c">法师塔与泰坦巨人</text>
+
+    <!-- 地狱 -->
+    <rect x="56" y="354" width="192" height="150" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3towns-shadow)"/>
+    <rect x="56" y="366" width="5" height="126" rx="2.5" fill="#c05621"/>
+    <text x="72" y="392" font-size="18" font-weight="700" fill="#1b2a24">地狱</text>
+    <text x="72" y="412" font-size="11.5" fill="#8b8375">Inferno · 恶</text>
+    <text x="72" y="446" font-size="13.5" font-weight="600" fill="#c05621">七级兵 · 大恶魔</text>
+    <text x="72" y="472" font-size="12" fill="#4a453c">速度快，正面硬碰</text>
+    <!-- 墓园 -->
+    <rect x="264" y="354" width="192" height="150" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3towns-shadow)"/>
+    <rect x="264" y="366" width="5" height="126" rx="2.5" fill="#6b5aa6"/>
+    <text x="280" y="392" font-size="18" font-weight="700" fill="#1b2a24">墓园</text>
+    <text x="280" y="412" font-size="11.5" fill="#8b8375">Necropolis · 恶</text>
+    <text x="280" y="446" font-size="13.5" font-weight="600" fill="#6b5aa6">七级兵 · 骨龙</text>
+    <text x="280" y="472" font-size="12" fill="#4a453c">招魂术，越打越多</text>
+    <!-- 地下城 -->
+    <rect x="472" y="354" width="192" height="150" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3towns-shadow)"/>
+    <rect x="472" y="366" width="5" height="126" rx="2.5" fill="#9c2f5c"/>
+    <text x="488" y="392" font-size="18" font-weight="700" fill="#1b2a24">地下城</text>
+    <text x="488" y="412" font-size="11.5" fill="#8b8375">Dungeon · 恶</text>
+    <text x="488" y="446" font-size="13.5" font-weight="600" fill="#9c2f5c">七级兵 · 黑龙</text>
+    <text x="488" y="472" font-size="12" fill="#4a453c">黑龙与魔法学院</text>
+
+    <!-- 据点 -->
+    <rect x="56" y="518" width="192" height="150" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3towns-shadow)"/>
+    <rect x="56" y="530" width="5" height="126" rx="2.5" fill="#8a3b1f"/>
+    <text x="72" y="556" font-size="18" font-weight="700" fill="#1b2a24">据点</text>
+    <text x="72" y="576" font-size="11.5" fill="#8b8375">Stronghold · 中立</text>
+    <text x="72" y="610" font-size="13.5" font-weight="600" fill="#8a3b1f">七级兵 · 比蒙</text>
+    <text x="72" y="636" font-size="12" fill="#4a453c">兽人海，正面强攻</text>
+    <!-- 要塞 -->
+    <rect x="264" y="518" width="192" height="150" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3towns-shadow)"/>
+    <rect x="264" y="530" width="5" height="126" rx="2.5" fill="#1f7a7a"/>
+    <text x="280" y="556" font-size="18" font-weight="700" fill="#1b2a24">要塞</text>
+    <text x="280" y="576" font-size="11.5" fill="#8b8375">Fortress · 中立</text>
+    <text x="280" y="610" font-size="13.5" font-weight="600" fill="#1f7a7a">七级兵 · 九头蛇</text>
+    <text x="280" y="636" font-size="12" fill="#4a453c">沼泽减速，久战</text>
+    <!-- 元素城 -->
+    <rect x="472" y="518" width="192" height="150" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#homm3towns-shadow)"/>
+    <rect x="472" y="530" width="5" height="126" rx="2.5" fill="#5b4a8a"/>
+    <text x="488" y="556" font-size="18" font-weight="700" fill="#1b2a24">元素城</text>
+    <text x="488" y="576" font-size="11.5" fill="#8b8375">Conflux · 中立</text>
+    <text x="488" y="610" font-size="13.5" font-weight="600" fill="#5b4a8a">七级兵 · 凤凰</text>
+    <text x="488" y="636" font-size="12" fill="#4a453c">元素生物与凤凰</text>
+  </g>
+
+  <rect x="56" y="688" width="608" height="76" rx="14" fill="#e7f0eb"/>
+  <text x="80" y="716" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="600" fill="#0b4a3d">九大城镇，善 / 恶 / 中立三系，各有七级兵种与独有建筑</text>
+  <text x="80" y="742" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" fill="#4a6b5e">同一个英雄，换一座城就是一整套新战术</text>
+</svg>
