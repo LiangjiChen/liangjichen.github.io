@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 780" width="720" height="780" role="img" aria-labelledby="df-title df-desc">
+  <title id="df-title">黑暗森林法则推导示意图</title>
+  <desc id="df-desc">从两条公理（生存第一、文明扩张而物质总量不变）与两个概念（猜疑链、技术爆炸）出发，推导出黑暗森林法则：暴露坐标的文明会被打击，罗辑以恒星坐标验证并建立威慑。</desc>
+
+  <defs>
+    <filter id="df-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="780" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="778" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="80" r="40" fill="#e7f0eb"/>
+  <circle cx="672" cy="118" r="13" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="62" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《黑暗森林》· 宇宙社会学 DARK FOREST</text>
+    <text x="56" y="112" font-size="40" font-weight="700" fill="#1b2a24">黑暗森林法则</text>
+    <text x="56" y="148" font-size="17" fill="#6e665a">两条公理与两个概念，推出一个令人不安的结论</text>
+  </g>
+
+  <!-- 两条公理 -->
+  <text x="56" y="192" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" fill="#8b8375">两条公理</text>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="208" width="292" height="104" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#df-shadow)"/>
+    <rect x="56" y="218" width="6" height="84" rx="3" fill="#8a6a24"/>
+    <text x="84" y="242" font-size="18" font-weight="700" fill="#1b2a24">公理一 · 生存</text>
+    <text x="84" y="270" font-size="14.5" fill="#4a453c">生存是文明的第一需要，</text>
+    <text x="84" y="294" font-size="14.5" fill="#4a453c">任何文明都优先保证自身存续。</text>
+  </g>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="372" y="208" width="292" height="104" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#df-shadow)"/>
+    <rect x="372" y="218" width="6" height="84" rx="3" fill="#3f6ea3"/>
+    <text x="400" y="242" font-size="18" font-weight="700" fill="#1b2a24">公理二 · 扩张</text>
+    <text x="400" y="270" font-size="14.5" fill="#4a453c">文明不断增长与扩张，</text>
+    <text x="400" y="294" font-size="14.5" fill="#4a453c">而宇宙中的物质总量不变。</text>
+  </g>
+
+  <!-- 箭头 -->
+  <path d="M360 322 L360 350" stroke="#a39a8a" stroke-width="2" fill="none"/>
+  <path d="M354 344 L360 352 L366 344" stroke="#a39a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 两个概念 -->
+  <text x="56" y="380" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" fill="#8b8375">两个关键概念</text>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="396" width="292" height="122" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#df-shadow)"/>
+    <rect x="56" y="406" width="6" height="102" rx="3" fill="#6b5aa6"/>
+    <text x="84" y="430" font-size="18" font-weight="700" fill="#1b2a24">猜疑链</text>
+    <text x="84" y="458" font-size="14.5" fill="#4a453c">无法确认对方的善意，</text>
+    <text x="84" y="482" font-size="14.5" fill="#4a453c">也无法确认对方是否确认</text>
+    <text x="84" y="506" font-size="14.5" fill="#4a453c">自己的善意。</text>
+  </g>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="372" y="396" width="292" height="122" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#df-shadow)"/>
+    <rect x="372" y="406" width="6" height="102" rx="3" fill="#0f5f4e"/>
+    <text x="400" y="430" font-size="18" font-weight="700" fill="#1b2a24">技术爆炸</text>
+    <text x="400" y="458" font-size="14.5" fill="#4a453c">弱文明可能在短时间内</text>
+    <text x="400" y="482" font-size="14.5" fill="#4a453c">实现技术跃升，</text>
+    <text x="400" y="506" font-size="14.5" fill="#4a453c">强弱格局瞬间逆转。</text>
+  </g>
+
+  <!-- 箭头 -->
+  <path d="M360 532 L360 560" stroke="#a39a8a" stroke-width="2" fill="none"/>
+  <path d="M354 554 L360 562 L366 554" stroke="#a39a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 结论 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="578" width="608" height="156" rx="16" fill="#0f5f4e"/>
+    <text x="88" y="614" font-size="13.5" font-weight="600" letter-spacing="1.5" fill="#a9cfc2">推论 · 黑暗森林法则</text>
+    <text x="88" y="654" font-size="27" font-weight="700" fill="#fffdf8">暴露坐标，就会被打击</text>
+    <text x="88" y="688" font-size="15" fill="#d9e7e1">宇宙像一片黑暗森林，每个文明都是带枪的猎人；</text>
+    <text x="88" y="714" font-size="15" fill="#d9e7e1">罗辑以恒星坐标验证法则，向三体建立起黑暗森林威慑。</text>
+  </g>
+</svg>

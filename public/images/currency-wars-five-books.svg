@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" width="720" height="900" role="img" aria-labelledby="cw5-title cw5-desc">
+  <title id="cw5-title">《货币战争》五卷结构图</title>
+  <desc id="cw5-desc">自上而下展示《货币战争》系列五本书的出版年份与各自主题：从罗斯柴尔德与美联储的金融史，到国际银行家网络、中国金融安全、储备货币博弈与全球债务风险。</desc>
+
+  <defs>
+    <filter id="cw5-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="900" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="898" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《货币战争》系列 · FIVE VOLUMES</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">五卷本，一部金融叙事</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">从历史考据到中国视角，五本书的问题意识层层推进</text>
+  </g>
+
+  <!-- 第一卷 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="192" width="608" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw5-shadow)"/>
+    <rect x="56" y="202" width="6" height="92" rx="3" fill="#8a6a24"/>
+    <text x="636" y="224" font-size="12" text-anchor="end" letter-spacing="1.5" fill="#a39a8a">2007</text>
+    <text x="86" y="244" font-size="22" font-weight="700" fill="#1b2a24">货币战争<tspan font-size="14" font-weight="500" fill="#8b8375" dx="10">第一卷</tspan></text>
+    <text x="86" y="276" font-size="15" fill="#4a453c">以罗斯柴尔德家族、英格兰银行与美联储为主线重述近代金融史。</text>
+  </g>
+
+  <!-- 第二卷 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="320" width="608" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw5-shadow)"/>
+    <rect x="56" y="330" width="6" height="92" rx="3" fill="#3f6ea3"/>
+    <text x="636" y="352" font-size="12" text-anchor="end" letter-spacing="1.5" fill="#a39a8a">2009</text>
+    <text x="86" y="372" font-size="22" font-weight="700" fill="#1b2a24">货币战争 2：金权天下<tspan font-size="14" font-weight="500" fill="#8b8375" dx="10">第二卷</tspan></text>
+    <text x="86" y="404" font-size="15" fill="#4a453c">聚焦 20 世纪国际银行家网络、战争债务与美元体系的建立。</text>
+  </g>
+
+  <!-- 第三卷 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="448" width="608" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw5-shadow)"/>
+    <rect x="56" y="458" width="6" height="92" rx="3" fill="#6b5aa6"/>
+    <text x="636" y="480" font-size="12" text-anchor="end" letter-spacing="1.5" fill="#a39a8a">2011</text>
+    <text x="86" y="500" font-size="22" font-weight="700" fill="#1b2a24">货币战争 3：金融高边疆<tspan font-size="14" font-weight="500" fill="#8b8375" dx="10">第三卷</tspan></text>
+    <text x="86" y="532" font-size="15" fill="#4a453c">转向中国视角：金融安全、货币主权与金融开放节奏。</text>
+  </g>
+
+  <!-- 第四卷 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="576" width="608" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw5-shadow)"/>
+    <rect x="56" y="586" width="6" height="92" rx="3" fill="#0f5f4e"/>
+    <text x="636" y="608" font-size="12" text-anchor="end" letter-spacing="1.5" fill="#a39a8a">2012</text>
+    <text x="86" y="628" font-size="22" font-weight="700" fill="#1b2a24">货币战争 4：战国时代<tspan font-size="14" font-weight="500" fill="#8b8375" dx="10">第四卷</tspan></text>
+    <text x="86" y="660" font-size="15" fill="#4a453c">以储备货币为中心，分析美元、欧元与亚洲的货币博弈。</text>
+  </g>
+
+  <!-- 第五卷 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="704" width="608" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw5-shadow)"/>
+    <rect x="56" y="714" width="6" height="92" rx="3" fill="#c05621"/>
+    <text x="636" y="736" font-size="12" text-anchor="end" letter-spacing="1.5" fill="#a39a8a">2014</text>
+    <text x="86" y="756" font-size="22" font-weight="700" fill="#1b2a24">货币战争 5：山雨欲来<tspan font-size="14" font-weight="500" fill="#8b8375" dx="10">第五卷</tspan></text>
+    <text x="86" y="788" font-size="15" fill="#4a453c">关注全球债务、危机与货币体系风险，收束全系列讨论。</text>
+  </g>
+
+  <line x1="56" y1="846" x2="664" y2="846" stroke="#e6dfd0" stroke-width="1.5"/>
+  <text x="360" y="876" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" text-anchor="middle" fill="#6e665a">把它当作了解金融史的通俗入口，关键判断仍需对照多方资料。</text>
+</svg>

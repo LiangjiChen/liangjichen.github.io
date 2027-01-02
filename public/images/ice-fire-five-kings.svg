@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 780" width="720" height="780" role="img" aria-labelledby="fk-title fk-desc">
+  <title id="fk-title">五王之战阵营示意图</title>
+  <desc id="fk-desc">《列王的纷争》中五位称王者的阵营与结局：铁王座上的乔佛里·拜拉席恩，以及罗柏·史塔克、蓝礼·拜拉席恩、史坦尼斯·拜拉席恩和巴隆·葛雷乔伊四路挑战者。</desc>
+
+  <defs>
+    <filter id="fk-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="780" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="778" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="80" r="40" fill="#e7f0eb"/>
+  <circle cx="672" cy="118" r="13" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="62" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《列王的纷争》· WAR OF THE FIVE KINGS</text>
+    <text x="56" y="112" font-size="40" font-weight="700" fill="#1b2a24">五王之战</text>
+    <text x="56" y="148" font-size="17" fill="#6e665a">艾德·史塔克死后，五人称王，七国进入全面内战</text>
+  </g>
+
+  <!-- 铁王座 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="184" width="608" height="112" rx="16" fill="#0f5f4e"/>
+    <text x="88" y="220" font-size="13.5" font-weight="600" letter-spacing="1.5" fill="#a9cfc2">铁王座 · 君临</text>
+    <text x="88" y="254" font-size="23" font-weight="700" fill="#fffdf8">乔佛里·拜拉席恩</text>
+    <text x="88" y="282" font-size="14.5" fill="#d9e7e1">兰尼斯特与提利尔支持，占据君临；黑水河之战守住都城，根基却脆弱。</text>
+  </g>
+
+  <!-- 四路挑战者 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="322" width="292" height="128" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#fk-shadow)"/>
+    <rect x="56" y="332" width="6" height="108" rx="3" fill="#3f6ea3"/>
+    <text x="84" y="356" font-size="19" font-weight="700" fill="#1b2a24">罗柏·史塔克</text>
+    <text x="84" y="382" font-size="14" font-weight="600" fill="#0f5f4e">北境之王 · 临冬城</text>
+    <text x="84" y="408" font-size="13.5" fill="#8b8375">连战连胜，却在孪河城</text>
+    <text x="84" y="430" font-size="13.5" fill="#8b8375">遭弗雷与波顿背叛。</text>
+  </g>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="372" y="322" width="292" height="128" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#fk-shadow)"/>
+    <rect x="372" y="332" width="6" height="108" rx="3" fill="#6b5aa6"/>
+    <text x="400" y="356" font-size="19" font-weight="700" fill="#1b2a24">蓝礼·拜拉席恩</text>
+    <text x="400" y="382" font-size="14" font-weight="600" fill="#0f5f4e">王位宣称者 · 风息堡</text>
+    <text x="400" y="408" font-size="13.5" fill="#8b8375">得到河湾地支持，</text>
+    <text x="400" y="430" font-size="13.5" fill="#8b8375">死于红袍女的阴影。</text>
+  </g>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="468" width="292" height="128" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#fk-shadow)"/>
+    <rect x="56" y="478" width="6" height="108" rx="3" fill="#a8452f"/>
+    <text x="84" y="502" font-size="19" font-weight="700" fill="#1b2a24">史坦尼斯·拜拉席恩</text>
+    <text x="84" y="528" font-size="14" font-weight="600" fill="#0f5f4e">正统继承人 · 龙石岛</text>
+    <text x="84" y="554" font-size="13.5" fill="#8b8375">黑水河之战惨败，</text>
+    <text x="84" y="576" font-size="13.5" fill="#8b8375">退守龙石岛继续抗衡。</text>
+  </g>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="372" y="468" width="292" height="128" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#fk-shadow)"/>
+    <rect x="372" y="478" width="6" height="108" rx="3" fill="#4a5a70"/>
+    <text x="400" y="502" font-size="19" font-weight="700" fill="#1b2a24">巴隆·葛雷乔伊</text>
+    <text x="400" y="528" font-size="14" font-weight="600" fill="#0f5f4e">铁群岛之王 · 派克城</text>
+    <text x="400" y="554" font-size="13.5" fill="#8b8375">趁乱独立并袭击北境，</text>
+    <text x="400" y="576" font-size="13.5" fill="#8b8375">席恩占领临冬城。</text>
+  </g>
+
+  <!-- 结果 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="628" width="608" height="96" rx="14" fill="#e7f0eb"/>
+    <text x="84" y="662" font-size="15" font-weight="600" fill="#0b4a3d">战局走向</text>
+    <text x="84" y="690" font-size="14.5" fill="#4a6b5e">五王内战消耗了七国的兵力与信任；北境独立终结，长城之外的威胁却在逼近。</text>
+  </g>
+</svg>

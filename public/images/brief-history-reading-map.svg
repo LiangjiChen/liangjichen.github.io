@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 880" width="720" height="880" role="img" aria-labelledby="bh-title bh-desc">
+  <title id="bh-title">「简史」四部曲阅读脉络图</title>
+  <desc id="bh-desc">自上而下排列《人类简史》《未来简史》《今日简史》《智人之上》四本书，分别对应过去、未来、当下以及信息与人工智能的视角，概述每一部的核心问题。</desc>
+
+  <defs>
+    <filter id="bh-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="880" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="878" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">尤瓦尔·赫拉利 · 四部曲 READING MAP</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">从过去到未来，再到当下</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">四本书共享同一套大历史视角，各自追问不同时间维度的难题</text>
+  </g>
+
+  <!-- 人类简史 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="190" width="608" height="140" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#bh-shadow)"/>
+    <rect x="56" y="200" width="6" height="120" rx="3" fill="#8a6a24"/>
+    <text x="636" y="224" font-size="12" text-anchor="end" letter-spacing="1.5" fill="#a39a8a">PAST · 2011 / 2014</text>
+    <text x="140" y="240" font-size="24" font-weight="700" fill="#1b2a24">人类简史</text>
+    <text x="140" y="274" font-size="15.5" fill="#4a453c">从认知革命、农业革命到科学革命，</text>
+    <text x="140" y="300" font-size="15.5" fill="#4a453c">解释智人如何靠虚构故事实现大规模合作。</text>
+  </g>
+  <circle cx="96" cy="260" r="23" fill="#8a6a24"/>
+  <text x="96" y="266" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">01</text>
+
+  <!-- 未来简史 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="350" width="608" height="140" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#bh-shadow)"/>
+    <rect x="56" y="360" width="6" height="120" rx="3" fill="#3f6ea3"/>
+    <text x="636" y="384" font-size="12" text-anchor="end" letter-spacing="1.5" fill="#a39a8a">FUTURE · 2016 / 2017</text>
+    <text x="140" y="400" font-size="24" font-weight="700" fill="#1b2a24">未来简史</text>
+    <text x="140" y="434" font-size="15.5" fill="#4a453c">当饥荒、瘟疫与战争逐渐退场，人类转而追求</text>
+    <text x="140" y="460" font-size="15.5" fill="#4a453c">长生、幸福与神性，数据主义成为新的叙事。</text>
+  </g>
+  <circle cx="96" cy="420" r="23" fill="#3f6ea3"/>
+  <text x="96" y="426" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">02</text>
+
+  <!-- 今日简史 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="510" width="608" height="140" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#bh-shadow)"/>
+    <rect x="56" y="520" width="6" height="120" rx="3" fill="#6b5aa6"/>
+    <text x="636" y="544" font-size="12" text-anchor="end" letter-spacing="1.5" fill="#a39a8a">NOW · 2018</text>
+    <text x="140" y="560" font-size="24" font-weight="700" fill="#1b2a24">今日简史</text>
+    <text x="140" y="594" font-size="15.5" fill="#4a453c">21 个议题直面人工智能、就业、身份与意义危机，</text>
+    <text x="140" y="620" font-size="15.5" fill="#4a453c">讨论在剧变时代里个人与社会该如何自处。</text>
+  </g>
+  <circle cx="96" cy="580" r="23" fill="#6b5aa6"/>
+  <text x="96" y="586" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">03</text>
+
+  <!-- 智人之上 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="670" width="608" height="140" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#bh-shadow)"/>
+    <rect x="56" y="680" width="6" height="120" rx="3" fill="#0f5f4e"/>
+    <text x="636" y="704" font-size="12" text-anchor="end" letter-spacing="1.5" fill="#a39a8a">INFORMATION · 2024</text>
+    <text x="140" y="720" font-size="24" font-weight="700" fill="#1b2a24">智人之上</text>
+    <text x="140" y="754" font-size="15.5" fill="#4a453c">从口述、文字到算法，追问信息网络如何塑造</text>
+    <text x="140" y="780" font-size="15.5" fill="#4a453c">权力、制度与真相，以及人工智能时代的风险。</text>
+  </g>
+  <circle cx="96" cy="740" r="23" fill="#0f5f4e"/>
+  <text x="96" y="746" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">04</text>
+
+  <line x1="56" y1="828" x2="664" y2="828" stroke="#e6dfd0" stroke-width="1.5"/>
+  <text x="360" y="858" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" text-anchor="middle" fill="#6e665a">四本书并非严格续集，可任选一本入门，再按兴趣延伸。</text>
+</svg>

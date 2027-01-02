@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 950" width="720" height="950" role="img" aria-labelledby="if-title if-desc">
+  <title id="if-title">维斯特洛权力版图示意图</title>
+  <desc id="if-desc">维斯特洛从北到南的主要区域与家族：绝境长城与塞外、北境史塔克、谷地艾林、河间地徒利、西境兰尼斯特、风暴地拜拉席恩、河湾地提利尔、多恩马泰尔、铁群岛葛雷乔伊，以及王领君临的铁王座。</desc>
+
+  <defs>
+    <filter id="if-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="950" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="948" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《冰与火之歌》· WESTEROS</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">维斯特洛的权力版图</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">七大国与主要家族：从绝境长城到多恩</text>
+  </g>
+
+  <!-- 长城与塞外 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="186" width="608" height="84" rx="14" fill="#e7f0eb"/>
+    <text x="84" y="222" font-size="19" font-weight="700" fill="#0b4a3d">绝境长城与塞外</text>
+    <text x="84" y="250" font-size="14.5" fill="#4a6b5e">守夜人驻守长城，野人与异鬼是始终存在的北方威胁。</text>
+  </g>
+
+  <!-- 区域卡片 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="290" width="292" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#if-shadow)"/>
+    <rect x="56" y="300" width="6" height="92" rx="3" fill="#3f6ea3"/>
+    <text x="84" y="324" font-size="19" font-weight="700" fill="#1b2a24">北境</text>
+    <text x="84" y="352" font-size="14.5" fill="#4a453c">史塔克家族 · 临冬城</text>
+    <text x="84" y="378" font-size="13.5" fill="#8b8375">罗柏称王之地，北境与河间</text>
+  </g>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="372" y="290" width="292" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#if-shadow)"/>
+    <rect x="372" y="300" width="6" height="92" rx="3" fill="#5f8a6a"/>
+    <text x="400" y="324" font-size="19" font-weight="700" fill="#1b2a24">谷地</text>
+    <text x="400" y="352" font-size="14.5" fill="#4a453c">艾林家族 · 鹰巢城</text>
+    <text x="400" y="378" font-size="13.5" fill="#8b8375">易守难攻的山地，莱莎摄政</text>
+  </g>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="418" width="292" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#if-shadow)"/>
+    <rect x="56" y="428" width="6" height="92" rx="3" fill="#8a6a24"/>
+    <text x="84" y="452" font-size="19" font-weight="700" fill="#1b2a24">河间地</text>
+    <text x="84" y="480" font-size="14.5" fill="#4a453c">徒利家族 · 奔流城</text>
+    <text x="84" y="506" font-size="13.5" fill="#8b8375">三叉戟河流域，兵家必争之地</text>
+  </g>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="372" y="418" width="292" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#if-shadow)"/>
+    <rect x="372" y="428" width="6" height="92" rx="3" fill="#a8452f"/>
+    <text x="400" y="452" font-size="19" font-weight="700" fill="#1b2a24">西境</text>
+    <text x="400" y="480" font-size="14.5" fill="#4a453c">兰尼斯特家族 · 凯岩城</text>
+    <text x="400" y="506" font-size="13.5" fill="#8b8375">黄金与债务，兰尼斯特的底气</text>
+  </g>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="546" width="292" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#if-shadow)"/>
+    <rect x="56" y="556" width="6" height="92" rx="3" fill="#6b5aa6"/>
+    <text x="84" y="580" font-size="19" font-weight="700" fill="#1b2a24">风暴地</text>
+    <text x="84" y="608" font-size="14.5" fill="#4a453c">拜拉席恩家族 · 风息堡</text>
+    <text x="84" y="634" font-size="13.5" fill="#8b8375">劳勃与史坦尼斯的根基</text>
+  </g>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="372" y="546" width="292" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#if-shadow)"/>
+    <rect x="372" y="556" width="6" height="92" rx="3" fill="#4f8a5b"/>
+    <text x="400" y="580" font-size="19" font-weight="700" fill="#1b2a24">河湾地</text>
+    <text x="400" y="608" font-size="14.5" fill="#4a453c">提利尔家族 · 高庭</text>
+    <text x="400" y="634" font-size="13.5" fill="#8b8375">粮仓与骑士，兵力最为雄厚</text>
+  </g>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="674" width="292" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#if-shadow)"/>
+    <rect x="56" y="684" width="6" height="92" rx="3" fill="#c07a2b"/>
+    <text x="84" y="708" font-size="19" font-weight="700" fill="#1b2a24">多恩</text>
+    <text x="84" y="736" font-size="14.5" fill="#4a453c">马泰尔家族 · 阳戟城</text>
+    <text x="84" y="762" font-size="13.5" fill="#8b8375">南方沙漠，联姻与复仇并行</text>
+  </g>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="372" y="674" width="292" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#if-shadow)"/>
+    <rect x="372" y="684" width="6" height="92" rx="3" fill="#4a5a70"/>
+    <text x="400" y="708" font-size="19" font-weight="700" fill="#1b2a24">铁群岛</text>
+    <text x="400" y="736" font-size="14.5" fill="#4a453c">葛雷乔伊家族 · 派克城</text>
+    <text x="400" y="762" font-size="13.5" fill="#8b8375">铁民以劫掠为生，觊觎北境</text>
+  </g>
+
+  <!-- 王领与君临 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="814" width="608" height="88" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#if-shadow)"/>
+    <rect x="56" y="824" width="6" height="68" rx="3" fill="#0f5f4e"/>
+    <text x="84" y="850" font-size="19" font-weight="700" fill="#1b2a24">王领与君临</text>
+    <text x="84" y="878" font-size="14.5" fill="#4a453c">铁王座所在地，七国政治博弈与阴谋的中心。</text>
+  </g>
+</svg>

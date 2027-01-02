@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 880" width="720" height="880" role="img" aria-labelledby="sp-title sp-desc">
+  <title id="sp-title">《人类简史》三大革命时间轴示意图</title>
+  <desc id="sp-desc">纵向时间轴依次列出认知革命（约 7 万年前）、农业革命（约 1 万年前）、科学革命（约 500 年前）与面向未来的智神和数据主义，概括每次革命如何改变智人的协作方式与处境。</desc>
+
+  <defs>
+    <filter id="sp-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="880" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="878" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《人类简史》· THREE REVOLUTIONS</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">三大革命与共同的想象</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">从认知革命到未来推演：智人如何走到今天</text>
+  </g>
+
+  <!-- 时间轴竖线 -->
+  <path d="M96 250 L96 742" stroke="#d9d2c4" stroke-width="3" fill="none"/>
+
+  <!-- 01 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="140" y="190" width="524" height="140" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#sp-shadow)"/>
+    <rect x="140" y="200" width="6" height="120" rx="3" fill="#8a6a24"/>
+    <text x="172" y="232" font-size="21" font-weight="700" fill="#1b2a24">认知革命<tspan font-size="14.5" font-weight="500" fill="#8b8375" dx="10">约 7 万年前</tspan></text>
+    <text x="172" y="268" font-size="15" fill="#4a453c">语言与八卦让智人能谈论不存在的事物，</text>
+    <text x="172" y="294" font-size="15" fill="#4a453c">国家、金钱、宗教等「共同想象」由此开始。</text>
+  </g>
+  <circle cx="96" cy="260" r="23" fill="#8a6a24"/>
+  <text x="96" y="266" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">01</text>
+
+  <!-- 02 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="140" y="354" width="524" height="140" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#sp-shadow)"/>
+    <rect x="140" y="364" width="6" height="120" rx="3" fill="#3f6ea3"/>
+    <text x="172" y="396" font-size="21" font-weight="700" fill="#1b2a24">农业革命<tspan font-size="14.5" font-weight="500" fill="#8b8375" dx="10">约 1 万年前</tspan></text>
+    <text x="172" y="432" font-size="15" fill="#4a453c">定居与粮食盈余养活了更多人口，</text>
+    <text x="172" y="458" font-size="15" fill="#4a453c">但作者称其为「史上最大的骗局」。</text>
+  </g>
+  <circle cx="96" cy="424" r="23" fill="#3f6ea3"/>
+  <text x="96" y="430" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">02</text>
+
+  <!-- 03 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="140" y="518" width="524" height="140" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#sp-shadow)"/>
+    <rect x="140" y="528" width="6" height="120" rx="3" fill="#0f5f4e"/>
+    <text x="172" y="560" font-size="21" font-weight="700" fill="#1b2a24">科学革命<tspan font-size="14.5" font-weight="500" fill="#8b8375" dx="10">约 500 年前</tspan></text>
+    <text x="172" y="596" font-size="15" fill="#4a453c">承认无知、观察与实验，结合帝国与资本，</text>
+    <text x="172" y="622" font-size="15" fill="#4a453c">欧洲在数百年间取得全球主导。</text>
+  </g>
+  <circle cx="96" cy="588" r="23" fill="#0f5f4e"/>
+  <text x="96" y="594" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">03</text>
+
+  <!-- 04 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="140" y="682" width="524" height="140" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#sp-shadow)"/>
+    <rect x="140" y="692" width="6" height="120" rx="3" fill="#6b5aa6"/>
+    <text x="172" y="724" font-size="21" font-weight="700" fill="#1b2a24">未来<tspan font-size="14.5" font-weight="500" fill="#8b8375" dx="10">长生、幸福与智神</tspan></text>
+    <text x="172" y="760" font-size="15" fill="#4a453c">饥荒、瘟疫与战争退场后，人类转向长生与神性，</text>
+    <text x="172" y="786" font-size="15" fill="#4a453c">数据主义与算法开始参与定义「人」。</text>
+  </g>
+  <circle cx="96" cy="752" r="23" fill="#6b5aa6"/>
+  <text x="96" y="758" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">04</text>
+</svg>

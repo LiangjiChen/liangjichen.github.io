@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 920" width="720" height="920" role="img" aria-labelledby="cw-title cw-desc">
+  <title id="cw-title">货币体系演变时间轴</title>
+  <desc id="cw-desc">沿时间轴依次列出 1694 年英格兰银行成立、1913 年美联储成立、1944 年布雷顿森林体系、1971 年美元与黄金脱钩、1970 年代石油美元、2008 年至今量化宽松与全球债务六个关键节点。</desc>
+
+  <defs>
+    <filter id="cw-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="920" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="918" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">近代货币体系 · TIMELINE</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">货币权力如何走到今天</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">六个关键节点，串起从金本位到信用货币的演变</text>
+  </g>
+
+  <!-- 时间轴主线 -->
+  <line x1="88" y1="196" x2="88" y2="810" stroke="#dcd4c3" stroke-width="2"/>
+  <circle cx="88" cy="224" r="9" fill="#8a6a24"/>
+  <circle cx="88" cy="334" r="9" fill="#3f6ea3"/>
+  <circle cx="88" cy="444" r="9" fill="#6b5aa6"/>
+  <circle cx="88" cy="554" r="9" fill="#0f5f4e"/>
+  <circle cx="88" cy="664" r="9" fill="#c05621"/>
+  <circle cx="88" cy="774" r="9" fill="#9c2f5c"/>
+
+  <!-- 1694 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="176" width="540" height="96" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw-shadow)"/>
+    <text x="152" y="214" font-size="21" font-weight="700" fill="#1b2a24">1694 · 英格兰银行成立</text>
+    <text x="152" y="244" font-size="15" fill="#4a453c">发行国债、管理战争债务，金融与国家权力开始绑定。</text>
+  </g>
+
+  <!-- 1913 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="286" width="540" height="96" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw-shadow)"/>
+    <text x="152" y="324" font-size="21" font-weight="700" fill="#1b2a24">1913 · 美联储成立</text>
+    <text x="152" y="354" font-size="15" fill="#4a453c">美国央行体系建立，私人银行与政府权力相互交织。</text>
+  </g>
+
+  <!-- 1944 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="396" width="540" height="96" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw-shadow)"/>
+    <text x="152" y="434" font-size="21" font-weight="700" fill="#1b2a24">1944 · 布雷顿森林体系</text>
+    <text x="152" y="464" font-size="15" fill="#4a453c">美元挂钩黄金、各国货币挂钩美元，美元霸权由此奠基。</text>
+  </g>
+
+  <!-- 1971 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="506" width="540" height="96" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw-shadow)"/>
+    <text x="152" y="544" font-size="21" font-weight="700" fill="#1b2a24">1971 · 美元与黄金脱钩</text>
+    <text x="152" y="574" font-size="15" fill="#4a453c">布雷顿森林体系解体，全球进入信用货币时代。</text>
+  </g>
+
+  <!-- 1970s -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="616" width="540" height="96" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw-shadow)"/>
+    <text x="152" y="654" font-size="21" font-weight="700" fill="#1b2a24">1970 年代 · 石油美元</text>
+    <text x="152" y="684" font-size="15" fill="#4a453c">石油以美元计价结算，美元环流支撑起美债需求。</text>
+  </g>
+
+  <!-- 2008 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="726" width="540" height="96" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw-shadow)"/>
+    <text x="152" y="764" font-size="21" font-weight="700" fill="#1b2a24">2008 至今 · 量化宽松与债务</text>
+    <text x="152" y="794" font-size="15" fill="#4a453c">全球债务攀升，货币多极化与体系风险成为核心议题。</text>
+  </g>
+
+  <line x1="56" y1="866" x2="664" y2="866" stroke="#e6dfd0" stroke-width="1.5"/>
+  <text x="360" y="896" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" text-anchor="middle" fill="#6e665a">理解今天的货币格局，需要把金融史放回国家竞争的长周期中。</text>
+</svg>
