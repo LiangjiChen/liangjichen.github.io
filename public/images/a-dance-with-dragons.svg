@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 880" width="720" height="880" role="img" aria-labelledby="adwd-title adwd-desc">
+  <title id="adwd-title">《魔龙的狂舞》五条并进线索</title>
+  <desc id="adwd-desc">自上而下概括长城与北境、弥林、狭海流亡、铁群岛舰队与长城以北五条线索的走向，底部说明本卷结尾留下的悬念。</desc>
+
+  <defs>
+    <filter id="adwd-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="880" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="878" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《魔龙的狂舞》· PARALLEL THREADS</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">五条线索同时推进</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">与第四卷同一时段，故事转向长城、弥林与狭海</text>
+  </g>
+
+  <!-- 01 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="192" width="608" height="108" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#adwd-shadow)"/>
+    <rect x="56" y="202" width="6" height="88" rx="3" fill="#0f5f4e"/>
+    <text x="140" y="228" font-size="20" font-weight="700" fill="#1b2a24">长城与北境 · 琼恩的抉择</text>
+    <text x="140" y="258" font-size="15" fill="#4a453c">琼恩成为守夜人总司令，在野人、史坦尼斯与</text>
+    <text x="140" y="282" font-size="15" fill="#4a453c">黑衣兄弟之间反复权衡。</text>
+  </g>
+  <circle cx="96" cy="246" r="22" fill="#0f5f4e"/>
+  <text x="96" y="252" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">01</text>
+
+  <!-- 02 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="312" width="608" height="108" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#adwd-shadow)"/>
+    <rect x="56" y="322" width="6" height="88" rx="3" fill="#c05621"/>
+    <text x="140" y="348" font-size="20" font-weight="700" fill="#1b2a24">弥林 · 龙之母的统治</text>
+    <text x="140" y="378" font-size="15" fill="#4a453c">丹妮莉丝在旧贵族、雇佣兵与龙之间维持秩序，</text>
+    <text x="140" y="402" font-size="15" fill="#4a453c">最终骑龙离开弥林。</text>
+  </g>
+  <circle cx="96" cy="366" r="22" fill="#c05621"/>
+  <text x="96" y="372" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">02</text>
+
+  <!-- 03 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="432" width="608" height="108" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#adwd-shadow)"/>
+    <rect x="56" y="442" width="6" height="88" rx="3" fill="#3f6ea3"/>
+    <text x="140" y="468" font-size="20" font-weight="700" fill="#1b2a24">狭海与瓦兰提斯 · 提利昂流亡</text>
+    <text x="140" y="498" font-size="15" fill="#4a453c">提利昂流亡东行，在复仇与自我怀疑之间</text>
+    <text x="140" y="522" font-size="15" fill="#4a453c">寻找新的立足点。</text>
+  </g>
+  <circle cx="96" cy="486" r="22" fill="#3f6ea3"/>
+  <text x="96" y="492" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">03</text>
+
+  <!-- 04 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="552" width="608" height="108" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#adwd-shadow)"/>
+    <rect x="56" y="562" width="6" height="88" rx="3" fill="#8a6a24"/>
+    <text x="140" y="588" font-size="20" font-weight="700" fill="#1b2a24">铁群岛 · 海上的变量</text>
+    <text x="140" y="618" font-size="15" fill="#4a453c">维克塔利昂带着舰队驶向弥林，</text>
+    <text x="140" y="642" font-size="15" fill="#4a453c">铁民成为不可忽视的力量。</text>
+  </g>
+  <circle cx="96" cy="606" r="22" fill="#8a6a24"/>
+  <text x="96" y="612" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">04</text>
+
+  <!-- 05 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="672" width="608" height="108" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#adwd-shadow)"/>
+    <rect x="56" y="682" width="6" height="88" rx="3" fill="#6b5aa6"/>
+    <text x="140" y="708" font-size="20" font-weight="700" fill="#1b2a24">长城以北 · 布兰的旅途</text>
+    <text x="140" y="738" font-size="15" fill="#4a453c">布兰抵达三眼乌鸦所在的洞穴，</text>
+    <text x="140" y="762" font-size="15" fill="#4a453c">接触旧神与远古的秘密。</text>
+  </g>
+  <circle cx="96" cy="726" r="22" fill="#6b5aa6"/>
+  <text x="96" y="732" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">05</text>
+
+  <line x1="56" y1="816" x2="664" y2="816" stroke="#e6dfd0" stroke-width="1.5"/>
+  <text x="360" y="846" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" text-anchor="middle" fill="#6e665a">线索停在悬念处：琼恩遇刺、丹妮与多斯拉克人相遇，第六卷尚未出版。</text>
+</svg>

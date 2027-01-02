@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 880" width="720" height="880" role="img" aria-labelledby="cw2-title cw2-desc">
+  <title id="cw2-title">《货币战争 2：金权天下》时间轴示意图</title>
+  <desc id="cw2-desc">沿时间轴列出 1913 年美联储成立、一战后战争赔款与债务、1929 至 1939 年大萧条与新政、1944 年布雷顿森林体系、战后国际金融组织成立五个节点。</desc>
+
+  <defs>
+    <filter id="cw2-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="880" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="878" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《货币战争 2：金权天下》· TIMELINE</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">战争、债务与美元体系</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">从美联储诞生到布雷顿森林，二十世纪金融秩序成形</text>
+  </g>
+
+  <line x1="88" y1="192" x2="88" y2="730" stroke="#dcd4c3" stroke-width="2"/>
+  <circle cx="88" cy="244" r="9" fill="#8a6a24"/>
+  <circle cx="88" cy="362" r="9" fill="#6b5aa6"/>
+  <circle cx="88" cy="480" r="9" fill="#3f6ea3"/>
+  <circle cx="88" cy="598" r="9" fill="#0f5f4e"/>
+  <circle cx="88" cy="716" r="9" fill="#c05621"/>
+
+  <!-- 1913 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="192" width="540" height="104" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw2-shadow)"/>
+    <text x="152" y="226" font-size="20" font-weight="700" fill="#1b2a24">1913 · 美联储成立</text>
+    <text x="152" y="258" font-size="14.5" fill="#4a453c">美国建立央行体系，纽约的金融影响力</text>
+    <text x="152" y="282" font-size="14.5" fill="#4a453c">开始挑战伦敦。</text>
+  </g>
+
+  <!-- 1918 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="310" width="540" height="104" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw2-shadow)"/>
+    <text x="152" y="344" font-size="20" font-weight="700" fill="#1b2a24">1918 年后 · 战争赔款与债务</text>
+    <text x="152" y="376" font-size="14.5" fill="#4a453c">一战赔款、战间期债务与重建贷款交织，</text>
+    <text x="152" y="400" font-size="14.5" fill="#4a453c">财政条款成为政治博弈的延伸。</text>
+  </g>
+
+  <!-- 1929 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="428" width="540" height="104" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw2-shadow)"/>
+    <text x="152" y="462" font-size="20" font-weight="700" fill="#1b2a24">1929–1939 · 大萧条与新政</text>
+    <text x="152" y="494" font-size="14.5" fill="#4a453c">银行危机催生监管改革，</text>
+    <text x="152" y="518" font-size="14.5" fill="#4a453c">政府干预经济与金融的规模空前扩大。</text>
+  </g>
+
+  <!-- 1944 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="546" width="540" height="104" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw2-shadow)"/>
+    <text x="152" y="580" font-size="20" font-weight="700" fill="#1b2a24">1944 · 布雷顿森林体系</text>
+    <text x="152" y="612" font-size="14.5" fill="#4a453c">美元挂钩黄金，各国货币挂钩美元，</text>
+    <text x="152" y="636" font-size="14.5" fill="#4a453c">美元正式取得储备货币地位。</text>
+  </g>
+
+  <!-- 战后 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="664" width="540" height="104" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw2-shadow)"/>
+    <text x="152" y="698" font-size="20" font-weight="700" fill="#1b2a24">战后 · 国际金融组织</text>
+    <text x="152" y="730" font-size="14.5" fill="#4a453c">国际货币基金组织与世界银行成立，</text>
+    <text x="152" y="754" font-size="14.5" fill="#4a453c">全球金融规则开始制度化。</text>
+  </g>
+
+  <line x1="56" y1="812" x2="664" y2="812" stroke="#e6dfd0" stroke-width="1.5"/>
+  <text x="360" y="842" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" text-anchor="middle" fill="#6e665a">战争融资与债务重组，是理解美元体系崛起的一条主线。</text>
+</svg>

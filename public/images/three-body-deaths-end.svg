@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 920" width="720" height="920" role="img" aria-labelledby="tbe-title tbe-desc">
+  <title id="tbe-title">《三体 III：死神永生》关键节点时间轴</title>
+  <desc id="tbe-desc">沿时间轴依次列出阶梯计划、威慑纪元与执剑人更替、广播纪元、掩体纪元、降维打击与宇宙归零五个阶段，概括人类在宇宙尺度下的选择与代价。</desc>
+
+  <defs>
+    <filter id="tbe-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="920" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="918" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《三体 III：死神永生》· KEY MOMENTS</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">从威慑纪元到宇宙归零</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">时间尺度逐层放大，每一次选择都被推到文明的尽头</text>
+  </g>
+
+  <!-- 时间轴主线 -->
+  <line x1="88" y1="196" x2="88" y2="800" stroke="#dcd4c3" stroke-width="2"/>
+  <circle cx="88" cy="246" r="9" fill="#8a6a24"/>
+  <circle cx="88" cy="372" r="9" fill="#3f6ea3"/>
+  <circle cx="88" cy="498" r="9" fill="#6b5aa6"/>
+  <circle cx="88" cy="624" r="9" fill="#0f5f4e"/>
+  <circle cx="88" cy="750" r="9" fill="#9c2f5c"/>
+
+  <!-- 01 阶梯计划 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="196" width="540" height="110" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#tbe-shadow)"/>
+    <text x="152" y="232" font-size="20" font-weight="700" fill="#1b2a24">阶梯计划 · 危机纪元</text>
+    <text x="152" y="264" font-size="15" fill="#4a453c">云天明的大脑被送入太空，阶梯计划成为最漫长的押注；</text>
+    <text x="152" y="290" font-size="15" fill="#4a453c">多年后，他用三个童话向人类传递了关键情报。</text>
+  </g>
+
+  <!-- 02 威慑纪元 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="322" width="540" height="110" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#tbe-shadow)"/>
+    <text x="152" y="358" font-size="20" font-weight="700" fill="#1b2a24">威慑纪元 · 执剑人更替</text>
+    <text x="152" y="390" font-size="15" fill="#4a453c">罗辑把威慑权交给程心，三体在瞬间发难，</text>
+    <text x="152" y="416" font-size="15" fill="#4a453c">黑暗森林威慑的脆弱性彻底暴露。</text>
+  </g>
+
+  <!-- 03 广播纪元 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="448" width="540" height="110" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#tbe-shadow)"/>
+    <text x="152" y="484" font-size="20" font-weight="700" fill="#1b2a24">广播纪元 · 坐标暴露</text>
+    <text x="152" y="516" font-size="15" fill="#4a453c">宇宙广播启动，人类越过威慑红线，</text>
+    <text x="152" y="542" font-size="15" fill="#4a453c">也把太阳系推向了被打击的倒计时。</text>
+  </g>
+
+  <!-- 04 掩体纪元 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="574" width="540" height="110" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#tbe-shadow)"/>
+    <text x="152" y="610" font-size="20" font-weight="700" fill="#1b2a24">掩体纪元 · 躲进巨行星背后</text>
+    <text x="152" y="642" font-size="15" fill="#4a453c">人类在木星、海王星背面建造太空城，</text>
+    <text x="152" y="668" font-size="15" fill="#4a453c">相信工程可以化解冷酷的宇宙规则。</text>
+  </g>
+
+  <!-- 05 降维打击 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="124" y="700" width="540" height="110" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#tbe-shadow)"/>
+    <text x="152" y="736" font-size="20" font-weight="700" fill="#1b2a24">降维打击 · 宇宙归零</text>
+    <text x="152" y="768" font-size="15" fill="#4a453c">二向箔把太阳系压成二维，幸存者穿越时间，</text>
+    <text x="152" y="794" font-size="15" fill="#4a453c">走向宇宙归零与重启的猜想。</text>
+  </g>
+
+  <line x1="56" y1="858" x2="664" y2="858" stroke="#e6dfd0" stroke-width="1.5"/>
+  <text x="360" y="888" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" text-anchor="middle" fill="#6e665a">在宇宙尺度上，时间、道德与选择都被重新丈量。</text>
+</svg>

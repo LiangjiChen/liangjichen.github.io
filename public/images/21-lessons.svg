@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 860" width="720" height="860" role="img" aria-labelledby="tl-title tl-desc">
+  <title id="tl-title">《今日简史》议题地图</title>
+  <desc id="tl-desc">四张卡片分别概括技术冲击、政治与身份、真相与判断、个体应对四组议题，说明全书如何讨论当下的挑战。</desc>
+
+  <defs>
+    <filter id="tl-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="860" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="858" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《今日简史》· 21 LESSONS</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">当下的四组议题</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">把信息过载的现实，拆成可以逐条思考的问题</text>
+  </g>
+
+  <!-- 01 技术冲击 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="192" width="608" height="124" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#tl-shadow)"/>
+    <rect x="56" y="202" width="6" height="104" rx="3" fill="#3f6ea3"/>
+    <text x="140" y="234" font-size="20" font-weight="700" fill="#1b2a24">技术冲击</text>
+    <text x="140" y="266" font-size="14.5" fill="#4a453c">工作、自由与平等：人工智能与自动化改变就业结构，</text>
+    <text x="140" y="292" font-size="14.5" fill="#4a453c">算法让外部系统比我们更了解自己。</text>
+  </g>
+  <circle cx="96" cy="254" r="23" fill="#3f6ea3"/>
+  <text x="96" y="260" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">01</text>
+
+  <!-- 02 政治与身份 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="332" width="608" height="124" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#tl-shadow)"/>
+    <rect x="56" y="342" width="6" height="104" rx="3" fill="#8a6a24"/>
+    <text x="140" y="374" font-size="20" font-weight="700" fill="#1b2a24">政治与身份</text>
+    <text x="140" y="406" font-size="14.5" fill="#4a453c">民族主义、宗教、文化与恐怖主义：</text>
+    <text x="140" y="432" font-size="14.5" fill="#4a453c">全球化受挫后，身份认同重新回到中心。</text>
+  </g>
+  <circle cx="96" cy="394" r="23" fill="#8a6a24"/>
+  <text x="96" y="400" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">02</text>
+
+  <!-- 03 真相与判断 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="472" width="608" height="124" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#tl-shadow)"/>
+    <rect x="56" y="482" width="6" height="104" rx="3" fill="#6b5aa6"/>
+    <text x="140" y="514" font-size="20" font-weight="700" fill="#1b2a24">真相与判断</text>
+    <text x="140" y="546" font-size="14.5" fill="#4a453c">信息爆炸、无知与「后真相」：</text>
+    <text x="140" y="572" font-size="14.5" fill="#4a453c">事实判断与自我修正比立场站队更困难。</text>
+  </g>
+  <circle cx="96" cy="534" r="23" fill="#6b5aa6"/>
+  <text x="96" y="540" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">03</text>
+
+  <!-- 04 个体应对 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="612" width="608" height="124" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#tl-shadow)"/>
+    <rect x="56" y="622" width="6" height="104" rx="3" fill="#0f5f4e"/>
+    <text x="140" y="654" font-size="20" font-weight="700" fill="#1b2a24">个体应对</text>
+    <text x="140" y="686" font-size="14.5" fill="#4a453c">教育、意义与专注：</text>
+    <text x="140" y="712" font-size="14.5" fill="#4a453c">作者给出的不是方案，而是保持好奇与弹性。</text>
+  </g>
+  <circle cx="96" cy="674" r="23" fill="#0f5f4e"/>
+  <text x="96" y="680" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fffdf8">04</text>
+
+  <line x1="56" y1="774" x2="664" y2="774" stroke="#e6dfd0" stroke-width="1.5"/>
+  <text x="360" y="806" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" text-anchor="middle" fill="#6e665a">每一章都可以独立阅读，适合作为讨论当代议题的提纲。</text>
+</svg>

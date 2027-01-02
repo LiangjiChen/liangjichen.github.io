@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 920" width="720" height="920" role="img" aria-labelledby="affc-title affc-desc">
+  <title id="affc-title">《群鸦的盛宴》六条支线示意图</title>
+  <desc id="affc-desc">自上而下列出君临、河间地、谷地、铁群岛、多恩、学城与布拉佛斯六条线索，说明五王之战结束后的战后余波。</desc>
+
+  <defs>
+    <filter id="affc-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="920" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="918" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《群鸦的盛宴》· AFTER THE WAR</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">鸦群飞过的六条支线</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">战争结束之后，猜疑、复仇与学习成为新的主题</text>
+  </g>
+
+  <!-- 01 君临 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="192" width="608" height="96" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#affc-shadow)"/>
+    <rect x="56" y="202" width="6" height="76" rx="3" fill="#8a6a24"/>
+    <text x="136" y="230" font-size="20" font-weight="700" fill="#1b2a24">君临 · 瑟曦的摄政</text>
+    <text x="136" y="262" font-size="15" fill="#4a453c">多疑的摄政让朝堂日益孤立，教会武装在混乱中壮大。</text>
+  </g>
+  <circle cx="96" cy="240" r="22" fill="#8a6a24"/>
+  <text x="96" y="246" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">01</text>
+
+  <!-- 02 河间地 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="300" width="608" height="96" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#affc-shadow)"/>
+    <rect x="56" y="310" width="6" height="76" rx="3" fill="#3f6ea3"/>
+    <text x="136" y="338" font-size="20" font-weight="700" fill="#1b2a24">河间地 · 布蕾妮的旅程</text>
+    <text x="136" y="370" font-size="15" fill="#4a453c">她受命寻找珊莎，沿途看见战火留下的废墟与难民。</text>
+  </g>
+  <circle cx="96" cy="348" r="22" fill="#3f6ea3"/>
+  <text x="96" y="354" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">02</text>
+
+  <!-- 03 谷地 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="408" width="608" height="96" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#affc-shadow)"/>
+    <rect x="56" y="418" width="6" height="76" rx="3" fill="#6b5aa6"/>
+    <text x="136" y="446" font-size="20" font-weight="700" fill="#1b2a24">谷地 · 小指头与珊莎</text>
+    <text x="136" y="478" font-size="15" fill="#4a453c">珊莎以新身份藏在鹰巢城，学着在权力游戏里隐藏自己。</text>
+  </g>
+  <circle cx="96" cy="456" r="22" fill="#6b5aa6"/>
+  <text x="96" y="462" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">03</text>
+
+  <!-- 04 铁群岛 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="516" width="608" height="96" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#affc-shadow)"/>
+    <rect x="56" y="526" width="6" height="76" rx="3" fill="#c05621"/>
+    <text x="136" y="554" font-size="20" font-weight="700" fill="#1b2a24">铁群岛 · 葛雷乔伊选王会</text>
+    <text x="136" y="586" font-size="15" fill="#4a453c">铁民选出新的王，舰队与海上野心成为新的变量。</text>
+  </g>
+  <circle cx="96" cy="564" r="22" fill="#c05621"/>
+  <text x="96" y="570" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">04</text>
+
+  <!-- 05 多恩 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="624" width="608" height="96" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#affc-shadow)"/>
+    <rect x="56" y="634" width="6" height="76" rx="3" fill="#9c2f5c"/>
+    <text x="136" y="662" font-size="20" font-weight="700" fill="#1b2a24">多恩 · 马泰尔的复仇</text>
+    <text x="136" y="694" font-size="15" fill="#4a453c">奥伯伦之死掀起复仇与联姻的博弈，多恩不再旁观。</text>
+  </g>
+  <circle cx="96" cy="672" r="22" fill="#9c2f5c"/>
+  <text x="96" y="678" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">05</text>
+
+  <!-- 06 学城与布拉佛斯 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="732" width="608" height="96" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#affc-shadow)"/>
+    <rect x="56" y="742" width="6" height="76" rx="3" fill="#0f5f4e"/>
+    <text x="136" y="770" font-size="20" font-weight="700" fill="#1b2a24">学城与布拉佛斯 · 两条学徒线</text>
+    <text x="136" y="802" font-size="15" fill="#4a453c">山姆威尔在旧镇、艾莉亚在黑白之院，各自开始漫长的学习。</text>
+  </g>
+  <circle cx="96" cy="780" r="22" fill="#0f5f4e"/>
+  <text x="96" y="786" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">06</text>
+
+  <line x1="56" y1="866" x2="664" y2="866" stroke="#e6dfd0" stroke-width="1.5"/>
+  <text x="360" y="896" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" text-anchor="middle" fill="#6e665a">本卷与《魔龙的狂舞》时间并行，可对照补全同一时段的故事。</text>
+</svg>

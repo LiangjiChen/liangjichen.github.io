@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 800" width="720" height="800" role="img" aria-labelledby="cw4-title cw4-desc">
+  <title id="cw4-title">《货币战争 4：战国时代》货币竞争格局图</title>
+  <desc id="cw4-desc">四张卡片分别概括美元体系、欧元区实验、亚洲货币合作与黄金的角色，底部说明作者描绘的是多极竞争的过渡期。</desc>
+
+  <defs>
+    <filter id="cw4-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="800" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="798" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《货币战争 4：战国时代》· CURRENCY RIVALS</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">储备货币的竞争格局</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">美元、欧元、亚洲与黄金：多极并存时代的博弈</text>
+  </g>
+
+  <!-- 美元 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="196" width="296" height="190" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw4-shadow)"/>
+    <rect x="56" y="206" width="6" height="170" rx="3" fill="#8a6a24"/>
+    <text x="84" y="234" font-size="12.5" letter-spacing="1.5" fill="#8b8375">美元 · 中心货币</text>
+    <text x="84" y="272" font-size="22" font-weight="700" fill="#1b2a24">美元体系</text>
+    <text x="84" y="310" font-size="14.5" fill="#4a453c">以本币融资的便利，</text>
+    <text x="84" y="336" font-size="14.5" fill="#4a453c">与全球流动性责任并存；</text>
+    <text x="84" y="362" font-size="14.5" fill="#4a453c">量化宽松放大外溢效应。</text>
+  </g>
+
+  <!-- 欧元 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="368" y="196" width="296" height="190" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw4-shadow)"/>
+    <rect x="368" y="206" width="6" height="170" rx="3" fill="#3f6ea3"/>
+    <text x="396" y="234" font-size="12.5" letter-spacing="1.5" fill="#8b8375">欧元 · 区域实验</text>
+    <text x="396" y="272" font-size="22" font-weight="700" fill="#1b2a24">欧债危机</text>
+    <text x="396" y="310" font-size="14.5" fill="#4a453c">货币合作走到深处，</text>
+    <text x="396" y="336" font-size="14.5" fill="#4a453c">主权债务危机暴露</text>
+    <text x="396" y="362" font-size="14.5" fill="#4a453c">财政不统一的裂缝。</text>
+  </g>
+
+  <!-- 亚洲 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="406" width="296" height="190" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw4-shadow)"/>
+    <rect x="56" y="416" width="6" height="170" rx="3" fill="#0f5f4e"/>
+    <text x="84" y="444" font-size="12.5" letter-spacing="1.5" fill="#8b8375">亚洲 · 合作与博弈</text>
+    <text x="84" y="482" font-size="22" font-weight="700" fill="#1b2a24">区域合作</text>
+    <text x="84" y="520" font-size="14.5" fill="#4a453c">货币合作与人民币国际化，</text>
+    <text x="84" y="546" font-size="14.5" fill="#4a453c">在美元体系之外寻找</text>
+    <text x="84" y="572" font-size="14.5" fill="#4a453c">更多空间与话语权。</text>
+  </g>
+
+  <!-- 黄金 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="368" y="406" width="296" height="190" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#cw4-shadow)"/>
+    <rect x="368" y="416" width="6" height="170" rx="3" fill="#c05621"/>
+    <text x="396" y="444" font-size="12.5" letter-spacing="1.5" fill="#8b8375">黄金 · 信用之外</text>
+    <text x="396" y="482" font-size="22" font-weight="700" fill="#1b2a24">黄金的角色</text>
+    <text x="396" y="520" font-size="14.5" fill="#4a453c">信用货币承压时，黄金</text>
+    <text x="396" y="546" font-size="14.5" fill="#4a453c">再度被视为参照，</text>
+    <text x="396" y="572" font-size="14.5" fill="#4a453c">回归货币锚却无共识。</text>
+  </g>
+
+  <!-- 底部 -->
+  <rect x="56" y="624" width="608" height="92" rx="14" fill="#e7f0eb"/>
+  <text x="360" y="660" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15.5" font-weight="600" text-anchor="middle" fill="#0b4a3d">「战国」不是崩溃论</text>
+  <text x="360" y="690" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" text-anchor="middle" fill="#4a6b5e">作者描绘的是多极竞争加剧的过渡期，而非某种货币的终局</text>
+
+  <line x1="56" y1="744" x2="664" y2="744" stroke="#e6dfd0" stroke-width="1.5"/>
+  <text x="360" y="772" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" text-anchor="middle" fill="#6e665a">书中的格局判断带有个人推演，宜与主流国际金融研究对照阅读。</text>
+</svg>
