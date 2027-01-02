@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 880" width="720" height="880" role="img" aria-labelledby="fab-title fab-desc">
+  <title id="fab-title">《血脉与火焰》坦格利安王朝的五个节点</title>
+  <desc id="fab-desc">自上而下按年代列出坦格利安王朝的五个节点：征服战争、教团起事与梅葛、人瑞王的长期、血龙狂舞、摄政与余波，底部说明本书的写法与出版信息。</desc>
+
+  <defs>
+    <filter id="fab-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="880" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="878" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《血脉与火焰》· FIRE AND BLOOD</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">血与火写成的王朝史</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">从征服者伊耿到血龙狂舞，一部学士口吻的编年史</text>
+  </g>
+
+  <!-- 01 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="192" width="608" height="100" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#fab-shadow)"/>
+    <rect x="56" y="202" width="6" height="80" rx="3" fill="#8a6a24"/>
+    <text x="140" y="232" font-size="19" font-weight="700" fill="#1b2a24">征服战争 · 1–2 AC</text>
+    <text x="140" y="258" font-size="14.5" fill="#4a453c">伊耿一世携三头龙登陆维斯特洛，七国归一；</text>
+    <text x="140" y="280" font-size="14.5" fill="#4a453c">铁王座由败者的剑铸成。</text>
+  </g>
+  <circle cx="96" cy="242" r="22" fill="#8a6a24"/>
+  <text x="96" y="248" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">01</text>
+
+  <!-- 02 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="300" width="608" height="100" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#fab-shadow)"/>
+    <rect x="56" y="310" width="6" height="80" rx="3" fill="#c05621"/>
+    <text x="140" y="340" font-size="19" font-weight="700" fill="#1b2a24">教团起事与梅葛 · 37–48 AC</text>
+    <text x="140" y="366" font-size="14.5" fill="#4a453c">教团武装反抗王权，残酷的梅葛以火与血镇压，</text>
+    <text x="140" y="388" font-size="14.5" fill="#4a453c">王室威信跌到谷底。</text>
+  </g>
+  <circle cx="96" cy="350" r="22" fill="#c05621"/>
+  <text x="96" y="356" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">02</text>
+
+  <!-- 03 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="408" width="608" height="100" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#fab-shadow)"/>
+    <rect x="56" y="418" width="6" height="80" rx="3" fill="#0f5f4e"/>
+    <text x="140" y="448" font-size="19" font-weight="700" fill="#1b2a24">人瑞王的长期 · 48–103 AC</text>
+    <text x="140" y="474" font-size="14.5" fill="#4a453c">杰赫里斯一世在位五十五年，修法典、通大道，</text>
+    <text x="140" y="496" font-size="14.5" fill="#4a453c">王朝进入最长的一段太平。</text>
+  </g>
+  <circle cx="96" cy="458" r="22" fill="#0f5f4e"/>
+  <text x="96" y="464" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">03</text>
+
+  <!-- 04 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="516" width="608" height="100" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#fab-shadow)"/>
+    <rect x="56" y="526" width="6" height="80" rx="3" fill="#6b5aa6"/>
+    <text x="140" y="556" font-size="19" font-weight="700" fill="#1b2a24">血龙狂舞 · 129–131 AC</text>
+    <text x="140" y="582" font-size="14.5" fill="#4a453c">坦格利安内战，龙与龙在空中厮杀；</text>
+    <text x="140" y="604" font-size="14.5" fill="#4a453c">王朝元气与龙群从此再未恢复。</text>
+  </g>
+  <circle cx="96" cy="566" r="22" fill="#6b5aa6"/>
+  <text x="96" y="572" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">04</text>
+
+  <!-- 05 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="624" width="608" height="100" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#fab-shadow)"/>
+    <rect x="56" y="634" width="6" height="80" rx="3" fill="#3f6ea3"/>
+    <text x="140" y="664" font-size="19" font-weight="700" fill="#1b2a24">摄政与余波 · 131–136 AC</text>
+    <text x="140" y="690" font-size="14.5" fill="#4a453c">伊耿三世幼年继位，摄政团收拾残局；</text>
+    <text x="140" y="712" font-size="14.5" fill="#4a453c">HBO 剧集《龙之家族》的素材大半来自这一段。</text>
+  </g>
+  <circle cx="96" cy="674" r="22" fill="#3f6ea3"/>
+  <text x="96" y="680" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">05</text>
+
+  <rect x="56" y="744" width="608" height="88" rx="14" fill="#e7f0eb"/>
+  <text x="80" y="778" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#0b4a3d">原名 Fire &amp; Blood，2018 年出版，插画 Doug Wheatley</text>
+  <text x="80" y="804" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#4a6b5e">没有主角，只有史料与不同说法：学士葛尔丹写成的「提纲式」历史</text>
+</svg>

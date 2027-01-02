@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 760" width="720" height="760" role="img" aria-labelledby="aksk-title aksk-desc">
+  <title id="aksk-title">《七国的骑士》三个中篇与两位主角</title>
+  <desc id="aksk-desc">自上而下介绍收录的三个中篇《雇佣骑士》《宣誓骑士》《神秘骑士》，底部说明邓肯与伊戈两位主角在正传之后的身份与合集出版信息。</desc>
+
+  <defs>
+    <filter id="aksk-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a24" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="760" rx="26" fill="#f7f5f0"/>
+  <rect x="1" y="1" width="718" height="758" rx="25" fill="none" stroke="#e6dfd0" stroke-width="2"/>
+  <circle cx="640" cy="86" r="42" fill="#e7f0eb"/>
+  <circle cx="674" cy="126" r="14" fill="#f6e2d6"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="56" y="68" font-size="14" font-weight="600" letter-spacing="2.5" fill="#0f5f4e">《七国的骑士》· DUNK AND EGG</text>
+    <text x="56" y="120" font-size="40" font-weight="700" fill="#1b2a24">三个中篇，一对主仆</text>
+    <text x="56" y="156" font-size="17" fill="#6e665a">正传之前约九十年：雇佣骑士邓肯与侍从伊戈</text>
+  </g>
+
+  <!-- 01 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="196" width="608" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#aksk-shadow)"/>
+    <rect x="56" y="206" width="6" height="92" rx="3" fill="#8a6a24"/>
+    <text x="140" y="238" font-size="19" font-weight="700" fill="#1b2a24">雇佣骑士 · 1998</text>
+    <text x="140" y="268" font-size="14.5" fill="#4a453c">老骑士阿兰爵士死后，邓肯带着他的盔甲与剑，</text>
+    <text x="140" y="292" font-size="14.5" fill="#4a453c">顶着「高个」的绰号去岑树滩比武场谋生。</text>
+  </g>
+  <circle cx="96" cy="252" r="22" fill="#8a6a24"/>
+  <text x="96" y="258" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">01</text>
+
+  <!-- 02 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="316" width="608" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#aksk-shadow)"/>
+    <rect x="56" y="326" width="6" height="92" rx="3" fill="#0f5f4e"/>
+    <text x="140" y="358" font-size="19" font-weight="700" fill="#1b2a24">宣誓骑士 · 2000</text>
+    <text x="140" y="388" font-size="14.5" fill="#4a453c">两人投奔邓肯的旧识，为一条断流的溪水，</text>
+    <text x="140" y="412" font-size="14.5" fill="#4a453c">卷进奥斯格雷与韦伯两家的争端。</text>
+  </g>
+  <circle cx="96" cy="372" r="22" fill="#0f5f4e"/>
+  <text x="96" y="378" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">02</text>
+
+  <!-- 03 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="56" y="436" width="608" height="112" rx="14" fill="#fffdf8" stroke="#e7e0d2" stroke-width="1.5" filter="url(#aksk-shadow)"/>
+    <rect x="56" y="446" width="6" height="92" rx="3" fill="#3f6ea3"/>
+    <text x="140" y="478" font-size="19" font-weight="700" fill="#1b2a24">神秘骑士 · 2010</text>
+    <text x="140" y="508" font-size="14.5" fill="#4a453c">一场比武、一桩黑火叛乱的阴谋，</text>
+    <text x="140" y="532" font-size="14.5" fill="#4a453c">伊戈的身世一点一点露出水面。</text>
+  </g>
+  <circle cx="96" cy="492" r="22" fill="#3f6ea3"/>
+  <text x="96" y="498" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fffdf8">03</text>
+
+  <rect x="56" y="572" width="608" height="148" rx="14" fill="#e7f0eb"/>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="80" y="608" font-size="15" font-weight="600" fill="#0b4a3d">邓肯与伊戈：两个后来都进了正传的人</text>
+    <text x="80" y="636" font-size="13.5" fill="#4a6b5e">「高个」邓肯后来做到御林铁卫队长，伊戈则是后来的伊耿五世；</text>
+    <text x="80" y="660" font-size="13.5" fill="#4a6b5e">两个名字在《冰与火之歌》正传里被反复提起。</text>
+    <text x="80" y="688" font-size="13.5" fill="#4a6b5e">2015 年三篇合集出版，插画由 Gary Gianni 绘制。</text>
+  </g>
+</svg>
