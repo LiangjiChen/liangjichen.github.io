@@ -66,19 +66,19 @@ onMounted(async () => {
               <span class="series-count">共 {{ group.books.length }} 本</span>
             </header>
 
-            <div class="series-books">
+            <div class="tool-grid series-books">
               <RouterLink
-                v-for="(book, index) in group.books"
+                v-for="book in group.books"
                 :key="book.slug"
-                class="series-book"
+                class="tool-card"
                 :to="`/life/${section.id}/${book.slug}`"
               >
                 <div class="tool-topline">
-                  <span class="tool-category">第 {{ index + 1 }} 本</span>
+                  <span class="tool-category">{{ section.kicker }}</span>
                   <span v-if="book.meta" class="life-meta">{{ book.meta }}</span>
                   <span v-else class="tool-arrow" aria-hidden="true">→</span>
                 </div>
-                <h4 class="series-book-title">{{ book.title }}</h4>
+                <h4 class="tool-name">{{ book.title }}</h4>
                 <p v-if="book.description" class="tool-desc">{{ book.description }}</p>
                 <div v-if="book.tags && book.tags.length" class="tool-tags">
                   <span v-for="tag in book.tags" :key="tag" class="tool-tag">{{ tag }}</span>
